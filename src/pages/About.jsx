@@ -5,7 +5,6 @@ import photoDoorway from '../assets/about-photo-doorway.webp';
 import photo from '../assets/about-photo.webp';
 import LinkedInPosts from '../components/LinkedInPosts/LinkedInPosts';
 import Masonry from '../components/Masonry/Masonry';
-import PassageGallery from '../components/PassageGallery/PassageGallery';
 import './About.css';
 
 // The two prints beside the intro; the first starts in front. `focus` is the crop within the frame.
@@ -139,8 +138,17 @@ const GALLERY = [
   { n: '09', height: 620, alt: 'A golden fort town seen from above' },
   { n: '10', height: 700, alt: 'Colourful textiles hung along a stone wall' },
   { n: '11', height: 640, alt: 'A camel resting on desert sand' },
-  { n: '12', height: 760, alt: 'A colourful temple tower against the sky' }
+  { n: '12', height: 760, alt: 'A colourful temple tower against the sky' },
+  { n: '13', height: 820, alt: 'On stage at Kalarambh, the art fest' },
+  { n: '14', height: 640, alt: 'Superhero silhouette wall at the Asgard Gallery' },
+  { n: '15', height: 640, alt: 'The team on stage at Kalarambh holding painted plates' },
+  { n: '16', height: 700, alt: 'A Starry Night mural above the Cosmo Canvas sign' }
 ].map(({ n, height, alt }) => ({ id: n, img: galleryPhoto(n), url: galleryPhoto(n), height, alt }));
+
+// Every tile shares one 3:4 shape so the 16 photos sit in even rows of four.
+// The lightbox still opens each photo at its real shape.
+const LANDSCAPE = new Set(['14', '15', '16']);
+const MASONRY = GALLERY.map(g => ({ id: g.id, img: g.img, alt: g.alt, width: 600, height: 800, lightboxAspect: LANDSCAPE.has(g.id) ? 0.75 : 1000 / 750 }));
 
 // Mount the gallery only once it scrolls into view, so its entrance animation is seen.
 const useInView = () => {
@@ -178,7 +186,6 @@ const useIsPhone = () => {
 };
 
 const About = () => {
-  const [galleryRef, galleryInView] = useInView();
   const isPhone = useIsPhone();
 
   useEffect(() => {
@@ -270,29 +277,10 @@ const About = () => {
       <section className="about-section about-gallery" id="gallery">
         <div className="container">
           <h2 className="about-eyebrow">Beside design, you will find me here</h2>
-          {isPhone && (
-            <div ref={galleryRef} className="about-gallery-grid">
-              {galleryInView && (
-                <Masonry
-                  items={GALLERY}
-                  ease="power3.out"
-                  duration={0.6}
-                  stagger={0.05}
-                  animateFrom="bottom"
-                  scaleOnHover
-                  hoverScale={0.95}
-                  blurToFocus
-                  colorShiftOnHover={false}
-                />
-              )}
-            </div>
-          )}
-        </div>
-        {!isPhone && (
-          <div className="container">
-            <PassageGallery items={GALLERY} />
+          <div className="about-gallery-grid">
+            <Masonry items={MASONRY} columns={isPhone ? 2 : 4} gap={12} radius={12} animateFrom="bottom" hoverEffect="zoom" captions="hover" lightbox draggable />
           </div>
-        )}
+        </div>
       </section>
     </>
   );
