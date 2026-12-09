@@ -3,22 +3,25 @@
    plus the tones Takshila's screens use: blush pages, sand fields with a gold underline, mauve tracks.
    Gold is too light for small text on cream (2.4:1), so text uses a deeper antique gold (5.4:1). */
 .tk {
-  --tk-bg: #f5efe7;
-  --tk-text: #2b1016;
-  --tk-plum: #6d3b54;
-  --tk-gold: #c09435;
-  --tk-gold-ink: #7a5c17;
-  --tk-blue: #9cbbcc;
-  --tk-blush: #faedee;
-  --tk-sand: #efe4cf;
-  --tk-mauve: #c7b0b7;
-  /* Palette colours pre-mixed with cream and used solid, so stacked shapes never blend
-     into off-palette colours: blue #9CBBCC, gold #C09435 and plum #6D3B54. */
-  --tk-tint-blue: #d1dadc;
-  --tk-tint-gold: #e8d9bc;
-  --tk-tint-plum: #c7b2b5;
-  --tk-muted: rgba(43, 16, 22, 0.72);
-  --tk-line: rgba(43, 16, 22, 0.12);
+  /* The case study uses the site palette: black, white and the neon accent.
+     Recreated Takshila product screens restore the brand palette (see .tk-brand below). */
+  --tk-bg: var(--bg, #0a0a0a);
+  --tk-text: var(--text, #ffffff);
+  --tk-card: #141414;
+  --tk-card-2: #1b1b1b;
+  --tk-plum: var(--accent, #c6ff3d);
+  --tk-gold: var(--accent, #c6ff3d);
+  --tk-gold-ink: var(--accent, #c6ff3d);
+  --tk-on-accent: #0a0a0a;
+  --tk-blue: #2e2e2e;
+  --tk-blush: #111111;
+  --tk-sand: #161616;
+  --tk-mauve: #3a3a3a;
+  --tk-tint-blue: #1f1f1f;
+  --tk-tint-gold: rgba(198, 255, 61, 0.14);
+  --tk-tint-plum: #262626;
+  --tk-muted: rgba(255, 255, 255, 0.64);
+  --tk-line: #242424;
   --tk-accent: var(--tk-text);
 
   background: var(--tk-bg);
@@ -253,8 +256,8 @@
   gap: 10px;
   padding: 26px 24px 24px;
   border-radius: 24px;
-  background: #ffffff;
-  box-shadow: 0 18px 40px -30px rgba(43, 16, 22, 0.45);
+  background: var(--tk-card);
+  box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.45);
 }
 
 /* Arrow into the next card. */
@@ -319,7 +322,7 @@
 }
 
 .tk-section .tk-problem[data-current] .tk-problem-line {
-  color: rgba(245, 239, 231, 0.8);
+  color: rgba(10, 10, 10, 0.8);
 }
 
 /* A small piece of Takshila's UI at the foot of each card, on its own background. */
@@ -357,7 +360,7 @@
   overflow: hidden;
   border: 1px solid var(--tk-line);
   border-radius: 14px;
-  background: #ffffff;
+  background: var(--tk-card);
   transition: border-color 150ms ease;
 }
 
@@ -439,8 +442,8 @@
   margin: 0;
   padding: 10px;
   border-radius: 22px;
-  background: #ffffff;
-  box-shadow: 0 24px 50px -32px rgba(43, 16, 22, 0.55);
+  background: var(--tk-card);
+  box-shadow: 0 24px 50px -32px rgba(0, 0, 0, 0.55);
   transform: rotate(-1deg);
 }
 
@@ -499,7 +502,7 @@
   gap: 12px;
   padding: 18px 20px;
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--tk-card);
   counter-increment: principle;
 }
 
@@ -582,7 +585,7 @@
   height: auto;
   border: 1px solid var(--tk-line);
   border-radius: 12px;
-  box-shadow: 0 16px 34px -28px rgba(43, 16, 22, 0.55);
+  box-shadow: 0 16px 34px -28px rgba(0, 0, 0, 0.55);
 }
 
 .tk-know h4 {
@@ -708,7 +711,7 @@
   overflow: hidden;
   border: 1px solid var(--tk-line);
   border-radius: 14px;
-  background: #ffffff;
+  background: var(--tk-card);
 }
 
 .tk-screen[data-crop] img {
@@ -763,7 +766,7 @@
   align-items: center;
   justify-content: center;
   padding: 4vh 16px;
-  background: rgba(43, 16, 22, 0.72);
+  background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   cursor: zoom-out;
@@ -776,7 +779,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   border-radius: 14px;
-  background: #ffffff;
+  background: var(--tk-card);
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
   cursor: auto;
   outline: none;
@@ -924,7 +927,7 @@
 }
 
 .tk-pair figure[data-side='after'] figcaption {
-  color: #fff;
+  color: var(--tk-on-accent);
   background: var(--tk-plum);
 }
 
@@ -952,7 +955,7 @@
   position: absolute;
   border: 2px solid var(--tk-plum);
   border-radius: 8px;
-  box-shadow: 0 0 0 9999px rgba(43, 16, 22, 0.35);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
   transition: left 350ms ease, top 350ms ease, width 350ms ease, height 350ms ease;
   pointer-events: none;
 }
@@ -965,7 +968,7 @@
   overscroll-behavior: contain;
   border: 1px solid var(--tk-line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--tk-card);
 }
 
 .tk-scrollshot a {
@@ -996,7 +999,7 @@
   padding: 10px 16px;
   border: 1px solid var(--tk-line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--tk-card);
   font: inherit;
   font-size: 14px;
   font-weight: 500;
@@ -1017,7 +1020,7 @@
 .tk-choices-tab[aria-selected='true'] {
   border-color: var(--tk-plum);
   background: var(--tk-plum);
-  color: #fff;
+  color: var(--tk-on-accent);
 }
 
 .tk-choices-tab[aria-selected='true'] span {
@@ -1030,7 +1033,7 @@
   margin: 16px 0 0;
   border: 1px solid var(--tk-line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--tk-card);
   animation: tk-choice-in 300ms ease;
 }
 
@@ -1089,7 +1092,7 @@
   gap: 14px;
   padding: 22px 20px;
   border-radius: 18px;
-  background: #fff;
+  background: var(--tk-card);
 }
 
 .tk-insights > li p {
@@ -1133,7 +1136,7 @@
   align-items: baseline;
   padding: 12px 18px;
   border-radius: 14px;
-  background: #fff;
+  background: var(--tk-card);
 }
 
 .tk-clicks strong {
@@ -1142,7 +1145,7 @@
   line-height: 1;
   color: var(--tk-text);
   text-decoration: line-through;
-  text-decoration-color: rgba(43, 16, 22, 0.35);
+  text-decoration-color: rgba(255, 255, 255, 0.35);
 }
 
 .tk-clicks > span[data-after] {
@@ -1151,7 +1154,7 @@
 }
 
 .tk-clicks > span[data-after] strong {
-  color: #fff;
+  color: var(--tk-on-accent);
   text-decoration: none;
 }
 
@@ -1179,4 +1182,37 @@
   color: inherit;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+
+.tk-shop-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+
+/* Recreated Takshila product UI keeps the brand palette so the screens stay faithful. */
+.tk .tk-brand,
+.tk .ds,
+.tk .tk-journey,
+.tk .tk-ba-after {
+  --tk-bg: #f5efe7;
+  --tk-text: #2b1016;
+  --tk-card: #ffffff;
+  --tk-card-2: #fbf7f0;
+  --tk-plum: #6d3b54;
+  --tk-gold: #c09435;
+  --tk-gold-ink: #7a5c17;
+  --tk-on-accent: #ffffff;
+  --tk-blue: #9cbbcc;
+  --tk-blush: #faedee;
+  --tk-sand: #efe4cf;
+  --tk-mauve: #c7b0b7;
+  --tk-tint-blue: #d1dadc;
+  --tk-tint-gold: #e8d9bc;
+  --tk-tint-plum: #c7b2b5;
+  --tk-muted: rgba(255, 255, 255, 0.72);
+  --tk-line: rgba(255, 255, 255, 0.12);
 }

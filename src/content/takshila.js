@@ -240,7 +240,8 @@ export const DECISIONS = [
     heading: 'Ask before you generate',
     points: [
       { label: 'The question', text: 'Should AI generate a design straight from a rough prompt?' },
-      { label: 'What I found', text: 'Seeing an AI image locks people’s thinking to it. It hurts most those who know what they want but can’t put it into words.' }
+      { label: 'What I found', text: 'Seeing an AI image locks people’s thinking to it. It hurts most those who know what they want but can’t put it into words.' },
+      { label: 'Evidence', text: 'Interviews: “You cannot replicate exactly what’s in your brain to somebody.” Papers: AI images cause design fixation (Wadinambiarachchi); asking questions first gets closer results (Wen, Adaptive Prompt Elicitation).' }
     ],
     choice: {
       chose: 'Read the prompt first, ask only about what’s missing, then generate.',
@@ -249,7 +250,7 @@ export const DECISIONS = [
     },
     principles: ['principle-recognition', 'principle-ikea'],
     // The three kinds of people who prompt sit right after the finding.
-    visualAfter: 'What I found',
+    visualAfter: 'Evidence',
     // The Design Studio screen closes the card. Zones are [x, y, w, h] in the screen's pixels (1423 × 800).
     screen: {
       alt: 'The Design Studio asking about the occasion, feeling and story before showing a bracelet design',
@@ -284,7 +285,8 @@ export const DECISIONS = [
     heading: 'Why three options, not one or two',
     points: [
       { label: 'The question', text: 'How many AI options should we show?' },
-      { label: 'What I found', text: 'One isn’t a choice, two feels like a test, and four or more turns into browsing.' }
+      { label: 'What I found', text: 'One isn’t a choice, two feels like a test, and four or more turns into browsing.' },
+      { label: 'Evidence', text: 'Interviews: “The abundance of choice is definitely an issue.” Papers: choice overload raises regret and delays decisions (Chernev et al. meta-analysis; Schwartz).' }
     ],
     choice: {
       chose: 'Three variations per prompt.',
@@ -293,7 +295,7 @@ export const DECISIONS = [
     },
     principles: ['principle-hick'],
     // The one-to-four options comparison sits right after the finding.
-    visualAfter: 'What I found'
+    visualAfter: 'Evidence'
   },
   {
     id: 'decision-d',
@@ -301,7 +303,8 @@ export const DECISIONS = [
     heading: 'Infinite, with a checkpoint',
     points: [
       { label: 'The question', text: 'Should the Community Feed scroll forever?' },
-      { label: 'What I found', text: 'The Feed drives engagement, but endless scrolling turns into autopilot.' }
+      { label: 'What I found', text: 'The Feed drives engagement, but endless scrolling turns into autopilot.' },
+      { label: 'Evidence', text: 'Papers: infinite scroll suits discovery but hurts recall (Campbell et al.; NN/g, Loranger).' }
     ],
     choice: {
       chose: 'Infinite scroll, with a “Load more” pause after a set number of posts.',
@@ -310,7 +313,7 @@ export const DECISIONS = [
     },
     principles: ['principle-peak-end'],
     // The real feed, with its checkpoint called out, sits right after the finding.
-    visualAfter: 'What I found'
+    visualAfter: 'Evidence'
   }
 ];
 

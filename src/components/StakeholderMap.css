@@ -7,7 +7,7 @@
   --sm-company: var(--tk-tint-blue);
   --sm-dot-core: var(--tk-plum);
   --sm-dot-demand: var(--tk-gold);
-  --sm-dot-infra: rgba(43, 16, 22, 0.45);
+  --sm-dot-infra: rgba(255, 255, 255, 0.45);
   --sm-dot-company: #5f8196;
 }
 
@@ -54,7 +54,7 @@
   width: 18px;
   height: 18px;
   margin-top: 1px;
-  border: 1px solid rgba(43, 16, 22, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 50%;
 }
 
@@ -67,7 +67,7 @@
 }
 
 .sm-layer[data-layer='infra'] .sm-swatch {
-  background: #ffffff;
+  background: var(--tk-card);
 }
 
 .sm-layer[data-layer='company'] .sm-swatch {
@@ -181,8 +181,8 @@
   max-width: 12.5cqw;
   padding: 0.75cqw 1.1cqw;
   border-radius: 1.2cqw;
-  background: #ffffff;
-  box-shadow: 0 4px 14px -6px rgba(43, 16, 22, 0.35);
+  background: var(--tk-card);
+  box-shadow: 0 4px 14px -6px rgba(255, 255, 255, 0.35);
   font-size: clamp(9px, 1.35cqw, 12px);
   font-weight: 600;
   line-height: 1.25;
@@ -245,7 +245,7 @@
 .sm[data-active='infra'] .sm-chip[data-layer='infra'],
 .sm[data-active='company'] .sm-chip[data-layer='company'] {
   opacity: 1;
-  box-shadow: 0 10px 22px -10px rgba(43, 16, 22, 0.5);
+  box-shadow: 0 10px 22px -10px rgba(255, 255, 255, 0.5);
   transform: translate(-50%, calc(-50% - 3px));
 }
 
@@ -253,7 +253,7 @@
   z-index: 1;
   box-shadow:
     0 0 0 2px var(--tk-gold),
-    0 14px 26px -10px rgba(43, 16, 22, 0.55) !important;
+    0 14px 26px -10px rgba(255, 255, 255, 0.55) !important;
   transform: translate(-50%, calc(-50% - 4px)) scale(1.1) !important;
 }
 
@@ -325,7 +325,7 @@
   .sm-chip {
     gap: 0.7cqw;
     font-size: 1.35cqw;
-    box-shadow: 0 0.5cqw 1.6cqw -0.7cqw rgba(43, 16, 22, 0.35);
+    box-shadow: 0 0.5cqw 1.6cqw -0.7cqw rgba(255, 255, 255, 0.35);
   }
 
   .sm-chip i {

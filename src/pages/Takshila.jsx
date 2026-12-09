@@ -20,7 +20,7 @@ import screenMaterial from '../assets/takshila/screen-material.webp';
 import screenMyActivity from '../assets/takshila/screen-my-activity.webp';
 import screenOrderTracking from '../assets/takshila/screen-order-tracking.webp';
 import productPageNew from '../assets/takshila/product-page-new.webp';
-import shopPage from '../assets/takshila/shop-page.webp';
+import shopPage from '../assets/takshila/shop-page-top.webp';
 import productPageOld from '../assets/takshila/product-page-old.webp';
 import screenProfileFeed from '../assets/takshila/screen-profile-feed.webp';
 import teamFunDay from '../assets/takshila/team-fun-day.webp';
@@ -29,6 +29,7 @@ import userArtisan from '../assets/takshila/user-artisan.webp';
 import userCustomer from '../assets/takshila/user-customer.webp';
 import userDesigner from '../assets/takshila/user-designer.webp';
 import CompetitorMap from '../components/CompetitorMap';
+import { CompetitorMethod, InterviewNotes, ProcessOverview, Recruiting, ResearchPlan, SecondaryResearch, Synthesis } from '../components/takshila/Research';
 import BackToTop from '../components/BackToTop';
 import StudioDecision from '../components/takshila/StudioDecision';
 import Rich from '../components/Rich';
@@ -218,19 +219,23 @@ const ProductPageCompare = () => {
 // Sidebar sections, in page order.
 const NAV = [
   { label: 'Overview', selector: '#tk-overview' },
+  { label: 'Process', selector: '#tk-process' },
+  { label: 'Research', selector: '#tk-research-plan' },
+  { label: 'Interviews', selector: '#tk-research' },
+  { label: 'JTBD', selector: '#tk-synthesis' },
+  { label: 'Competitors', selector: '#tk-competitors' },
+  { label: 'Papers', selector: '#tk-papers' },
   { label: 'What I worked on', selector: '#tk-work' },
   { label: 'Project North Star', selector: '#phase-3' },
   { label: 'Design Studio', selector: '#tk-studio' },
   { label: 'US festive season', selector: '#phase-2' },
   { label: 'Redesign', selector: '#phase-1' },
-  { label: 'Research', selector: '#tk-research' },
-  { label: 'Competitors', selector: '#tk-competitors' },
   { label: 'Build', selector: '#tk-build' },
   { label: 'Impact', selector: '#tk-impact' },
   { label: 'Reflection', selector: '#tk-reflection' }
 ];
 
-const NAV_THEME = { accent: '#6d3b54', text: 'rgba(43, 16, 22, 0.6)', marker: 'rgba(43, 16, 22, 0.22)' };
+const NAV_THEME = { accent: '#c6ff3d', text: 'rgba(255, 255, 255, 0.6)', marker: 'rgba(255, 255, 255, 0.22)' };
 
 // Takshila case study page (/work/takshila), with the site nav above and footer below.
 const Takshila = () => {
@@ -307,6 +312,64 @@ const Takshila = () => {
             </div>
           </section>
 
+          <ProcessOverview />
+          <ResearchPlan />
+          <Recruiting />
+
+          {/* Research: JTBD and the interviews */}
+          <section className="tk-section" id="tk-research">
+            <SectionLabel>{RESEARCH.label}</SectionLabel>
+            <h2>{RESEARCH.heading}</h2>
+            <p><Rich text={RESEARCH.text} /></p>
+            <p className="tk-interviewed">{RESEARCH.interviewed}</p>
+            <Interviews />
+            <p className="tk-calls-note">{RESEARCH.callsNote}</p>
+          </section>
+
+          <InterviewNotes />
+          <Synthesis />
+
+          <section className="tk-section tk-band" data-band="blush">
+            <h2>{RESEARCH.learnedHeading}</h2>
+            <ol className="tk-insights">
+              {RESEARCH.insights.map((ins, i) => (
+                <InsightCard key={ins.id} index={i + 1} {...ins} />
+              ))}
+            </ol>
+          </section>
+
+          {/* Stakeholders: who else Takshila depends on */}
+          <section className="tk-section">
+            <p className="tk-leadin">{CONTEXT.stakeholderLead}</p>
+            <h2>Stakeholder map</h2>
+            <StakeholderMap />
+          </section>
+
+          <section className="tk-section" id="tk-competitors">
+            <h2>Competitor analysis</h2>
+            <CompetitorMethod />
+            <h3 className="tk-subhead">Where they sit: threat vs. what we can learn</h3>
+            <CompetitorMap />
+          </section>
+
+          <SecondaryResearch />
+
+          {/* Design principles */}
+          <section className="tk-section">
+            <h2>{APPROACH.heading}</h2>
+            <ol className="tk-principles">
+              {APPROACH.principles.map(p => (
+                <li key={p.id} id={p.id}>
+                  <strong>{p.name}</strong>
+                  <span>{p.text}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="tk-principles-sum">
+              {APPROACH.closing} <strong>{APPROACH.closingEmphasis}</strong>
+            </p>
+          </section>
+
           {/* What I worked on */}
           <section className="tk-section tk-problems" id="tk-work">
             <h2>{WORK.heading}</h2>
@@ -374,7 +437,7 @@ const Takshila = () => {
                 <h3>{PHASE_2.keyDecision.title}</h3>
                 <p><Rich text={PHASE_2.keyDecision.text} /></p>
                 <p><Rich text={PHASE_2.keyDecision.separate} /></p>
-                <ScrollShot src={shopPage} alt={PHASE_2.keyDecision.alt} width={1440} height={7994} label="Shop page" />
+                <img className="tk-shop-shot" src={shopPage} alt={PHASE_2.keyDecision.alt} width="1440" height="900" loading="lazy" />
               </div>
             </div>
           </section>
@@ -386,53 +449,6 @@ const Takshila = () => {
             <p>{PHASE_1.intro}</p>
             <CompareStack items={COMPARED} />
             <RoundsStrip rounds={PHASE_1.rounds} caption={PHASE_1.roundsCaption} />
-          </section>
-
-          {/* Research: JTBD and the interviews */}
-          <section className="tk-section" id="tk-research">
-            <SectionLabel>{RESEARCH.label}</SectionLabel>
-            <h2>{RESEARCH.heading}</h2>
-            <p><Rich text={RESEARCH.text} /></p>
-            <p className="tk-interviewed">{RESEARCH.interviewed}</p>
-            <Interviews />
-            <p className="tk-calls-note">{RESEARCH.callsNote}</p>
-          </section>
-
-          <section className="tk-section tk-band" data-band="blush">
-            <h2>{RESEARCH.learnedHeading}</h2>
-            <ol className="tk-insights">
-              {RESEARCH.insights.map((ins, i) => (
-                <InsightCard key={ins.id} index={i + 1} {...ins} />
-              ))}
-            </ol>
-          </section>
-
-          {/* Stakeholders: who else Takshila depends on */}
-          <section className="tk-section">
-            <p className="tk-leadin">{CONTEXT.stakeholderLead}</p>
-            <h2>Stakeholder map</h2>
-            <StakeholderMap />
-          </section>
-
-          {/* Design principles */}
-          <section className="tk-section">
-            <h2>{APPROACH.heading}</h2>
-            <ol className="tk-principles">
-              {APPROACH.principles.map(p => (
-                <li key={p.id} id={p.id}>
-                  <strong>{p.name}</strong>
-                  <span>{p.text}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="tk-principles-sum">
-              {APPROACH.closing} <strong>{APPROACH.closingEmphasis}</strong>
-            </p>
-          </section>
-
-          <section className="tk-section" id="tk-competitors">
-            <h2>Competitor analysis</h2>
-            <CompetitorMap />
           </section>
 
           {/* Build */}

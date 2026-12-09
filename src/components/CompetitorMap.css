@@ -15,7 +15,7 @@
 /* Three steps towards the centre (the biggest threat), in solid Takshila palette tints
    shared with the stakeholder map: blue (outer) → gold → plum (centre). */
 .ca-layer {
-  stroke: rgba(255, 255, 255, 0.85);
+  stroke: var(--tk-bg);
   stroke-width: 3;
 }
 
@@ -90,10 +90,10 @@
 }
 
 .ca-node circle {
-  fill: #ffffff;
+  fill: var(--tk-card);
   stroke: var(--tk-mauve);
   stroke-width: 2;
-  filter: drop-shadow(0 6px 10px rgba(43, 16, 22, 0.18));
+  filter: drop-shadow(0 6px 10px rgba(255, 255, 255, 0.18));
   transition:
     stroke 260ms ease,
     stroke-width 260ms ease;

@@ -1,0 +1,857 @@
+/* Research-first sections of the Takshila case study.
+   Built from the page's own vocabulary (see Takshila.css):
+   - a blush "tray" (radius 24, padding 16) holding white rows/cards (radius 16)
+   - mono, gold-ink indices and labels; serif only for headings and figures
+   - text in --tk-text, secondary in --tk-muted; spacing from 4·8·12·16·24·32·48·64 */
+
+/* ---------- Shared ---------- */
+.rs-tray {
+  margin: 24px 0 0;
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--tk-blush);
+  list-style: none;
+}
+
+.rs-card {
+  border-radius: 16px;
+  background: var(--tk-card);
+}
+
+.rs-n,
+.rs-tier-n,
+.rs-loop-tag,
+.rs-lens i,
+.rs-jobs li b,
+.rs-hypo span,
+.rs-lens--head span,
+.rs-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--tk-gold-ink);
+}
+
+.rs-d,
+.rs-small,
+.rs-scale {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tk-muted);
+}
+
+.tk-section p.rs-small {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--tk-muted);
+}
+
+#tk-process .tk-subhead,
+#tk-research-plan .tk-subhead,
+#tk-recruit .tk-subhead,
+#tk-synthesis .tk-subhead,
+#tk-competitors .tk-subhead {
+  margin: 64px 0 0;
+}
+
+.rs-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Lists reset */
+.rs-questions,
+.rs-methods,
+.rs-personas,
+.rs-list,
+.rs-quotes,
+.rs-chips,
+.rs-forces,
+.rs-tiers,
+.rs-tiers ul,
+.rs-bars,
+.rs-opps,
+.rs-opps ul,
+.rs-papers,
+.rs-stages,
+.rs-loops,
+.rs-jobs ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Grids of white cards in a blush tray ---------- */
+.rs-questions,
+.rs-methods,
+.rs-forces,
+.rs-tiers,
+.rs-opps,
+.rs-loops {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--tk-blush);
+}
+
+.rs-questions,
+.rs-tiers,
+.rs-loops {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.rs-methods,
+.rs-forces,
+.rs-opps {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.rs-questions > li,
+.rs-methods > li,
+.rs-forces > li,
+.rs-tiers > li,
+.rs-opps > li,
+.rs-loops > li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--tk-card);
+}
+
+.rs-questions strong,
+.rs-forces strong,
+.rs-opps strong,
+.rs-stages strong {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rs-questions > li > span:last-child,
+.rs-methods > li > span:last-child,
+.rs-forces > li > span:last-child,
+.rs-tiers > li > span:not(.rs-tier-n),
+.rs-loops > li > span:last-child {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--tk-muted);
+}
+
+/* Methods: one serif figure per card */
+.rs-big {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  line-height: 1;
+  color: var(--tk-plum);
+}
+
+.rs-methods strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ---------- Two columns ---------- */
+.rs-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.rs-two .tk-subhead {
+  margin-top: 0 !important;
+  margin-bottom: 16px;
+  font-size: 22px;
+}
+
+.rs-two--even {
+  align-items: start;
+  gap: 16px;
+}
+
+/* Bulleted list, gold rule markers */
+.rs-list li {
+  position: relative;
+  padding: 12px 0 12px 24px;
+  border-bottom: 1px solid var(--tk-line);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.rs-list li:first-child {
+  border-top: 1px solid var(--tk-line);
+}
+
+.rs-list li::before {
+  content: '';
+  position: absolute;
+  top: 23px;
+  left: 0;
+  width: 12px;
+  height: 1px;
+  background: var(--tk-gold);
+}
+
+/* Personas */
+.rs-personas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 24px;
+  background: var(--tk-blush);
+}
+
+.rs-personas li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--tk-card);
+}
+
+.rs-personas strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rs-personas li > span:last-child {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tk-muted);
+}
+
+.rs-tag {
+  align-self: start;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--tk-tint-gold);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* ---------- Proof images: same frame as the interview calls ---------- */
+.rs-proof {
+  margin: 32px 0 0;
+}
+
+.rs-proof a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--tk-line);
+  border-radius: 14px;
+  background: var(--tk-card);
+  cursor: zoom-in;
+  transition: border-color 150ms ease;
+}
+
+.rs-proof a:hover {
+  border-color: var(--tk-mauve);
+}
+
+.rs-proof a:focus-visible {
+  outline: 2px solid var(--tk-gold);
+  outline-offset: 3px;
+}
+
+.rs-proof img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rs-proof figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--tk-muted);
+}
+
+.rs-two .rs-proof {
+  margin: 0;
+}
+
+/* ---------- Quotes: same treatment as the insight quotes ---------- */
+.rs-quotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.rs-quotes li {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--tk-card);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--tk-plum);
+}
+
+/* ---------- Affinity themes ---------- */
+.rs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+}
+
+.rs-chips li {
+  padding: 8px 16px;
+  border: 1px solid var(--tk-line);
+  border-radius: 999px;
+  background: var(--tk-card);
+  font-size: 14px;
+}
+
+.rs-chips + .rs-two {
+  margin-top: 32px;
+}
+
+/* ---------- Job statements ---------- */
+.rs-jobs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--tk-blush);
+}
+
+.rs-jobcol {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--tk-card);
+}
+
+.rs-jobs h4 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--tk-text);
+}
+
+.rs-jobs h4 span {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--tk-muted);
+}
+
+.rs-jobcol ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.rs-jobs li {
+  padding: 16px;
+  border: 1px solid var(--tk-line);
+  border-radius: 12px;
+}
+
+.rs-jobs li p {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--tk-text);
+}
+
+.rs-jobs li p:last-child {
+  margin: 0;
+  font-weight: 600;
+}
+
+.rs-jobs li b {
+  font-size: 11px;
+  line-height: 22px;
+}
+
+/* ---------- Forces: change (+) vs resistance (−), told by sign and label, not colour alone ---------- */
+.rs-forces > li {
+  position: relative;
+}
+
+.rs-forces strong::before {
+  margin-right: 8px;
+  font-family: var(--font-mono);
+  color: var(--tk-gold-ink);
+}
+
+.rs-forces li[data-force='push'] strong::before,
+.rs-forces li[data-force='pull'] strong::before {
+  content: '+';
+}
+
+.rs-forces li[data-force='anxiety'] strong::before,
+.rs-forces li[data-force='habit'] strong::before {
+  content: '−';
+}
+
+.rs-forces .rs-d {
+  font-size: 13px;
+}
+
+/* ---------- Competitor tiers: square cards ---------- */
+.rs-tiers > li {
+  aspect-ratio: 1;
+  gap: 12px;
+}
+
+.rs-tiers > li > strong {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.rs-tiers ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.rs-tiers ul li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--tk-blush);
+  font-size: 14px;
+}
+
+/* ---------- Lenses table ---------- */
+.rs-lenses {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--tk-blush);
+}
+
+.rs-lens {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1.6fr;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--tk-card);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.rs-lens + .rs-lens {
+  border-top: 1px solid var(--tk-line);
+}
+
+.rs-lens--head {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: transparent;
+}
+
+.rs-lens--head + .rs-lens {
+  border-radius: 16px 16px 0 0;
+  border-top: none;
+}
+
+.rs-lens:last-child {
+  border-radius: 0 0 16px 16px;
+}
+
+.rs-lens > span:first-child {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-weight: 600;
+}
+
+.rs-lens i {
+  letter-spacing: 0;
+}
+
+.rs-dots {
+  display: inline-flex;
+  gap: 4px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+.rs-dots b {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--tk-plum);
+}
+
+.rs-dots b.on {
+  background: var(--tk-plum);
+}
+
+/* ---------- Feature matrix ---------- */
+.rs-matrix-wrap {
+  overflow-x: auto;
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--tk-blush);
+}
+
+.rs-matrix {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--tk-card);
+  font-size: 14px;
+}
+
+.rs-matrix th,
+.rs-matrix td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--tk-line);
+  text-align: center;
+}
+
+.rs-matrix tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+.rs-matrix thead th {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--tk-muted);
+  vertical-align: bottom;
+}
+
+.rs-matrix thead th:first-child,
+.rs-matrix tbody th {
+  padding-left: 20px;
+  text-align: left;
+}
+
+.rs-matrix tbody th {
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.rs-matrix tbody th em {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--tk-gold-ink);
+}
+
+.rs-matrix tr.is-gap > * {
+  background: var(--tk-tint-gold);
+}
+
+.rs-matrix td {
+  font-size: 16px;
+  color: var(--tk-plum);
+}
+
+.rs-matrix td[data-v='N'] {
+  color: var(--tk-mauve);
+}
+
+.rs-legend {
+  display: flex;
+  gap: 24px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--tk-muted);
+}
+
+.rs-legend span:not(:last-child) {
+  color: var(--tk-plum);
+}
+
+/* ---------- Emotional averages ---------- */
+.rs-bars li {
+  display: grid;
+  grid-template-columns: 104px 1fr 32px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 15px;
+}
+
+.rs-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--tk-blush);
+}
+
+.rs-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tk-plum);
+}
+
+.rs-v {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.tk-section p.rs-callout {
+  align-self: center;
+  max-width: none;
+  margin: 0;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--tk-blush);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+/* ---------- Opportunities ---------- */
+.rs-opps > li:first-child {
+  box-shadow: inset 0 0 0 2px var(--tk-gold);
+}
+
+.rs-opps ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.rs-opps ul li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.rs-opps ul li::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 8px;
+  height: 1px;
+  background: var(--tk-gold);
+}
+
+/* ---------- Spreadsheet proofs ---------- */
+.rs-sheets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.rs-sheets .rs-proof {
+  margin: 0;
+}
+
+.rs-sheets .rs-proof a {
+  aspect-ratio: 4 / 3;
+}
+
+.rs-sheets .rs-proof img {
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+/* ---------- Papers ---------- */
+.rs-papers {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--tk-blush);
+}
+
+.rs-papers li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--tk-card);
+}
+
+.rs-papers li:first-child {
+  border-radius: 16px 16px 0 0;
+}
+
+.rs-papers li:last-child {
+  border-radius: 0 0 16px 16px;
+}
+
+.rs-papers li + li {
+  border-top: 1px solid var(--tk-line);
+}
+
+.rs-papers li > span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rs-papers strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rs-papers em {
+  font-size: 14px;
+  font-style: normal;
+  color: var(--tk-muted);
+}
+
+.rs-hypo {
+  margin: 24px 0 0;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--tk-blush);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.rs-hypo span {
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* ---------- Process timeline ---------- */
+.rs-stages {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 32px;
+}
+
+.rs-stages li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 16px 0 0;
+  border-top: 1px solid var(--tk-plum);
+}
+
+.rs-stages li::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tk-plum);
+}
+
+.rs-stages li > span:last-child {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tk-muted);
+}
+
+.rs-loops {
+  margin-top: 32px;
+}
+
+.rs-loop-tag {
+  letter-spacing: 1px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 900px) {
+  .rs-questions,
+  .rs-tiers,
+  .rs-loops,
+  .rs-two,
+  .rs-quotes,
+  .rs-sheets,
+  .rs-jobcol {
+    grid-template-columns: 1fr;
+  }
+
+  .rs-methods,
+  .rs-forces,
+  .rs-opps,
+  .rs-stages {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rs-stages {
+    row-gap: 24px;
+  }
+
+  .rs-tiers > li {
+    aspect-ratio: auto;
+  }
+
+  .rs-lens {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .rs-lens--head {
+    display: none;
+  }
+
+  .rs-lens--head + .rs-lens {
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+/* The page background is already blush-toned, so the trays read as an unexplained
+   indent. Drop them: white cards sit on the page and align with the text edge. */
+.rs-questions,
+.rs-methods,
+.rs-forces,
+.rs-tiers,
+.rs-opps,
+.rs-loops,
+.rs-jobs,
+.rs-lenses,
+.rs-matrix-wrap,
+.rs-papers,
+.rs-personas {
+  padding: 0;
+  background: transparent;
+}
+
+.rs-lens--head {
+  padding-left: 20px;
+}
+
+.rs-papers em {
+  font-family: var(--font-sans);
+}
