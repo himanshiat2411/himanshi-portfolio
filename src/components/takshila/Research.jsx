@@ -1,3 +1,4 @@
+import CaseProcess from '../CaseProcess';
 // Research-first sections for the Takshila case study: plan → recruit → interviews → synthesis → JTBD
 // → competitors → secondary research. All content comes from the team's research files and FigJam board.
 import affinityBudget from '../../assets/takshila/research/affinity-budget.webp';
@@ -538,31 +539,11 @@ const LOOPS = [
 ];
 
 export const ProcessOverview = () => (
-  <section className="tk-section" id="tk-process">
-    <SectionLabel>Process</SectionLabel>
-    <h2>How we went into it</h2>
-    <p>
-      We didn’t start with screens. We started with what we didn’t know. The work moved through five stages, but never
-      in a straight line. Below is where it looped back.
-    </p>
-    <ol className="rs-stages">
-      {STAGES.map((s, i) => (
-        <li key={s.k}>
-          <span className="rs-n">0{i + 1}</span>
-          <strong>{s.k}</strong>
-          <span>{s.d}</span>
-        </li>
-      ))}
-    </ol>
-    <ul className="rs-loops">
-      {LOOPS.map(l => (
-        <li key={l.text}>
-          <span className="rs-loop-tag">
-            ↺ {l.from === l.to ? `Within ${l.from}` : `${l.from} → back to ${l.to}`}
-          </span>
-          <span>{l.text}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <CaseProcess
+    id="tk-process"
+    title="How we went into it"
+    intro="We didn’t start with screens. We started with what we didn’t know. The work moved through five stages, but never in a straight line. Below is where it looped back."
+    stages={STAGES}
+    loops={LOOPS}
+  />
 );

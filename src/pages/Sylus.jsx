@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import CaseNav from '../components/LineSidebar/CaseNav';
 import BackToTop from '../components/BackToTop';
 import Rich from '../components/Rich';
+import CaseProcess from '../components/CaseProcess';
 import Prototype from '../components/prototype/Prototype';
 import { SYLUS } from '../content/prototypes';
 import FilmIntro from '../components/finworld/FilmIntro';
@@ -21,7 +22,7 @@ import './CaseLight.css';
 const SHOTS = import.meta.glob('../assets/sylus/*.webp', { eager: true, import: 'default' });
 const shot = key => SHOTS[`../assets/sylus/${key}.webp`];
 
-const NAV = [{ label: 'Overview', selector: '#sy-overview' }, { label: 'How I decided', selector: '#sy-method' }, ...FEATURES.map(f => ({ label: f.title, selector: `#${f.id}` })), { label: 'Reflection', selector: '#sy-reflect' }];
+const NAV = [{ label: 'Overview', selector: '#sy-overview' }, { label: 'Process', selector: '#sy-process' }, { label: 'How I decided', selector: '#sy-method' }, ...FEATURES.map(f => ({ label: f.title, selector: `#${f.id}` })), { label: 'Reflection', selector: '#sy-reflect' }];
 
 const NAV_THEME = { accent: '#ffffff', text: '#8f8a9e', marker: '#3a3446', panel: '#000000' };
 
@@ -295,6 +296,24 @@ const Sylus = () => {
             <p>Click through the real screens, the way a user would.</p>
             <Prototype {...SYLUS} device="laptop" title="Sylus AI prototype" />
           </section>
+
+          <CaseProcess
+            id="sy-process"
+            title="How I went into it"
+            intro="1.5 months, no time for user research. The loop that kept the work honest was the founder: every flow went back before I moved on."
+            stages={[
+              { k: 'Brief', d: 'Ready fast: onboarding, Individual and Agency workspaces' },
+              { k: 'Principles', d: 'Proven UX principles and competitor tools in place of research' },
+              { k: 'Flows', d: 'Onboarding, post creation, planner, research, agency CRM' },
+              { k: 'Screens', d: '30+ screens end to end, as a clickable prototype' },
+              { k: 'Founder review', d: 'Regular reviews to check every flow' }
+            ]}
+            loops={[
+              { from: 'Founder review', to: 'Flows', text: 'Every flow was checked with the founder before I moved on to the next one.' },
+              { from: 'Screens', to: 'Principles', text: 'With no research, each decision went back to a UX principle or a competitor pattern I could defend.' },
+              { from: 'Founder review', to: 'Brief', text: 'Next loop: 3 quick calls with marketers or agency owners in week 1, then test onboarding first.' }
+            ]}
+          />
 
           <section id="sy-method" className="sy-feature">
             <h2>{METHOD.title}</h2>

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import BackToTop from '../components/BackToTop';
 import CaseNav from '../components/LineSidebar/CaseNav';
 import Rich from '../components/Rich';
+import CaseProcess from '../components/CaseProcess';
 import PhonePrototype from '../components/sutra/PhonePrototype';
 import { ScreenViewerProvider, useOpenScreen } from '../components/takshila/basics';
 import { CONCEPTS, DECISIONS, FEATURES, INTRO, JOURNEY, NEXT, PROCESS, PROTOTYPE, RESEARCH, RULES, WORLD } from '../content/sutra';
@@ -25,6 +26,7 @@ const shot = key => SHOTS[`../assets/sutra/${key}.webp`];
 const NAV = [
   { label: 'Overview', selector: '#su-overview' },
   { label: 'The world', selector: '#su-world' },
+  { label: 'Process', selector: '#su-process' },
   { label: 'Research', selector: '#su-research' },
   { label: 'Concepts', selector: '#su-concepts' },
   ...FEATURES.map(f => ({ label: f.title, selector: `#${f.id}` })),
@@ -186,6 +188,25 @@ const Sutra = () => {
             </ol>
             <p className="su-note">{WORLD.note}</p>
           </section>
+
+          <CaseProcess
+            id="su-process"
+            title="How we went into it"
+            intro="A speculative brief, but every rule had to come from real people. We kept going back to what they told us."
+            stages={[
+              { k: 'World', d: 'Five rules for a city that changes every night' },
+              { k: 'Research', d: '5 people interviewed, from a rider to a child' },
+              { k: 'Concepts', d: 'Dor, Moon and a live map, scored on the same questions' },
+              { k: 'Moon', d: 'Guiding, feelings, three modes, getting it wrong, privacy' },
+              { k: 'Prototype', d: 'Prototype, 3D city and film, made with AI tools' }
+            ]}
+            loops={[
+              { from: 'Research', to: 'Research', text: 'Each finding was checked against research, from Kevin Lynch’s The Image of the City to recent work on wayfinding and trust.' },
+              { from: 'Concepts', to: 'Research', text: 'All three directions were scored against what people told us. Moon was the only one that worked with no screen and could show it was unsure.' },
+              { from: 'Prototype', to: 'Research', text: 'Next loop: test first whether people can learn Moon’s signals in a day.' }
+            ]}
+            note={{ at: 4, text: 'with AI' }}
+          />
 
           <section id="su-research" className="sy-feature">
             <h2>{RESEARCH.title}</h2>

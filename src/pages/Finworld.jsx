@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import CaseNav from '../components/LineSidebar/CaseNav';
 import BackToTop from '../components/BackToTop';
 import Rich from '../components/Rich';
+import CaseProcess from '../components/CaseProcess';
 import LiveApp from '../components/finworld/LiveApp';
 import Prototype from '../components/prototype/Prototype';
 import { FINWORLD } from '../content/prototypes';
@@ -27,6 +28,7 @@ const shot = key => SHOTS[`../assets/finworld/screens/${key}.webp`];
 
 const NAV = [
   { label: 'Overview', selector: '#fw-overview' },
+  { label: 'Process', selector: '#fw-process' },
   { label: 'Problem', selector: '#fw-problem' },
   { label: 'One task', selector: '#fw-task' },
   ...FEATURES.map(f => ({ label: f.title, selector: `#${f.id}` })),
@@ -205,6 +207,23 @@ const Finworld = ({ live = 'inline' }) => {
             <Prototype {...FINWORLD} device="laptop" title="Finworld prototype" />
             <LiveApp variant={live} />
           </section>
+
+          <CaseProcess
+            id="fw-process"
+            title="How I went into it"
+            intro="A 55-hour solo sprint with no real users to test with. So the loops ran against my two users on paper, and the next one is planned with real analysts."
+            stages={[
+              { k: 'Problems', d: 'Three problems with financial models: clarity, learning, teamwork' },
+              { k: 'Users', d: 'Riya the Explorer and Aryan the Builder, with opposite needs' },
+              { k: 'One task', d: 'Will the company’s cash last 6 months? Start to end' },
+              { k: 'Design', d: 'Import, dashboard, model builder and Nova, the AI helper' },
+              { k: 'Test plan', d: '5 junior and 3 senior analysts, one task under 3 minutes' }
+            ]}
+            loops={[
+              { from: 'Design', to: 'Users', text: 'Every screen went back to Riya and Aryan: does a beginner see the answer, and does an expert keep control?' },
+              { from: 'Test plan', to: 'Problems', text: 'Next loop: check the three problems with 3 real analysts, then test import with real, messy files.' }
+            ]}
+          />
 
           <section id="fw-problem" className="sy-feature">
             <h2>{ISSUES.title}</h2>

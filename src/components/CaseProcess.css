@@ -1,0 +1,70 @@
+.cp {
+  padding: 24px 0 8px;
+}
+
+.cp-label {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cp-title {
+  margin: 0 0 16px;
+}
+
+.cp-intro {
+  max-width: 680px;
+  margin: 0 0 8px;
+}
+
+.cp-draw svg {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.cp-draw .pr-labels text.is-core,
+.cp-draw .pr-labels text.is-end {
+  font-size: 17px;
+}
+
+.cp-steps {
+  grid-template-columns: repeat(var(--n, 5), 1fr);
+  margin-top: 8px;
+}
+
+.cp-loops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-loops > li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted, rgba(255, 255, 255, 0.7));
+  line-height: 1.55;
+}
+
+.cp-loop-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .cp-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
