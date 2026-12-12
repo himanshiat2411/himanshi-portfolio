@@ -185,9 +185,3 @@
 .process-more:hover {
   border-color: var(--text);
 }
-
-@media (max-width: 720px) {
-  .process-more {
-    margin-left: 0;
-  }
-}
