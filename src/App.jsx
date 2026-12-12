@@ -17,6 +17,7 @@ import Sylus from './pages/Sylus';
 import Sutra from './pages/Sutra';
 import Takshila from './pages/Takshila';
 import Flower from './pages/Flower';
+import HowIDesign from './pages/HowIDesign';
 
 const App = () => {
   const [loading, setLoading] = useState(true);
@@ -47,6 +48,7 @@ const App = () => {
           <Route path="/work/sylus-ai" element={<Sylus />} />
           <Route path="/work/if-i-were-a-flower" element={<Flower />} />
           <Route path="/work/sutra" element={<Sutra />} />
+          <Route path="/how-i-design" element={<HowIDesign />} />
           <Route path="/feedback" element={<Feedback />} />
           <Route path="*" element={<Home />} />
         </Routes>

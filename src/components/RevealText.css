@@ -1,0 +1,24 @@
+.rv-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.rv-word {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rv.is-on .rv-word {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-word {
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,3 +1,4 @@
+import BeforeYouAsk from '../components/BeforeYouAsk';
 import Books from '../components/Books';
 import Hero from '../components/Hero';
 import Intro from '../components/Intro';
@@ -11,6 +12,7 @@ const Home = () => (
     <Process />
     <SelectedWork />
     <Books />
+    <BeforeYouAsk />
   </>
 );
 

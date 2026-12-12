@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { Link } from 'react-router-dom';
+
 import './Process.css';
 
 // Node positions in the 1200 × 440 drawing.
@@ -41,15 +43,6 @@ const makeLoops = () => {
   }
   return loops;
 };
-
-const STEPS = [
-  { n: '01', t: 'Problem', d: 'Start with the problem, not the solution.' },
-  { n: '02', t: 'Research', d: 'Who the people are, what they do today and where it hurts.' },
-  { n: '03', t: 'Insights', d: 'Combine what I learn into a few clear insights.' },
-  { n: '04', t: 'Explore', d: 'Explore and iterate, often with AI, to get to ideas fast.' },
-  { n: '05', t: 'Test', d: 'Put it in front of people and see what breaks.' },
-  { n: '06', t: 'Repeat', d: 'Loop back until it actually works.' },
-];
 
 const Process = () => {
   const ref = useRef(null);
@@ -121,15 +114,9 @@ const Process = () => {
           </svg>
         </div>
 
-        <ol className="process-steps">
-          {STEPS.map((s) => (
-            <li key={s.n}>
-              <span className="process-n">{s.n}</span>
-              <h3>{s.t}</h3>
-              <p>{s.d}</p>
-            </li>
-          ))}
-        </ol>
+        <Link className="process-dive" to="/how-i-design">
+          Know more about it <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </section>
   );

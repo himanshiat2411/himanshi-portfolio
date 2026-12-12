@@ -166,3 +166,40 @@
     transition: none;
   }
 }
+
+.process-dive {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.process-dive:hover {
+  transform: translateY(-2px);
+}
+
+.process-dive span {
+  transition: transform 0.2s ease;
+}
+
+.process-dive:hover span {
+  transform: translateX(4px);
+}
+
+.process-dive {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+}
+
+.process-dive {
+  margin-top: 24px;
+}
