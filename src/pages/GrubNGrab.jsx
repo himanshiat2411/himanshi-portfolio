@@ -5,11 +5,12 @@ import CaseNav from '../components/LineSidebar/CaseNav';
 import BackToTop from '../components/BackToTop';
 import Rich from '../components/Rich';
 import SuccessMetrics from '../components/SuccessMetrics';
+import UiKit from '../components/UiKit';
 import Prototype from '../components/prototype/Prototype';
 import { GRUB } from '../content/prototypes';
 import VideoIntro from '../components/VideoIntro';
 import { ScreenViewerProvider, useOpenScreen } from '../components/takshila/basics';
-import { COMPETITORS, DECISIONS, FEATURES, INTRO, METRICS, NEXT, RESEARCH, TEST } from '../content/grubngrab';
+import { COMPETITORS, DECISIONS, FEATURES, INTRO, KIT, METRICS, NEXT, RESEARCH, TEST } from '../content/grubngrab';
 import introFilm from '../assets/grub-n-grab/videos/1.mp4';
 import prototypeVideo from '../assets/grub-n-grab/videos/2.mp4';
 import './Takshila.css';
@@ -27,6 +28,7 @@ const NAV = [
   { label: 'Overview', selector: '#gg-overview' },
   { label: 'Research', selector: '#gg-research' },
   ...FEATURES.map(f => ({ label: f.title, selector: `#${f.id}` })),
+  { label: 'UI kit', selector: '#gg-kit' },
   { label: 'Testing', selector: '#gg-test' },
   { label: 'Success metrics', selector: '#gg-metrics' },
   { label: 'Learnings', selector: '#gg-next' }
@@ -280,6 +282,8 @@ const GrubNGrab = () => {
               )}
             </section>
           ))}
+
+          <UiKit id="gg-kit" className="sy-feature" kit={KIT} />
 
           <section id="gg-test" className="sy-feature">
             <h2>{TEST.title}</h2>

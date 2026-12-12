@@ -5,13 +5,14 @@ import CaseNav from '../components/LineSidebar/CaseNav';
 import BackToTop from '../components/BackToTop';
 import Rich from '../components/Rich';
 import SuccessMetrics from '../components/SuccessMetrics';
+import UiKit from '../components/UiKit';
 import CaseProcess from '../components/CaseProcess';
 import LiveApp from '../components/finworld/LiveApp';
 import Prototype from '../components/prototype/Prototype';
 import { FINWORLD } from '../content/prototypes';
 import FilmIntro from '../components/finworld/FilmIntro';
 import { ScreenViewerProvider, useOpenScreen } from '../components/takshila/basics';
-import { DECISIONS, FEATURES, INTRO, ISSUES, METRICS, REFLECTION, TASK, TEST, USERS } from '../content/finworld';
+import { DECISIONS, FEATURES, INTRO, ISSUES, KIT, METRICS, REFLECTION, TASK, TEST, USERS } from '../content/finworld';
 import walkthrough from '../assets/finworld/walkthrough.mp4';
 import coreIssues from '../assets/finworld/core-issues.webp';
 import walkthroughPoster from '../assets/finworld/walkthrough-poster.webp';
@@ -33,6 +34,7 @@ const NAV = [
   { label: 'Problem', selector: '#fw-problem' },
   { label: 'One task', selector: '#fw-task' },
   ...FEATURES.map(f => ({ label: f.title, selector: `#${f.id}` })),
+  { label: 'UI kit', selector: '#fw-kit' },
   { label: 'Testing', selector: '#fw-test' },
   { label: 'Success metrics', selector: '#fw-metrics' },
   { label: 'Reflection', selector: '#fw-reflect' }
@@ -290,6 +292,8 @@ const Finworld = ({ live = 'inline' }) => {
               )}
             </section>
           ))}
+
+          <UiKit id="fw-kit" className="sy-feature" kit={KIT} />
 
           <section id="fw-test" className="sy-feature">
             <h2>{TEST.title}</h2>

@@ -1,0 +1,232 @@
+.uk .uk-label {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 11px !important;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent, #c6ff3d);
+}
+
+/* Finworld, Sylus and Grub n Grab number their section headings, so the label would repeat it. */
+.sy-feature .uk-label {
+  display: none;
+}
+
+.uk .uk-intro {
+  max-width: 680px;
+}
+
+.uk .uk-sub {
+  margin: 32px 0 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- Colours ---------- */
+.uk-colors {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uk-colors li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.uk-chip {
+  height: 44px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.uk-colors strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text, #fff);
+}
+
+.uk-colors code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Components ---------- */
+.uk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uk-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 130px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #f4f4f2;
+  overflow: hidden;
+}
+
+.uk-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.uk .uk-name {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text, #fff);
+}
+
+.uk .uk-note {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- Accessibility ---------- */
+.uk-a11y {
+  margin-top: 8px;
+}
+
+.uk .uk-a11y-intro {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.uk-table {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.uk-row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.5fr 0.7fr 2fr;
+  gap: 20px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.uk-head {
+  padding: 10px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.uk-pair {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.uk-sample {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.uk-ratio {
+  font-family: var(--font-mono);
+  color: var(--text, #fff);
+}
+
+.uk-result {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.uk-result.is-pass {
+  background: rgba(198, 255, 61, 0.16);
+  color: var(--accent, #c6ff3d);
+}
+
+.uk-result.is-large {
+  background: rgba(255, 200, 80, 0.16);
+  color: #ffd27a;
+}
+
+.uk-result.is-fail {
+  background: rgba(255, 110, 110, 0.16);
+  color: #ff9a9a;
+}
+
+.uk-mean {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.uk-notes {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding-left: 18px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+@media (max-width: 700px) {
+  .uk-colors {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .uk-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .uk-stage {
+    height: 100px;
+  }
+
+  .uk-head {
+    display: none;
+  }
+
+  .uk-row {
+    grid-template-columns: auto 1fr;
+    gap: 6px 12px;
+  }
+
+  .uk-row > :first-child,
+  .uk-row > :last-child {
+    grid-column: 1 / -1;
+  }
+}

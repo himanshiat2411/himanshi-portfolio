@@ -401,3 +401,39 @@ export const METRICS = {
     { metric: '“Where is my order?” tickets', what: 'Support questions about delivery, per 100 orders', why: 'Tests whether delivery dates on the product page and order tracking calm delivery anxiety.' }
   ]
 };
+
+// UI kit: real components cropped from the final Takshila screens, brand colours from those screens,
+// and contrast ratios measured on the exported designs (WCAG 2.2).
+const tkKit = import.meta.glob('../assets/takshila/kit/*.webp', { eager: true, import: 'default' });
+const tk = k => tkKit[`../assets/takshila/kit/${k}.webp`];
+export const KIT = {
+  intro: 'The parts the redesigned screens are built from, cropped from the final designs, with the accessibility checks I ran on them.',
+  colors: [
+    { name: 'Plum ink', hex: '#2B1016', use: 'Primary buttons, text' },
+    { name: 'Plum', hex: '#6D3B54', use: 'Active tabs, slider' },
+    { name: 'Gold', hex: '#C09435', use: 'Price, current step' },
+    { name: 'Cream', hex: '#F5EFE7', use: 'Page background' },
+    { name: 'Sand', hex: '#EFE4CF', use: 'Panels, highlights' },
+    { name: 'Mist blue', hex: '#9CBBCC', use: 'Generate button' }
+  ],
+  components: [
+    { img: tk('order-buttons'), label: 'Secondary and primary buttons' },
+    { img: tk('create-button'), label: 'Primary with icon' },
+    { img: tk('metal-swatches'), label: 'Metal swatches' },
+    { img: tk('size-chips'), label: 'Size chips' },
+    { img: tk('shape-tiles'), label: 'Shape tiles' },
+    { img: tk('status-badge'), label: 'Status badge' }
+  ],
+  a11y: {
+    contrast: [
+      { what: 'White text on plum buttons', pair: ['#FFFFFF', '#2A1016'], ratio: '15.6:1', result: 'pass', note: 'Passes AAA.' },
+      { what: 'Grey labels on cream (shape names)', pair: ['#665055', '#FBF7F4'], ratio: '6.9:1', result: 'pass', note: 'Passes AA for small text.' },
+      { what: '“Made with AI” badge', pair: ['#67595F', '#E5E9E8'], ratio: '5.4:1', result: 'pass', note: 'Passes AA.' },
+      { what: 'Gold price on cream', pair: ['#A77A16', '#F9F5F0'], ratio: '3.6:1', result: 'large', note: 'Fine for the 40px price, not for small text. Gold stays on large numbers only.' }
+    ],
+    notes: [
+      'Not colour alone: every metal swatch carries its karat (10K, 14K, 18K), the chosen one is also written out (“18K Yellow gold”), and selected sizes and shapes get a thick border, not just a tint.',
+      'The order stepper pairs each state with an icon, a label and a date, so it reads without colour.'
+    ]
+  }
+};

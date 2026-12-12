@@ -213,3 +213,36 @@ export const METRICS = {
     { metric: 'Client approval time', what: 'Hours from draft to client sign-off in the Agency workspace', why: 'Tests the agency home built around clients.' }
   ]
 };
+
+// UI kit: real components cropped from the final Sylus screens, colours from those screens, and
+// contrast ratios measured on the exported designs (WCAG 2.2).
+const syKit = import.meta.glob('../assets/sylus/kit/*.webp', { eager: true, import: 'default' });
+const sk = k => syKit[`../assets/sylus/kit/${k}.webp`];
+export const KIT = {
+  intro: 'The parts Sylus is built from, cropped from the final screens, with the accessibility checks I ran on them.',
+  colors: [
+    { name: 'Charcoal', hex: '#232323', use: 'Primary buttons, active pills' },
+    { name: 'Violet', hex: '#C56ED4', use: 'Gradient start' },
+    { name: 'Rose', hex: '#EA6D99', use: 'Gradient end' },
+    { name: 'Magenta', hex: '#AE00A1', use: 'Progress' },
+    { name: 'Slate tint', hex: '#F1F5F9', use: 'Chips, active nav' },
+    { name: 'Slate', hex: '#8D9CA7', use: 'Secondary text' }
+  ],
+  components: [
+    { img: sk('dark-button'), label: 'Primary button' },
+    { img: sk('nav-buttons'), label: 'Back and gradient Continue' },
+    { img: sk('text-input'), label: 'Text input' },
+    { img: sk('hashtag-chips'), label: 'Hashtag chips' },
+    { img: sk('segmented'), label: 'Segmented pills' },
+    { img: sk('progress'), label: 'Progress bar' }
+  ],
+  a11y: {
+    contrast: [
+      { what: 'White text on charcoal buttons', pair: ['#FFFFFF', '#232323'], ratio: '15.7:1', result: 'pass', note: 'Passes AAA.' }
+    ],
+    notes: [
+      'Not colour alone: the onboarding bar also says “3 / 5”, and a valid brand name gets a check icon, not just a green border.',
+      'Click targets: the LinkedIn / IG / X pills are about 24px tall, right at the WCAG 2.2 minimum. I’d make them 32px. Skip is about 36px.'
+    ]
+  }
+};

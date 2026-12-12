@@ -5,6 +5,7 @@ import CaseNav from '../components/LineSidebar/CaseNav';
 import BackToTop from '../components/BackToTop';
 import Rich from '../components/Rich';
 import SuccessMetrics from '../components/SuccessMetrics';
+import UiKit from '../components/UiKit';
 import CaseProcess from '../components/CaseProcess';
 import Prototype from '../components/prototype/Prototype';
 import { SYLUS } from '../content/prototypes';
@@ -12,7 +13,7 @@ import FilmIntro from '../components/finworld/FilmIntro';
 import sylusFilm from '../assets/sylus/film/intro.mp4';
 import sylusFilmPortrait from '../assets/sylus/film/intro-portrait.mp4';
 import { ScreenViewerProvider, useOpenScreen } from '../components/takshila/basics';
-import { DECISIONS, FEATURES, INTRO, METHOD, METRICS, NEXT, REFLECTION } from '../content/sylus';
+import { DECISIONS, FEATURES, INTRO, KIT, METHOD, METRICS, NEXT, REFLECTION } from '../content/sylus';
 import './Takshila.css';
 import './Sylus.css';
 import './CaseLight.css';
@@ -23,7 +24,7 @@ import './CaseLight.css';
 const SHOTS = import.meta.glob('../assets/sylus/*.webp', { eager: true, import: 'default' });
 const shot = key => SHOTS[`../assets/sylus/${key}.webp`];
 
-const NAV = [{ label: 'Overview', selector: '#sy-overview' }, { label: 'Process', selector: '#sy-process' }, { label: 'How I decided', selector: '#sy-method' }, ...FEATURES.map(f => ({ label: f.title, selector: `#${f.id}` })), { label: 'Success metrics', selector: '#sy-metrics' }, { label: 'Reflection', selector: '#sy-reflect' }];
+const NAV = [{ label: 'Overview', selector: '#sy-overview' }, { label: 'Process', selector: '#sy-process' }, { label: 'How I decided', selector: '#sy-method' }, ...FEATURES.map(f => ({ label: f.title, selector: `#${f.id}` })), { label: 'UI kit', selector: '#sy-kit' }, { label: 'Success metrics', selector: '#sy-metrics' }, { label: 'Reflection', selector: '#sy-reflect' }];
 
 const NAV_THEME = { accent: '#ffffff', text: '#8f8a9e', marker: '#3a3446', panel: '#000000' };
 
@@ -353,6 +354,8 @@ const Sylus = () => {
               <Switcher screens={f.screens} />
             </section>
           ))}
+
+          <UiKit id="sy-kit" className="sy-feature" kit={KIT} />
 
           <SuccessMetrics id="sy-metrics" className="sy-feature" intro={METRICS.intro} items={METRICS.items} />
 

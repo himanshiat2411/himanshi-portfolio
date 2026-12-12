@@ -157,3 +157,36 @@ export const METRICS = {
     { metric: 'Model reuse', what: 'Models built from saved data sources or shared with a teammate', why: 'Tests the teamwork problem: fewer copied files and clashing versions.' }
   ]
 };
+
+// UI kit: real components cropped from the final Finworld screens, colours from those screens and the
+// coded prototype, and contrast ratios measured on the exported designs (WCAG 2.2).
+const fwKit = import.meta.glob('../assets/finworld/kit/*.webp', { eager: true, import: 'default' });
+const fw = k => fwKit[`../assets/finworld/kit/${k}.webp`];
+export const KIT = {
+  intro: 'The parts the four tools share, cropped from the final screens, with the accessibility checks I ran on them.',
+  colors: [
+    { name: 'Finworld blue', hex: '#2266FF', use: 'Primary buttons, sidebar, links' },
+    { name: 'Ink', hex: '#1D2134', use: 'Headings and text' },
+    { name: 'Muted', hex: '#6B7280', use: 'Helper text' },
+    { name: 'Canvas', hex: '#F6F8FC', use: 'Panels' },
+    { name: 'Success green', hex: '#269C74', use: 'Mapped, positive change' },
+    { name: 'Line', hex: '#E5E7EB', use: 'Borders, dividers' }
+  ],
+  components: [
+    { img: fw('buttons'), label: 'Secondary and primary buttons' },
+    { img: fw('search'), label: 'Search' },
+    { img: fw('stepper'), label: 'Step tabs' },
+    { img: fw('mapping-rows'), label: 'Column mapping row' },
+    { img: fw('status-legend'), label: 'Status legend' },
+    { img: fw('progress-bars'), label: 'Progress bars' }
+  ],
+  a11y: {
+    contrast: [
+      { what: 'White text on blue buttons', pair: ['#FFFFFF', '#2266FF'], ratio: '4.5:1', result: 'pass', note: 'Passes AA, just. No lighter blue for text buttons.' }
+    ],
+    notes: [
+      'Not colour alone: mapping status uses an icon, a word and a count (Mapped, Required, Missing, Skipped), and change badges use an arrow as well as green or red.',
+      'Click targets: the smallest controls, the + and − steppers, are about 28px, above the WCAG 2.2 minimum of 24px.'
+    ]
+  }
+};

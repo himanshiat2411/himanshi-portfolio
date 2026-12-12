@@ -34,6 +34,7 @@ import BackToTop from '../components/BackToTop';
 import StudioDecision from '../components/takshila/StudioDecision';
 import Rich from '../components/Rich';
 import SuccessMetrics from '../components/SuccessMetrics';
+import UiKit from '../components/UiKit';
 import CaseNav from '../components/LineSidebar/CaseNav';
 import StakeholderMap from '../components/StakeholderMap';
 import { ScreenViewerProvider, SectionLabel, useOpenScreen, useReveal } from '../components/takshila/basics';
@@ -42,7 +43,7 @@ import takshilaFilm from '../assets/takshila/film/intro.mp4';
 import takshilaFilmPortrait from '../assets/takshila/film/intro-portrait.mp4';
 import { ChoiceRow, CompareStack, DecisionBlock, InsightCard, PhaseCards } from '../components/takshila/cards';
 import { NodeStrip, RoundsStrip, VisualCheckpoint } from '../components/takshila/visuals';
-import { APPROACH, BUILD, CONTEXT, DECISIONS, FUN, HERO, IMPACT, METRICS, PHASE_1, PHASE_2, PHASE_3, REFLECTION, RESEARCH, WORK } from '../content/takshila';
+import { APPROACH, BUILD, CONTEXT, DECISIONS, FUN, HERO, IMPACT, KIT, METRICS, PHASE_1, PHASE_2, PHASE_3, REFLECTION, RESEARCH, WORK } from '../content/takshila';
 import '../components/takshila/takshila-parts.css';
 import './Takshila.css';
 
@@ -232,6 +233,7 @@ const NAV = [
   { label: 'US festive season', selector: '#phase-2' },
   { label: 'Redesign', selector: '#phase-1' },
   { label: 'Build', selector: '#tk-build' },
+  { label: 'UI kit', selector: '#tk-kit' },
   { label: 'Impact', selector: '#tk-impact' },
   { label: 'Success metrics', selector: '#tk-metrics' },
   { label: 'Reflection', selector: '#tk-reflection' }
@@ -471,6 +473,8 @@ const Takshila = () => {
               </div>
             </div>
           </section>
+
+          <UiKit id="tk-kit" className="tk-section" kit={KIT} />
 
           {/* Impact */}
           <section className="tk-section" id="tk-impact">

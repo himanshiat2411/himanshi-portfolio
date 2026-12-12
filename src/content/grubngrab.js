@@ -183,3 +183,37 @@ export const METRICS = {
     { metric: 'Reports per 100 deals', what: 'Scam, no-show or dispute reports', why: 'The real test of “every profile is a real student”.' }
   ]
 };
+
+// UI kit: real components cropped from the final Grub'n Grab screens, colours from those screens,
+// and contrast ratios measured on the exported designs (WCAG 2.2).
+const ggKit = import.meta.glob('../assets/grub-n-grab/kit/*.webp', { eager: true, import: 'default' });
+const gg = k => ggKit[`../assets/grub-n-grab/kit/${k}.webp`];
+export const KIT = {
+  intro: 'The parts the app is built from, cropped from the final screens, with the accessibility checks I ran on them.',
+  colors: [
+    { name: 'Campus green', hex: '#024A3F', use: 'Primary buttons, app bar, nav' },
+    { name: 'Off-white', hex: '#FFFAF9', use: 'Screen background' },
+    { name: 'Field grey', hex: '#EAECED', use: 'Input fills' },
+    { name: 'Lime', hex: '#E2EABA', use: '“New” badge' },
+    { name: 'Error red', hex: '#9C2B27', use: 'Error text and borders' },
+    { name: 'Info blue', hex: '#0C8DEA', use: 'Privacy note icon' }
+  ],
+  components: [
+    { img: gg('primary-button'), label: 'Primary and text button' },
+    { img: gg('text-field'), label: 'Text field' },
+    { img: gg('error-field'), label: 'Error state' },
+    { img: gg('search-bar'), label: 'Search' },
+    { img: gg('product-card'), label: 'Product card' },
+    { img: gg('bottom-nav'), label: 'Bottom navigation' }
+  ],
+  a11y: {
+    contrast: [
+      { what: 'White text on green buttons', pair: ['#FFFFFF', '#024A3F'], ratio: '10.2:1', result: 'pass', note: 'Passes AAA.' },
+      { what: 'Error text on the background', pair: ['#9C2B27', '#FFFAF9'], ratio: '7.3:1', result: 'pass', note: 'Passes AA.' }
+    ],
+    notes: [
+      'Not colour alone: every error has a red border, an icon and a written fix, so it reads for people who can’t see red.',
+      'Tap targets: Continue is about 50pt tall and category chips about 52pt, above the 44pt touch guideline. Chat and Buy are about 38pt: fine for WCAG’s 24pt minimum, but I’d raise them to 44pt.'
+    ]
+  }
+};
