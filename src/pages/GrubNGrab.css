@@ -24,6 +24,7 @@
 }
 
 .gg-phone {
+  min-width: 0;
   flex: 1 1 0;
   max-width: 220px;
   cursor: zoom-in;
@@ -90,6 +91,7 @@
 
 /* Competitor table */
 .gg-table-wrap {
+  position: relative;
   overflow-x: auto;
   margin: 16px 0 0;
 }

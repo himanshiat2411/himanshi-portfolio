@@ -2,10 +2,11 @@
   padding: 24px 0 8px;
 }
 
-.cp-label {
+.cp .cp-label,
+.sy-feature .cp-label {
   margin: 0 0 12px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11px !important;
   letter-spacing: 2.5px;
   text-transform: uppercase;
   color: var(--accent);
@@ -68,3 +69,20 @@
   }
 }
 
+
+.cp-draw.is-vertical {
+  overflow: visible;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.cp-draw.is-vertical svg {
+  min-width: 0;
+  max-width: 400px;
+}
+
+.cp-draw.is-vertical .pr-labels text,
+.cp-draw.is-vertical .pr-labels text.is-core,
+.cp-draw.is-vertical .pr-labels text.is-end {
+  font-size: 14px;
+}

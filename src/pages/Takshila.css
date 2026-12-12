@@ -3,6 +3,7 @@
    plus the tones Takshila's screens use: blush pages, sand fields with a gold underline, mauve tracks.
    Gold is too light for small text on cream (2.4:1), so text uses a deeper antique gold (5.4:1). */
 .tk {
+  overflow-x: clip;
   /* The case study uses the site palette: black, white and the neon accent.
      Recreated Takshila product screens restore the brand palette (see .tk-brand below). */
   --tk-bg: var(--bg, #0a0a0a);

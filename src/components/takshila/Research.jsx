@@ -1,4 +1,5 @@
 import CaseProcess from '../CaseProcess';
+import papersSheet from '../../assets/takshila/research/papers-sheet.webp';
 // Research-first sections for the Takshila case study: plan → recruit → interviews → synthesis → JTBD
 // → competitors → secondary research. All content comes from the team's research files and FigJam board.
 import affinityBudget from '../../assets/takshila/research/affinity-budget.webp';
@@ -486,16 +487,6 @@ export const CompetitorMethod = () => (
 );
 
 /* ---------- 6. Secondary research ---------- */
-const PAPERS = [
-  { t: 'Adaptive Prompt Elicitation for Text-to-Image Generation', a: 'Wen', use: 'Ask before you generate' },
-  { t: 'Promptify: Interactive Prompt Exploration with LLMs', a: 'Brade et al.', use: 'Ask before you generate' },
-  { t: 'The Effects of Generative AI on Design Fixation', a: 'Wadinambiarachchi et al.', use: 'Ask before you generate' },
-  { t: 'Choice Overload: A Conceptual Review and Meta-Analysis', a: 'Chernev, Böckenholt, Goodman', use: 'Three options' },
-  { t: 'The Paradox of Choice', a: 'Schwartz', use: 'Three options' },
-  { t: 'Pagination vs Infinite Scrolling in Leisure Browsing', a: 'Campbell, Chin, Lee', use: 'Feed checkpoint' },
-  { t: 'Infinite Scrolling Is Not for Every Website', a: 'Loranger, NN/g', use: 'Feed checkpoint' }
-];
-
 export const SecondaryResearch = () => (
   <section className="tk-section" id="tk-papers">
     <h2>Checking our ideas against research</h2>
@@ -504,17 +495,9 @@ export const SecondaryResearch = () => (
       <strong>15 HCI and behavioural papers</strong> and wrote a hypothesis before each big Design Studio decision. A
       few that shaped the work:
     </p>
-    <ul className="rs-papers">
-      {PAPERS.map(p => (
-        <li key={p.t}>
-          <span>
-            <strong>{p.t}</strong>
-            <em>{p.a}</em>
-          </span>
-          <span className="rs-tag">{p.use}</span>
-        </li>
-      ))}
-    </ul>
+    <figure className="rs-papers-sheet">
+      <img src={papersSheet} alt="Our research paper tracker: each paper's authors, title, audience, objective, methodology and outcome" loading="lazy" />
+    </figure>
     <blockquote className="rs-hypo">
       <span>My hypothesis</span>
       Show many AI designs and people stop choosing one. They start building an imaginary fifth from parts of each,

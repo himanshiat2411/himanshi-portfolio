@@ -67,13 +67,72 @@ const draw = (stages, loops) => {
     }
   });
 
-  return { xs, links, arcs };
+  return { w: W, h: H, pos: xs.map((x) => [x, MID]), links, arcs };
+};
+
+// Phones: the same story top to bottom, with the loop-backs arcing out to the right.
+const drawV = (stages, loops) => {
+  const r = rng(11 + stages.length * 13);
+  const VW = 400;
+  const LX = 120;
+  const GAP = 104;
+  const ys = stages.map((_, i) => 50 + i * GAP);
+  const VH = ys[ys.length - 1] + 50;
+  const at = (name) => ys[stages.findIndex((s) => s.k === name)];
+  const edge = (k) => LX + k.length * 4.9 + 12;
+
+  const links = ys.slice(0, -1).map((y, i) => {
+    const w = (r() - 0.5) * 22;
+    return `M${LX},${y + 16} C${f(LX + w)},${f(y + 40)} ${f(LX - w)},${f(y + GAP - 40)} ${LX},${y + GAP - 22}`;
+  });
+
+  const arcs = [];
+  loops.forEach((l) => {
+    const a = at(l.from);
+    const b = at(l.to);
+    if (a === undefined || b === undefined) return;
+    const k = l.from;
+    const x0 = edge(k);
+    if (a === b) {
+      for (let i = 0; i < 12; i += 1) {
+        const sy = a - 14 + r() * 20;
+        const ey = a - 14 + r() * 20;
+        const out = 40 + r() * 70;
+        const sp = 20 + r() * 35;
+        arcs.push({ d: `M${f(x0)},${f(sy)} C${f(x0 + out)},${f(sy - sp)} ${f(x0 + out)},${f(ey + sp)} ${f(x0)},${f(ey)}`, accent: i % 6 === 0 });
+      }
+      return;
+    }
+    const x1 = edge(l.to);
+    const span = Math.abs(a - b);
+    for (let i = 0; i < 6; i += 1) {
+      const out = Math.min(60 + span * 0.3 + r() * 40, VW - Math.max(x0, x1) + 60);
+      const sa = a - 6 + (r() - 0.5) * 12;
+      const eb = b - 6 + (r() - 0.5) * 12;
+      arcs.push({ d: `M${f(x0)},${f(sa)} C${f(x0 + out)},${f(sa)} ${f(x1 + out)},${f(eb)} ${f(x1)},${f(eb)}`, accent: i === 0, back: i === 0 });
+    }
+  });
+
+  return { w: VW, h: VH, pos: ys.map((y) => [LX, y]), links, arcs, vertical: true };
+};
+
+const useNarrow = () => {
+  const q = '(max-width: 640px)';
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches);
+  useEffect(() => {
+    const m = window.matchMedia(q);
+    const on = () => setNarrow(m.matches);
+    m.addEventListener('change', on);
+    return () => m.removeEventListener('change', on);
+  }, []);
+  return narrow;
 };
 
 const CaseProcess = ({ id, label = 'Process', title, intro, stages, loops, note }) => {
   const ref = useRef(null);
   const [drawn, setDrawn] = useState(false);
-  const { xs, links, arcs } = useMemo(() => draw(stages, loops), [stages, loops]);
+  const narrow = useNarrow();
+  const { w, h, pos, links, arcs, vertical } = useMemo(() => (narrow ? drawV : draw)(stages, loops), [narrow, stages, loops]);
 
   useEffect(() => {
     const el = ref.current;
@@ -99,8 +158,8 @@ const CaseProcess = ({ id, label = 'Process', title, intro, stages, loops, note 
       <h2 className="cp-title">{title}</h2>
       {intro && <p className="cp-intro">{intro}</p>}
 
-      <div className={`process-draw cp-draw${drawn ? ' is-drawn' : ''}`}>
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${stages.map((s) => s.k).join(', then ')}. ${loops.length} places where the work looped back.`}>
+      <div className={`process-draw cp-draw${vertical ? ' is-vertical' : ''}${drawn ? ' is-drawn' : ''}`}>
+        <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`${stages.map((s) => s.k).join(', then ')}. ${loops.length} places where the work looped back.`}>
           <defs>
             <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
               <path d="M1,1 L8,5 L1,9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
@@ -127,12 +186,12 @@ const CaseProcess = ({ id, label = 'Process', title, intro, stages, loops, note 
 
           <g className="pr-labels">
             {stages.map((s, i) => (
-              <text key={s.k} x={xs[i]} y={MID + 6} className={i === last ? 'is-end' : 'is-core'}>
+              <text key={s.k} x={pos[i][0]} y={pos[i][1] + 6} className={i === last ? 'is-end' : 'is-core'}>
                 {s.k.toUpperCase()}
               </text>
             ))}
             {note && (
-              <text x={xs[note.at] ?? xs[0]} y={MID + 34} className="pr-note">
+              <text x={(pos[note.at] ?? pos[0])[0]} y={(pos[note.at] ?? pos[0])[1] + 30} className="pr-note">
                 {note.text}
               </text>
             )}

@@ -1,6 +1,7 @@
 /* Hero — from the Figma frame. It fills one screen: type and photo scale with the
    viewport height as well as its width, and text and photo are centred on each other. */
 .about-hero {
+  overflow-x: clip;
   display: flex;
   align-items: center;
   min-height: 100vh;
