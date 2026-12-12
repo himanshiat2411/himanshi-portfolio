@@ -10,7 +10,7 @@ const QA = [
   },
   {
     q: 'Chemical engineering to design?',
-    a: 'B.Tech in Chemical Engineering from NIT Agartala, 2025. It taught me to think in systems and data, and I still design that way.'
+    a: 'Engineering taught me to think in systems and data, and I still design that way. My design journey started as Vice President of the Fine Arts Club, where I got into graphic design and then UI/UX.'
   },
   {
     q: 'Have you worked on a real product?',

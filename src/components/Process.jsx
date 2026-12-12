@@ -114,8 +114,8 @@ const Process = () => {
           </svg>
         </div>
 
-        <Link className="process-dive" to="/how-i-design">
-          Know more about it <span aria-hidden="true">→</span>
+        <Link className="intro-more process-more" to="/how-i-design">
+          Know more about it →
         </Link>
       </div>
     </section>
