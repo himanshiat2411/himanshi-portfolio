@@ -201,3 +201,15 @@ export const NEXT = {
     'Not live yet, so no usage numbers. First I would measure onboarding drop-off, how often the AI brand is kept as is, and client approval time.'
   ]
 };
+
+// What I would track once the product is live. Not live yet, so none of this was measured.
+export const METRICS = {
+  intro: 'Sylus isn’t live yet, so these are the numbers I would track first, each tied to a decision above.',
+  items: [
+    { metric: 'Onboarding completion', what: 'People who paste a link and finish with a brand set up', why: 'Onboarding is the step most likely to lose people.' },
+    { metric: 'AI brand kept as is', what: 'Brands accepted without edits after reading the link', why: 'Tests whether learning the brand from a link really replaces the long form.' },
+    { metric: 'Time to first post', what: 'Minutes from sign-up to the first post scheduled', why: 'Tests the four-step post flow.' },
+    { metric: 'Planned posts published', what: 'Share of posts from the monthly planner that go out', why: 'Shows whether three answers really give a usable month of content.' },
+    { metric: 'Client approval time', what: 'Hours from draft to client sign-off in the Agency workspace', why: 'Tests the agency home built around clients.' }
+  ]
+};

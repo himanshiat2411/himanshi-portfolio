@@ -145,3 +145,15 @@ export const REFLECTION = {
   well: ['Two clear users shaped every screen.', 'One design language across four tools.', 'A full flow, import to insight, in 55 hours.'],
   differently: ['Talk to 3 real analysts first.', 'Check the three problems with them before solving them.', 'Test import with real, messy files.']
 };
+
+// What I would track once the product is live. Nothing here was measured; it was a design assignment.
+export const METRICS = {
+  intro: 'There were no real users in the sprint, so these are the numbers I would track first, each tied to a decision above.',
+  items: [
+    { metric: 'Time to first dashboard', what: 'Minutes from file upload to the first chart', why: 'The core promise: a spreadsheet becomes answers, with a target of under 3 minutes.' },
+    { metric: 'Import without help', what: 'Imports that finish the Map columns step with no errors or support', why: 'Tests the Map columns step and flagging data issues before modeling.' },
+    { metric: 'Beginner activation', what: 'New users like Riya who answer a real question in their first session', why: 'Checks that one dashboard works for beginners, not just experts.' },
+    { metric: 'Nova apply rate', what: 'Nova suggestions applied, compared with dismissed', why: 'Shows whether the AI helper is useful while people stay in control.' },
+    { metric: 'Model reuse', what: 'Models built from saved data sources or shared with a teammate', why: 'Tests the teamwork problem: fewer copied files and clashing versions.' }
+  ]
+};

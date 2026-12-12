@@ -33,6 +33,7 @@ import { CompetitorMethod, InterviewNotes, ProcessOverview, Recruiting, Research
 import BackToTop from '../components/BackToTop';
 import StudioDecision from '../components/takshila/StudioDecision';
 import Rich from '../components/Rich';
+import SuccessMetrics from '../components/SuccessMetrics';
 import CaseNav from '../components/LineSidebar/CaseNav';
 import StakeholderMap from '../components/StakeholderMap';
 import { ScreenViewerProvider, SectionLabel, useOpenScreen, useReveal } from '../components/takshila/basics';
@@ -41,7 +42,7 @@ import takshilaFilm from '../assets/takshila/film/intro.mp4';
 import takshilaFilmPortrait from '../assets/takshila/film/intro-portrait.mp4';
 import { ChoiceRow, CompareStack, DecisionBlock, InsightCard, PhaseCards } from '../components/takshila/cards';
 import { NodeStrip, RoundsStrip, VisualCheckpoint } from '../components/takshila/visuals';
-import { APPROACH, BUILD, CONTEXT, DECISIONS, FUN, HERO, IMPACT, PHASE_1, PHASE_2, PHASE_3, REFLECTION, RESEARCH, WORK } from '../content/takshila';
+import { APPROACH, BUILD, CONTEXT, DECISIONS, FUN, HERO, IMPACT, METRICS, PHASE_1, PHASE_2, PHASE_3, REFLECTION, RESEARCH, WORK } from '../content/takshila';
 import '../components/takshila/takshila-parts.css';
 import './Takshila.css';
 
@@ -232,6 +233,7 @@ const NAV = [
   { label: 'Redesign', selector: '#phase-1' },
   { label: 'Build', selector: '#tk-build' },
   { label: 'Impact', selector: '#tk-impact' },
+  { label: 'Success metrics', selector: '#tk-metrics' },
   { label: 'Reflection', selector: '#tk-reflection' }
 ];
 
@@ -490,6 +492,8 @@ const Takshila = () => {
             </ul>
             <p className="tk-honesty"><Rich text={IMPACT.honesty} /></p>
           </section>
+
+          <SuccessMetrics id="tk-metrics" className="tk-section" intro={METRICS.intro} items={METRICS.items} />
 
           {/* Reflection */}
           <section className="tk-section tk-band" data-band="blush" id="tk-reflection">

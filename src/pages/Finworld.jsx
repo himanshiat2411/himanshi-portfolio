@@ -4,13 +4,14 @@ import { Link } from 'react-router-dom';
 import CaseNav from '../components/LineSidebar/CaseNav';
 import BackToTop from '../components/BackToTop';
 import Rich from '../components/Rich';
+import SuccessMetrics from '../components/SuccessMetrics';
 import CaseProcess from '../components/CaseProcess';
 import LiveApp from '../components/finworld/LiveApp';
 import Prototype from '../components/prototype/Prototype';
 import { FINWORLD } from '../content/prototypes';
 import FilmIntro from '../components/finworld/FilmIntro';
 import { ScreenViewerProvider, useOpenScreen } from '../components/takshila/basics';
-import { DECISIONS, FEATURES, INTRO, ISSUES, REFLECTION, TASK, TEST, USERS } from '../content/finworld';
+import { DECISIONS, FEATURES, INTRO, ISSUES, METRICS, REFLECTION, TASK, TEST, USERS } from '../content/finworld';
 import walkthrough from '../assets/finworld/walkthrough.mp4';
 import coreIssues from '../assets/finworld/core-issues.webp';
 import walkthroughPoster from '../assets/finworld/walkthrough-poster.webp';
@@ -33,6 +34,7 @@ const NAV = [
   { label: 'One task', selector: '#fw-task' },
   ...FEATURES.map(f => ({ label: f.title, selector: `#${f.id}` })),
   { label: 'Testing', selector: '#fw-test' },
+  { label: 'Success metrics', selector: '#fw-metrics' },
   { label: 'Reflection', selector: '#fw-reflect' }
 ];
 
@@ -298,6 +300,8 @@ const Finworld = ({ live = 'inline' }) => {
               ))}
             </ul>
           </section>
+
+          <SuccessMetrics id="fw-metrics" className="sy-feature" intro={METRICS.intro} items={METRICS.items} />
 
           <section id="fw-reflect" className="sy-feature">
             <h2>{REFLECTION.title}</h2>

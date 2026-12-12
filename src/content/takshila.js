@@ -388,3 +388,16 @@ export const ORDER = {
     { name: 'Delivered', state: 'pending', icon: 'box' }
   ]
 };
+
+// What I would track once the redesign is live. None of this was measured during my time.
+export const METRICS = {
+  intro: 'The redesign wasn’t live with users during my time, so these are the numbers I would track first, each tied to a decision above.',
+  items: [
+    { metric: 'Checkout conversion', what: 'Share of carts that become paid orders', why: 'Tests the shorter 5–6 click checkout and guest checkout, and drives festive-season revenue.' },
+    { metric: 'Drop-off by checkout step', what: 'Where people leave, from cart to payment', why: 'Shows which step to fix next, instead of guessing.' },
+    { metric: 'Guest-to-account rate', what: 'Guests who create an account after their first order', why: 'Checks the trade-off of guest checkout: is it harder to bring guests back?' },
+    { metric: 'Design Studio iterations', what: 'How many versions people generate before they settle on one, and which version they choose', why: 'Fewer rounds means the questions up front captured their idea, instead of people regenerating until it looks close.' },
+    { metric: 'First-version checkout rate', what: 'Share of Studio sessions where people pick a design from the first set and go on to checkout', why: 'The clearest test of asking before generating: did the questionnaire get it right the first time?' },
+    { metric: '“Where is my order?” tickets', what: 'Support questions about delivery, per 100 orders', why: 'Tests whether delivery dates on the product page and order tracking calm delivery anxiety.' }
+  ]
+};

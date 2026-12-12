@@ -171,3 +171,15 @@ export const NEXT = {
     'Trust was the real product. Next time I would test the verification flow first, since it is the step most likely to make people quit.'
   ]
 };
+
+// What I would track once the app is live. None of this was measured; the project wasn't launched.
+export const METRICS = {
+  intro: 'The app wasn’t launched, so these are the numbers I would track first, each tied to a decision above.',
+  items: [
+    { metric: 'Verification completion', what: 'Students who start sign-up and finish ID and selfie checks', why: 'Verification is the step most likely to make people quit, and the whole app’s trust depends on it.' },
+    { metric: 'Self-fixed errors', what: 'Sign-up errors people fix on their own, without contacting support', why: 'Tests whether the 6 error states actually help people recover.' },
+    { metric: 'Time to first listing', what: 'Minutes from verified to first item posted', why: 'Tests the single listing form for selling and swapping.' },
+    { metric: 'Listing-to-deal rate', what: 'Listings that end in a sale or swap within 14 days', why: 'Shows whether the marketplace actually moves things, not just collects them.' },
+    { metric: 'Reports per 100 deals', what: 'Scam, no-show or dispute reports', why: 'The real test of “every profile is a real student”.' }
+  ]
+};

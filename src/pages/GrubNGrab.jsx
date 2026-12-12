@@ -4,11 +4,12 @@ import { Link } from 'react-router-dom';
 import CaseNav from '../components/LineSidebar/CaseNav';
 import BackToTop from '../components/BackToTop';
 import Rich from '../components/Rich';
+import SuccessMetrics from '../components/SuccessMetrics';
 import Prototype from '../components/prototype/Prototype';
 import { GRUB } from '../content/prototypes';
 import VideoIntro from '../components/VideoIntro';
 import { ScreenViewerProvider, useOpenScreen } from '../components/takshila/basics';
-import { COMPETITORS, DECISIONS, FEATURES, INTRO, NEXT, RESEARCH, TEST } from '../content/grubngrab';
+import { COMPETITORS, DECISIONS, FEATURES, INTRO, METRICS, NEXT, RESEARCH, TEST } from '../content/grubngrab';
 import introFilm from '../assets/grub-n-grab/videos/1.mp4';
 import prototypeVideo from '../assets/grub-n-grab/videos/2.mp4';
 import './Takshila.css';
@@ -27,6 +28,7 @@ const NAV = [
   { label: 'Research', selector: '#gg-research' },
   ...FEATURES.map(f => ({ label: f.title, selector: `#${f.id}` })),
   { label: 'Testing', selector: '#gg-test' },
+  { label: 'Success metrics', selector: '#gg-metrics' },
   { label: 'Learnings', selector: '#gg-next' }
 ];
 
@@ -288,6 +290,8 @@ const GrubNGrab = () => {
               ))}
             </ul>
           </section>
+
+          <SuccessMetrics id="gg-metrics" className="sy-feature" intro={METRICS.intro} items={METRICS.items} />
 
           <section id="gg-next" className="sy-feature">
             <h2>{NEXT.title}</h2>
