@@ -70,6 +70,15 @@ const STEPS = [
 ];
 
 const Step = ({ step, index }) => {
+  const card = useRef(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useEffect(() => {
+    const el = card.current;
+    if (!el) return undefined;
+    const ro = new ResizeObserver(() => setSize({ w: Math.round(el.offsetWidth), h: Math.round(el.offsetHeight) }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const ref = useRef(null);
   const [seen, setSeen] = useState(false);
 
@@ -92,7 +101,14 @@ const Step = ({ step, index }) => {
   return (
     <li ref={ref} className={`hd-step ${index % 2 === 0 ? 'is-right' : 'is-left'}${seen ? ' is-seen' : ''}`}>
       <span className="hd-dot" aria-hidden="true" />
-      <div className="hd-card">
+      <div className="hd-card" ref={card}>
+        <span className="hd-spec" aria-hidden="true">
+          <i className="hd-h tl" /><i className="hd-h tr" /><i className="hd-h bl" /><i className="hd-h br" />
+          <span className="hd-pad hd-pad-top">24</span>
+          <span className="hd-pad hd-pad-left">28</span>
+          <span className="hd-size">{size.w} × {size.h}</span>
+          <span className="hd-name">Step / 0{index + 1}</span>
+        </span>
         <span className="hd-n">0{index + 1}</span>
         <RevealText as="h2" text={step.title} />
         <RevealText as="p" className="hd-lede" text={step.lede} delay={0.15} step={0.012} />
@@ -173,18 +189,6 @@ const HowIDesign = () => {
   const [progress, setProgress] = useState(0);
   const [lineH, setLineH] = useState(1000);
 
-  // A gentle hand-drawn wave down the track, rebuilt in real pixels whenever the page height changes.
-  const linePath = (() => {
-    const seg = 380;
-    let d = 'M20,0';
-    for (let y = 0, i = 0; y < lineH; y += seg, i += 1) {
-      const end = Math.min(y + seg, lineH);
-      const sway = i % 2 === 0 ? 12 : -12;
-      d += ` C${20 + sway},${y + (end - y) / 3} ${20 - sway},${y + (2 * (end - y)) / 3} 20,${end}`;
-    }
-    return d;
-  })();
-
   useEffect(() => {
     const el = track.current;
     if (!el) return undefined;
@@ -241,10 +245,10 @@ const HowIDesign = () => {
       </header>
 
       <div className="hd-track container" ref={track}>
-        <svg className="hd-line" viewBox={`0 0 40 ${lineH}`} aria-hidden="true">
-          <path className="hd-line-base" d={linePath} />
-          <path className="hd-line-draw" d={linePath} pathLength="1" style={{ strokeDashoffset: 1 - progress }} />
-        </svg>
+        <div className="hd-line" aria-hidden="true">
+          <span className="hd-line-draw" style={{ transform: `scaleY(${progress})` }} />
+          <span className="hd-cursor" style={{ top: `${progress * lineH}px` }} />
+        </div>
         <ol className="hd-steps">
           {STEPS.map((s, i) => (
             <Step key={s.key} step={s} index={i} />

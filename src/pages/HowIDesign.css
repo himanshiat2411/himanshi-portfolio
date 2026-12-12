@@ -473,3 +473,203 @@ button.hd-repeat:hover {
   background: none;
   color: var(--text);
 }
+
+/* Dotted trail behind the paper plane */
+.hd-line-base {
+  stroke-dasharray: 0 10;
+  stroke-width: 2;
+  stroke: var(--border);
+}
+
+.hd-line path.hd-line-dots {
+  stroke: var(--accent);
+  stroke-width: 3.5;
+  stroke-dasharray: 0 10;
+}
+
+.hd-plane path {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.hd-plane path.hd-plane-fold {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 1.2;
+}
+
+/* ---------- Straight line + cursor ---------- */
+.hd-line {
+  width: 2px;
+  background: var(--line);
+}
+
+.hd-line-draw {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: top;
+}
+
+.hd-cursor {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  transform: translate(-1px, -2px);
+  pointer-events: none;
+}
+
+.hd-cursor svg path {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.hd-cursor-tag {
+  margin-top: 12px;
+  padding: 2px 7px;
+  border-radius: 4px 10px 10px 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* ---------- Each step is a box; hovering shows its specs, like a Figma selection ---------- */
+.hd-card {
+  position: relative;
+  padding: 24px 28px 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+  transition: border-color 0.25s ease;
+}
+
+.hd-card:hover {
+  border-color: var(--accent);
+}
+
+.hd-spec {
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.hd-card:hover .hd-spec {
+  opacity: 1;
+}
+
+.hd-h {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--accent);
+  background: var(--bg);
+}
+
+.hd-h.tl { top: -4px; left: -4px; }
+.hd-h.tr { top: -4px; right: -4px; }
+.hd-h.bl { bottom: -4px; left: -4px; }
+.hd-h.br { bottom: -4px; right: -4px; }
+
+.hd-size,
+.hd-name,
+.hd-pad {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hd-size {
+  bottom: -26px;
+  left: 50%;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--bg);
+  transform: translateX(-50%);
+}
+
+.hd-name {
+  top: -20px;
+  left: 0;
+  color: var(--accent);
+}
+
+/* Padding guides: a measured line from the edge to the content, with its value */
+.hd-pad {
+  color: var(--accent);
+}
+
+.hd-pad::before {
+  content: '';
+  position: absolute;
+  background: var(--accent);
+}
+
+.hd-pad-top {
+  top: 1px;
+  left: 50%;
+  height: 24px;
+  padding-left: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.hd-pad-top::before {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.hd-pad-left {
+  top: 50%;
+  left: 1px;
+  width: 28px;
+  padding-top: 6px;
+  text-align: center;
+}
+
+.hd-pad-left::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.hd-dot {
+  z-index: 2;
+}
+
+.hd {
+  overflow-x: clip;
+}
+
+.hd-step .hd-card > .hd-spec {
+  opacity: 0;
+  transform: none;
+}
+
+.hd-step .hd-card:hover > .hd-spec {
+  opacity: 1;
+}
+
+/* A small glowing dot rides the line instead of a cursor */
+.hd-line .hd-cursor {
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgba(198, 255, 61, 0.15), 0 0 16px rgba(198, 255, 61, 0.6);
+  transform: translate(-50%, -50%);
+}
