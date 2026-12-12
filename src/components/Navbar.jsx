@@ -29,6 +29,7 @@ const Navbar = () => {
         </Link>
         <nav className="nav-links" aria-label="Primary">
           <Link to="/#work">Work</Link>
+          <Link to="/how-i-design">Process</Link>
           <Link to="/about">About me</Link>
           <Link to={{ hash: '#contact' }}>Contact</Link>
         </nav>
@@ -49,8 +50,8 @@ const Navbar = () => {
       </div>
       <nav id="nav-menu" className="nav-menu container" aria-label="Menu" hidden={!open}>
         <Link to="/#work" onClick={() => setOpen(false)}>Work</Link>
+        <Link to="/how-i-design" onClick={() => setOpen(false)}>Process</Link>
         <Link to="/about" onClick={() => setOpen(false)}>About me</Link>
-        <Link to="/how-i-design" onClick={() => setOpen(false)}>How I design</Link>
         <Link to={{ hash: '#contact' }} onClick={() => setOpen(false)}>Contact</Link>
         <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">Resume ↗</a>
       </nav>
