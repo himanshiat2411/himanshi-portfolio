@@ -114,7 +114,7 @@ const Process = () => {
           </svg>
         </div>
 
-        <Link className="intro-more process-more" to="/how-i-design">
+        <Link className="process-more" to="/how-i-design">
           Know more about it →
         </Link>
       </div>
