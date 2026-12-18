@@ -1011,3 +1011,27 @@
     display: none;
   }
 }
+
+@media (max-width: 760px) {
+  /* Stop flicker on phones: stacked leaves sat on the same 3D plane and fought
+     over which one to draw. Lift each face off the leaf and keep layers stable. */
+  .jr-leaf {
+    will-change: transform;
+    -webkit-transform-style: preserve-3d;
+  }
+
+  .jr-face {
+    transform: translateZ(0.6px);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .jr-face--back {
+    transform: rotateY(180deg) translateZ(0.6px);
+  }
+
+  .jr-page,
+  .jr-item {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+}
