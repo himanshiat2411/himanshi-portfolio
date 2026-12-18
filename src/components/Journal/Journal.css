@@ -855,8 +855,71 @@
     font-size: 12px;
   }
 
+  /* Phone: the tray becomes one slim, scrollable strip */
+  .jr-tray {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .jr-tray-head p,
+  .jr-tray-foot span {
+    display: none;
+  }
+
+  .jr-tray-head h3 {
+    font-size: 14px;
+  }
+
   .jr-tray-grid {
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .jr-tray-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .jr-tray-item {
+    flex: 0 0 44px;
+    height: 44px;
+    padding: 6px;
+  }
+
+  .jr-tools-label {
+    display: none;
+  }
+
+  .jr-tools-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 4px;
+  }
+
+  .jr-tools-row button,
+  .jr-tray-foot button {
+    padding: 4px 8px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  /* Reset sits in the header row instead of its own band */
+  .jr-tray {
+    position: relative;
+  }
+
+  .jr-tray-foot {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    padding: 0;
+    border: 0;
+  }
+
+  .jr-tools.is-idle {
+    display: none;
   }
 }
 
