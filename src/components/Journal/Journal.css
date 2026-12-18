@@ -990,3 +990,24 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+@media (max-width: 760px) {
+  /* Page headings: smaller, one line, above the photos so they stay readable */
+  .jr-title {
+    z-index: 5;
+    top: 2.5%;
+    left: 6%;
+    right: 4%;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transform: none;
+  }
+
+  /* Last page: only "More stories soon" */
+  .jr-note-sub,
+  .jr-contact {
+    display: none;
+  }
+}
