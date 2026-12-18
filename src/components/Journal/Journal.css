@@ -978,3 +978,15 @@
 .jr-contact button:hover {
   background: #f1efe8;
 }
+
+/* Grid children may shrink below their content, so the sideways sticker strip
+   scrolls inside the tray instead of widening the whole page on phones. */
+.jr > * {
+  min-width: 0;
+}
+
+@media (max-width: 1180px) {
+  .jr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
