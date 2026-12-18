@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import photoDoorway from '../assets/about-photo-doorway.webp';
 import photo from '../assets/about-photo.webp';
 import LinkedInPosts from '../components/LinkedInPosts/LinkedInPosts';
-import Masonry from '../components/Masonry/Masonry';
+import Journal from '../components/Journal/Journal';
 import './About.css';
 
 // The two prints beside the intro; the first starts in front. `focus` is the crop within the frame.
@@ -150,6 +150,32 @@ const GALLERY = [
 const LANDSCAPE = new Set(['14', '15', '16']);
 const MASONRY = GALLERY.map(g => ({ id: g.id, img: g.img, alt: g.alt, width: 600, height: 800, lightboxAspect: LANDSCAPE.has(g.id) ? 0.75 : 1000 / 750 }));
 
+// The story on each journal print: where it was, and what happened.
+const CAPTIONS = {"01": ["Udaipur", "On the streets of Udaipur with a handmade diary. Where this journal began"], "02": ["Goa", "Café lights in Goa"], "03": ["Jodhpur", "Mehrangarh Fort, looking up"], "04": ["The mountains", "Snow peaks over a green valley"], "05": ["Rajasthan", "Sunset over the fort walls"], "06": ["Udaipur", "A street lit up at night"], "07": ["By the sea", "String lights at dusk"], "08": ["Jaisalmer", "Birds over the golden fort"], "09": ["Jaisalmer", "The fort town from above"], "10": ["Jaisalmer", "Textiles along a stone wall"], "11": ["Jaisalmer", "A camel resting on the sand"], "12": ["Hyderabad", "A temple tower, all colour"], "13": ["Kalarambh", "On stage, handing over the Fine Arts Club vice presidentship"], "14": ["Asgard Gallery", "I designed the whole theme of our art exhibition"], "15": ["Kalarambh", "The team and our painted plates"], "16": ["Cosmo Canvas", "Starry Night. Another exhibition theme I designed"]};
+// Newer photos for the journal only (jpg, kept out of the old grid).
+const journalJpg = import.meta.glob('../assets/gallery/*.jpg', { eager: true, import: 'default' });
+const MORE = [
+  { id: '17', alt: 'Himanshi holding her degree outside the NIT Agartala building', tall: true, place: 'NIT Agartala, 2025', caption: 'Degree in hand. Chemical engineering, done' },
+  { id: '18', alt: 'The M.Des 2025 batch in black shirts, posing on a stage', place: 'DTU, M.Des 2025', caption: 'My batch. The new journey starts here' },
+  { id: '19', alt: 'Department of Design sign at Delhi Technological University', tall: true, place: 'Delhi Technological University', caption: 'Department of Design, where I’m doing my master’s' },
+  { id: '20', alt: 'An orange sunset under dark clouds over tree silhouettes', tall: true, place: 'Evenings', caption: 'A sky I could look at all day' }
+].map(m => ({ ...m, img: journalJpg[`../assets/gallery/${m.id}.jpg`] }));
+const JOURNAL_PHOTOS = [...GALLERY.map(g => ({ id: g.id, img: g.img, alt: g.alt, place: CAPTIONS[g.id][0], caption: CAPTIONS[g.id][1] })), ...MORE];
+
+// The journal's pages: each holds two photos under a handwritten title.
+const JOURNAL_PAGES = [
+  { title: 'Udaipur', ids: ['01', '06'] },
+  { title: 'Little things I like looking at', ids: ['02', '20'] },
+  { title: 'Forts of Rajasthan', ids: ['03', '05'] },
+  { title: 'Hills and the sea', ids: ['04', '07'] },
+  { title: 'Jaisalmer', ids: ['08', '09'] },
+  { title: 'Jaisalmer, still', ids: ['10', '11'] },
+  { title: 'NIT Agartala & the Fine Arts Club', ids: ['17', '13'] },
+  { title: 'Exhibitions I designed', ids: ['14', '15'] },
+  { title: 'Starry nights & temple towers', ids: ['16', '12'] },
+  { title: 'A new journey: M.Des at DTU', ids: ['18', '19'] }
+];
+
 // Mount the gallery only once it scrolls into view, so its entrance animation is seen.
 const useInView = () => {
   const ref = useRef(null);
@@ -278,7 +304,7 @@ const About = () => {
         <div className="container">
           <h2 className="about-eyebrow">Beside design, you will find me here</h2>
           <div className="about-gallery-grid">
-            <Masonry items={MASONRY} columns={isPhone ? 2 : 4} gap={12} radius={12} animateFrom="bottom" hoverEffect="zoom" captions="hover" lightbox draggable />
+            <Journal photos={JOURNAL_PHOTOS} pages={JOURNAL_PAGES} />
           </div>
         </div>
       </section>
