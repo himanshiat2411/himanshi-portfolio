@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 
 import photoDoorway from '../assets/about-photo-doorway.webp';
 import photo from '../assets/about-photo.webp';
+import dutientMark from '../assets/companies/dutient.webp';
+import sylusMark from '../assets/companies/sylus-ai.webp';
+import takshilaMark from '../assets/companies/takshila.webp';
 import LinkedInPosts from '../components/LinkedInPosts/LinkedInPosts';
 import Journal from '../components/Journal/Journal';
+import Timeline from '../components/Timeline';
 import './About.css';
 
 // The two prints beside the intro; the first starts in front. `focus` is the crop within the frame.
@@ -111,15 +114,36 @@ const PhotoStack = () => {
   );
 };
 
-// Newest first; `to` links the company to its case study.
+// Newest first. `to` links the name to its case study.
 const EXPERIENCE = [
-  { role: 'Product Designer', company: 'Takshila', dates: 'May 2026 – Present', to: '/work/takshila' },
-  { role: 'UI/UX Designer', company: 'Sylus AI', dates: 'Jun 2026 – Jul 2026', to: '/work/sylus-ai' }
+  {
+    name: 'Dutient',
+    mark: dutientMark,
+    role: 'UX/UI and Front-End Designer Intern',
+    text: 'Designed core features from the first problem to developer handoff, and built the shared parts of the design system.',
+    dates: 'Nov 2026 – Present'
+  },
+  {
+    name: 'Takshila',
+    to: '/work/takshila',
+    mark: takshilaMark,
+    role: 'Product Design Intern',
+    text: 'Led customer interviews, audited the store from home to checkout, and designed an AI that asks before it creates.',
+    dates: 'May 2026 – Dec 2026'
+  },
+  {
+    name: 'Sylus AI',
+    to: '/work/sylus-ai',
+    mark: sylusMark,
+    role: 'UI/UX Design Intern',
+    text: 'The only designer on an AI marketing tool, from first idea to a clickable prototype of 30+ screens.',
+    dates: 'Mar 2026 – Apr 2026'
+  }
 ];
 
 const EDUCATION = [
-  { degree: 'M.Des, Interaction Design', school: 'Delhi Technological University (DTU)', year: 'Graduating 2027' },
-  { degree: 'B.Tech, Chemical Engineering', school: 'National Institute of Technology (NIT) Agartala', year: '2025' }
+  { name: 'M.Des, Interaction Design', role: 'Delhi Technological University (DTU)', dates: 'Graduating 2027' },
+  { name: 'B.Tech, Chemical Engineering', role: 'National Institute of Technology (NIT) Agartala', dates: '2025' }
 ];
 
 // Gallery photos (src/assets/gallery). `height` is the tile height the grid uses (it halves
@@ -253,43 +277,17 @@ const About = () => {
         </div>
       </section>
 
-      <section className="about-section" id="experience">
+      <section className="about-section about-history" id="experience">
         <div className="container">
           <h2 className="about-eyebrow">Experience</h2>
-          <ol className="edu-list">
-            {EXPERIENCE.map((item, i) => (
-              <li key={item.company} className="edu-row">
-                <span className="edu-index">{String(i + 1).padStart(2, '0')}</span>
-                <span className="edu-degree">{item.role}</span>
-                <span className="edu-school">
-                  {item.to ? (
-                    <Link to={item.to} className="exp-link">
-                      {item.company} <span aria-hidden="true">→</span>
-                    </Link>
-                  ) : (
-                    item.company
-                  )}
-                </span>
-                <span className="edu-year">{item.dates}</span>
-              </li>
-            ))}
-          </ol>
+          <Timeline items={EXPERIENCE} />
         </div>
       </section>
 
-      <section className="about-section" id="education">
+      <section className="about-section about-history" id="education">
         <div className="container">
           <h2 className="about-eyebrow">Education</h2>
-          <ol className="edu-list">
-            {EDUCATION.map((item, i) => (
-              <li key={item.school} className="edu-row">
-                <span className="edu-index">{String(i + 1).padStart(2, '0')}</span>
-                <span className="edu-degree">{item.degree}</span>
-                <span className="edu-school">{item.school}</span>
-                <span className="edu-year">{item.year}</span>
-              </li>
-            ))}
-          </ol>
+          <Timeline items={EDUCATION} />
         </div>
       </section>
 

@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import './Journal.css';
-import coverImg from '../../assets/journal-cover.webp';
 import { STICKERS, STICKER_KEYS } from './stickers';
 
-// A scrapbook journal for the About page photos. It starts closed with bits peeking out; click or
+// A scrapbook journal for the About page photos. It starts as a closed black notebook; click or
 // drag to open, then click or drag a page to turn it. Visitors can drop stickers from the tray
 // onto any page and move them around. Nothing is saved: a reload brings back the default book.
 const tilt = i => [-3, 2.5, -1.5, 3, -2, 1.5][i % 6];
@@ -256,18 +255,10 @@ const Journal = ({ photos, pages }) => {
     if (content === 'cover')
       return (
         <div className="jr-cover">
-          <img className="jr-cover-art" src={coverImg} alt="" draggable="false" />
-          <span className="jr-strap" aria-hidden="true">
-            <span className="jr-snap" />
-          </span>
-          <span className="jr-cover-hint">Drag or tap to open</span>
+          <span>Drag or tap to open</span>
         </div>
       );
-    if (content === 'backcover')
-      return (
-        <div className="jr-cover jr-cover--back">
-        </div>
-      );
+    if (content === 'backcover') return <div className="jr-cover jr-cover--back" />;
     if (content === null) return <div className={`jr-page jr-page--${side} jr-paper--lined`} />;
     const key = String(content);
     const note =
@@ -341,15 +332,10 @@ const Journal = ({ photos, pages }) => {
           aria-roledescription="journal"
           aria-label={`Photo journal, ${turned === 0 ? 'closed' : `spread ${turned} of ${max - 1}`}`}
         >
-          {/* Bits tucked between the pages that stick out while the book is shut */}
+          {/* The edge of the pages, and the ribbon that marks one */}
           <div className="jr-peeks" aria-hidden="true">
             <span className="jr-edges" />
-            <span className="jr-peek jr-peek--photo" style={{ backgroundImage: `url(${byId['20']?.img || photos[7]?.img})` }} />
-            <span className="jr-peek jr-peek--ticket">ADMIT ONE · Kalarambh</span>
-            <span className="jr-peek jr-peek--tape" />
-            <span className="jr-peek jr-peek--photo2" style={{ backgroundImage: `url(${byId['17']?.img || photos[15]?.img})` }} />
-            <span className="jr-peek jr-peek--leaf">{STICKERS.bouquet.svg}</span>
-            <span className="jr-peek jr-peek--ribbon" />
+            <span className="jr-ribbon" />
           </div>
           {leaves.map((leaf, i) => {
             const isTurned = i < turned;

@@ -1,0 +1,136 @@
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 24px;
+  padding-bottom: 56px;
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+
+/* The line runs from one mark to the next, with the same small gap at both ends. */
+.timeline li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 76px;
+  bottom: 12px;
+  left: 31px;
+  width: 2px;
+  background: #333333;
+}
+
+.timeline-mark {
+  position: relative;
+  display: block;
+  align-self: start;
+}
+
+.timeline-mark img {
+  display: block;
+  border-radius: 50%;
+}
+
+/* A hairline, so dark logos keep their edge on the dark page. */
+.timeline li:not([data-plain]) .timeline-mark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+}
+
+/* Without a logo, a dot level with the name. */
+.timeline li[data-plain] .timeline-mark {
+  width: 12px;
+  height: 12px;
+  margin: 10px auto 0;
+  border-radius: 50%;
+  background: var(--soft);
+}
+
+.timeline li[data-plain]:not(:last-child)::before {
+  top: 34px;
+  bottom: 2px;
+}
+
+.timeline :is(h3, p) {
+  margin: 0;
+}
+
+.timeline h3 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+}
+
+.timeline h3 a {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.36);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline h3 a:hover {
+  text-decoration-color: currentColor;
+}
+
+.timeline p {
+  max-width: 600px;
+  color: var(--soft);
+  font-size: 18px;
+  line-height: 28px;
+  text-wrap: pretty;
+}
+
+.timeline .timeline-role {
+  color: var(--text);
+}
+
+.timeline-role + p {
+  margin-top: 8px;
+}
+
+.timeline .timeline-dates {
+  margin-top: 8px;
+  color: var(--dim);
+  font-size: 16px;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .timeline li {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 16px;
+    padding-bottom: 40px;
+  }
+
+  .timeline-mark img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .timeline li:not(:last-child)::before {
+    top: 56px;
+    bottom: 8px;
+    left: 23px;
+  }
+
+  .timeline h3 {
+    font-size: 22px;
+  }
+
+  .timeline p {
+    font-size: 17px;
+  }
+}
