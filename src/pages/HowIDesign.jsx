@@ -1,19 +1,20 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
 import papersSheet from '../assets/takshila/research/papers-sheet.webp';
-import RevealText from '../components/RevealText';
+import { Shot, ViewerProvider } from '../components/Shot';
 import './HowIDesign.css';
 
-// "How I design", in depth: the steps behind the home page's loop drawing. A line draws down the page as
-// you scroll, and each step sits on alternating sides of it (right, then left).
+// "How I design", in depth: the steps behind the home page's loop drawing. What I do is on the left, what
+// it looks like is on the right, and the line between them follows the scroll. A \u2060 after a dash
+// keeps a range like 3–4 on one line.
 const STEPS = [
   {
     key: 'problem',
     title: 'Start with the problem',
     lede: 'Before any screen, I write the problem statement. It answers two things:',
     points: [
-      { k: 'What is the problem?', d: 'The pain, in one plain sentence, not the solution I already have in mind.' },
+      { k: 'What is the problem?', d: 'The pain, in one plain sentence. The solution I already have in mind can wait.' },
       { k: 'Who are we solving for?', d: 'The specific people who feel it, and the moment they feel it.' }
     ]
   },
@@ -22,7 +23,7 @@ const STEPS = [
     title: 'Research, with AI',
     lede: 'I give AI my problem statement, written very clearly, and ask it to find the research that fits. From around 50 papers, I keep the ones that pass four checks:',
     criteria: [
-      { v: '3–4 yrs', d: 'Published in the last 3–4 years' },
+      { v: '3–\u20604 yrs', d: 'Published in the last 3–\u20604 years' },
       { v: '20+', d: 'Real users took part in the study' },
       { v: '20–30', d: 'Other papers cite it' },
       { v: 'Rigorous', d: 'A clear, well-run method' }
@@ -33,7 +34,7 @@ const STEPS = [
     title: 'Turn papers into insights',
     lede: 'I read every abstract myself. When one fits, AI gives me a brief: what they did and what they propose. I log each paper in one sheet, so I can compare them side by side.',
     columns: ['Author', 'Target audience', 'Critical insight', 'Methodology', 'Number of users', 'Results'],
-    image: { src: papersSheet, alt: 'My research paper sheet: author, title, audience, objective, methodology and outcome for each paper' }
+    image: { src: papersSheet, width: 1908, height: 721, alt: 'My research paper sheet: author, title, audience, objective, methodology and outcome for each paper' }
   },
   {
     key: 'check',
@@ -61,7 +62,7 @@ const STEPS = [
     title: 'Iterate, then stop and evaluate',
     lede: 'Then the rounds, each with a job:',
     rounds: [
-      { k: 'Broad directions', d: '3–4 ideas, 5 at most. Enough to see the shape of the idea; more just repeats itself.' },
+      { k: 'Broad directions', d: '3–\u20604 ideas, 5 at most. Enough to see the shape of the idea; more just repeats itself.' },
       { k: 'Refine', d: 'Take the strongest concept further, with more constraints.' },
       { k: 'Variations', d: 'Generate specific variations of the refined concept.' },
       { k: 'Stop and evaluate', d: 'Me, user testing or a stakeholder review. Then back into the loop.' }
@@ -69,199 +70,172 @@ const STEPS = [
   }
 ];
 
-const Step = ({ step, index }) => {
-  const card = useRef(null);
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  useEffect(() => {
-    const el = card.current;
-    if (!el) return undefined;
-    const ro = new ResizeObserver(() => setSize({ w: Math.round(el.offsetWidth), h: Math.round(el.offsetHeight) }));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  const ref = useRef(null);
-  const [seen, setSeen] = useState(false);
+const Step = ({ step }) => (
+  <li className="hd-step">
+    <span className="hd-dot" aria-hidden="true" />
+    <div className="hd-words">
+      <h2>{step.title}</h2>
+      <p>{step.lede}</p>
+    </div>
+    <div className="hd-made">
+      {step.points && (
+        <dl className="hd-rows">
+          {step.points.map(p => (
+            <div key={p.k}>
+              <dt>{p.k}</dt>
+              <dd>{p.d}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setSeen(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: '0px 0px -20% 0px' }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+      {step.criteria && (
+        <ul className="hd-checks">
+          {step.criteria.map(c => (
+            <li key={c.d}>
+              <strong>{c.v}</strong>
+              <span>{c.d}</span>
+            </li>
+          ))}
+        </ul>
+      )}
 
-  return (
-    <li ref={ref} className={`hd-step ${index % 2 === 0 ? 'is-right' : 'is-left'}${seen ? ' is-seen' : ''}`}>
-      <span className="hd-dot" aria-hidden="true" />
-      <div className="hd-card" ref={card}>
-        <span className="hd-spec" aria-hidden="true">
-          <i className="hd-h tl" /><i className="hd-h tr" /><i className="hd-h bl" /><i className="hd-h br" />
-          <span className="hd-pad hd-pad-top">24</span>
-          <span className="hd-pad hd-pad-left">28</span>
-          <span className="hd-size">{size.w} × {size.h}</span>
-          <span className="hd-name">Step / 0{index + 1}</span>
-        </span>
-        <span className="hd-n">0{index + 1}</span>
-        <RevealText as="h2" text={step.title} />
-        <RevealText as="p" className="hd-lede" text={step.lede} delay={0.15} step={0.012} />
+      {step.columns && (
+        <>
+          <Shot {...step.image} dense />
+          <p className="hd-label" id="hd-columns">
+            Columns in my research sheet
+          </p>
+          <ul className="hd-columns" aria-labelledby="hd-columns">
+            {step.columns.map(c => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+        </>
+      )}
 
-        {step.points && (
-          <dl className="hd-points">
-            {step.points.map(p => (
+      {step.questions && (
+        <ol className="hd-rows">
+          {step.questions.map(q => (
+            <li key={q}>{q}</li>
+          ))}
+        </ol>
+      )}
+
+      {step.prompt && (
+        <div className="hd-prompt">
+          <p className="hd-label">My prompt</p>
+          <dl>
+            {step.prompt.map(p => (
               <div key={p.k}>
                 <dt>{p.k}</dt>
                 <dd>{p.d}</dd>
               </div>
             ))}
           </dl>
-        )}
+        </div>
+      )}
 
-        {step.criteria && (
-          <ul className="hd-criteria">
-            {step.criteria.map(c => (
-              <li key={c.d}>
-                <strong>{c.v}</strong>
-                <span>{c.d}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {step.columns && (
-          <>
-            <ul className="hd-tags" aria-label="Columns in my research sheet">
-              {step.columns.map(c => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-            <figure className="hd-sheet">
-              <img src={step.image.src} alt={step.image.alt} loading="lazy" />
-            </figure>
-          </>
-        )}
-
-        {step.questions && (
-          <ol className="hd-questions">
-            {step.questions.map(q => (
-              <li key={q}>{q}</li>
-            ))}
-          </ol>
-        )}
-
-        {step.prompt && (
-          <div className="hd-prompt">
-            <span className="hd-prompt-label">My prompt</span>
-            {step.prompt.map(p => (
-              <p key={p.k}>
-                <b>{p.k}</b>
-                {p.d}
-              </p>
-            ))}
-          </div>
-        )}
-
-        {step.rounds && (
-          <ol className="hd-rounds">
-            {step.rounds.map((r, i) => (
-              <li key={r.k}>
-                <span>Prompt {i + 1}</span>
+      {step.rounds && (
+        <ol className="hd-rows hd-rounds">
+          {step.rounds.map((r, i) => (
+            <li key={r.k}>
+              <span className="hd-label">Prompt {i + 1}</span>
+              <div>
                 <strong>{r.k}</strong>
                 <p>{r.d}</p>
-              </li>
-            ))}
-          </ol>
-        )}
-      </div>
-    </li>
-  );
-};
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  </li>
+);
 
 const HowIDesign = () => {
   const track = useRef(null);
-  const [progress, setProgress] = useState(0);
-  const [lineH, setLineH] = useState(1000);
 
+  useEffect(() => {
+    const previous = document.title;
+    document.title = 'How I design - Himanshi';
+    return () => {
+      document.title = previous;
+    };
+  }, []);
+
+  // The line is drawn down to a point a little below the middle of the window. Near the end of the page that
+  // point moves to the bottom edge, so the line always arrives. Steps it has passed are marked.
   useEffect(() => {
     const el = track.current;
-    if (!el) return undefined;
-    const ro = new ResizeObserver(() => setLineH(Math.max(1, el.offsetHeight - 60)));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  useEffect(() => {
-    document.title = 'How I design - Himanshi';
-  }, []);
-
-  // The line's length follows the scroll: it reaches each step as the step comes into view.
-  useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const el = track.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const p = (window.innerHeight * 0.65 - r.top) / r.height;
-      setProgress(Math.min(1, Math.max(0, p)));
+    const line = el.querySelector('.hd-line');
+    const dots = [...el.querySelectorAll('.hd-dot')];
+    let frame = 0;
+    const draw = () => {
+      frame = 0;
+      const { top, height } = line.getBoundingClientRect();
+      const most = document.documentElement.scrollHeight - window.innerHeight;
+      const tip = window.innerHeight * (0.6 + 0.4 * (window.scrollY / Math.max(1, most)) ** 4);
+      const drawn = Math.min(1, Math.max(0, (tip - top) / height));
+      el.style.setProperty('--drawn', drawn);
+      el.toggleAttribute('data-arrived', drawn === 1);
+      dots.forEach(dot => dot.toggleAttribute('data-passed', dot.getBoundingClientRect().top < tip));
     };
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+      if (!frame) frame = requestAnimationFrame(draw);
     };
-    update();
+    const ro = new ResizeObserver(onScroll);
+    ro.observe(el);
+    draw();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
+      ro.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
-      cancelAnimationFrame(raf);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
   return (
     <div className="hd">
-      <header className="hd-hero container">
-        <Link className="hd-back" to="/#process">
-          ← Back home
-        </Link>
-        <p className="hd-label">Process</p>
-        <h1>
-          <RevealText text="How I" /> <em><RevealText text="actually" delay={0.1} /></em> <RevealText text="design" delay={0.15} />
-        </h1>
-        <RevealText
-          as="p"
-          className="hd-intro"
-          delay={0.3}
-          step={0.015}
-          text="The loop on my home page, step by step: where I start, how I use AI, and where I stop to check the work."
-        />
-      </header>
+      <ViewerProvider>
+        <header className="container">
+          <h1>How I actually design</h1>
+          <p className="hd-intro">
+            The loop on my home page, step by step: where I start, how I use AI, and where I stop to check the work.
+          </p>
+        </header>
 
-      <div className="hd-track container" ref={track}>
-        <div className="hd-line" aria-hidden="true">
-          <span className="hd-line-draw" style={{ transform: `scaleY(${progress})` }} />
-          <span className="hd-cursor" style={{ top: `${progress * lineH}px` }} />
+        <div ref={track} className="hd-track container">
+          <div className="hd-line" aria-hidden="true">
+            <span className="hd-line-drawn" />
+            <span className="hd-line-tip" />
+          </div>
+          <ol className="hd-steps">
+            {STEPS.map(s => (
+              <Step key={s.key} step={s} />
+            ))}
+          </ol>
+          <div className="hd-end">
+            <svg className="hd-turn" viewBox="0 0 48 48" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M1 0 C1 20 12 28 34 28 M27 21 L34 28 L27 35" />
+            </svg>
+            <button
+              type="button"
+              className="text-link hd-repeat"
+              onClick={() =>
+                window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+              }
+            >
+              Repeat
+            </button>
+            <Link className="text-link" to="/#process">
+              Back home
+            </Link>
+          </div>
         </div>
-        <ol className="hd-steps">
-          {STEPS.map((s, i) => (
-            <Step key={s.key} step={s} index={i} />
-          ))}
-        </ol>
-        <button
-          type="button"
-          className={`hd-repeat${progress > 0.97 ? ' is-seen' : ''}`}
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        >
-          Repeat <span aria-hidden="true">↺</span>
-        </button>
-      </div>
+      </ViewerProvider>
     </div>
   );
 };
