@@ -6,32 +6,26 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  padding: 14px 10px;
+  padding: 16px 8px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-right: 0;
   border-radius: 10px 0 0 10px;
-  background: rgba(20, 20, 24, 0.86);
-  backdrop-filter: blur(8px);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  background: #1c1c20;
   color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
   writing-mode: vertical-rl;
   cursor: pointer;
   transform: translateY(-50%);
-  transition: padding 0.2s ease, background 0.2s ease;
-}
-
-.replay-intro span {
-  font-size: 10px;
-  writing-mode: horizontal-tb;
+  transition:
+    background-color 0.15s var(--ease),
+    opacity 0.2s var(--ease),
+    visibility 0.2s;
 }
 
 .replay-intro:hover {
-  padding-right: 14px;
-  background: rgba(40, 40, 46, 0.95);
+  background: #3a3a40;
 }
 
 .replay-intro:focus-visible {
@@ -39,21 +33,24 @@
   outline-offset: 2px;
 }
 
-/* Phones: the right-edge tab sat over the screens, so it becomes a small pill at the bottom left. */
-@media (max-width: 720px) {
+/* Without a margin beside the page the tab would cover the words, so it moves to the bottom left. */
+@media (max-width: 1180px) {
   .replay-intro {
     top: auto;
     right: auto;
-    bottom: 18px;
+    bottom: 16px;
     left: 16px;
-    padding: 9px 13px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
+    height: 44px;
+    padding: 0 16px 0 12px;
+    border-right: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
     writing-mode: horizontal-tb;
     transform: none;
   }
 
-  .replay-intro:hover {
-    padding-right: 13px;
+  /* There it would cover the end of the footer. */
+  .replay-intro[data-away] {
+    opacity: 0;
+    visibility: hidden;
   }
 }

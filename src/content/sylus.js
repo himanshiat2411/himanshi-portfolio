@@ -1,225 +1,351 @@
-// All copy for the Sylus AI case study (/work/sylus-ai). Written plainly, feature by feature: what
-// each part does, then why I designed it that way. Screens are keys into src/assets/sylus; each
-// feature's `screens` become a slideshow with tabs, and `video` is its zoom walkthrough
-// (src/assets/sylus/video, with a -portrait cut for phones).
+// All copy for the Sylus AI case study (/work/sylus-ai), in page order. Edit text here. The page is put
+// together in src/pages/Sylus.jsx, which also says where the numbered notes sit on the screens.
+// What shows on the page is a few words at a time. `more` holds the longer version: it sits in a closed
+// row under the part it belongs to. **Double stars** mark the few words a skimming reader should catch.
 
-export const INTRO = {
-  title: 'Designing Sylus AI, a marketing CRM that learns your brand',
-  tags: ['Sylus AI', 'B2B SaaS', 'AI CRM'],
-  hook: 'Sylus learns, writes and plans.',
-  stats: [
-    { value: '1 link', label: 'to set up a whole brand' },
-    { value: '3 answers', label: 'to plan a month of posts' },
-    { value: '4 steps', label: 'from brief to a ready post' },
-    { value: '30+', label: 'screens designed end to end' }
+export const HERO = {
+  title: 'Sylus AI',
+  headline: 'A marketing CRM that learns your brand, then writes and plans your posts',
+  summary: [
+    'Sylus AI is one place to run a brand’s marketing, for brands and agencies. Its AI **writes and plans social posts in each brand’s voice**.',
+    'I designed all of it in 1.5 months: the setup, the Individual workspace and the Agency workspace.'
   ],
-  overview: [
-    { label: 'Problem', text: 'AI tools forget the brand. Agencies juggle too many tools.' },
-    { label: 'Solution', text: 'One CRM that learns the brand once and reuses it.' },
-    { label: 'Result', text: 'Individual and Agency workspaces, login to reports.' }
+  meta: [
+    { label: 'My role', value: 'UI/UX Design Intern, the only designer' },
+    { label: 'Timeline', value: 'Mar 2026 – Apr 2026' },
+    { label: 'Team', value: 'Founder and developers' },
+    { label: 'Type', value: 'Web app for businesses' }
   ],
-  cover: { img: 'dashboard', alt: 'The Sylus AI dashboard for one brand: posts published, engagement, platform health and the content queue' },
-  paragraphs: [
-    'Sylus AI is a marketing CRM for brands and agencies. It uses AI to **write and plan social posts in each brand’s voice**.',
-    'I designed it end to end: onboarding, the Individual workspace and the Agency workspace.'
+  actions: [{ label: 'Try the prototype', to: '#try-it' }],
+  alt: 'The Sylus AI dashboard, with a brand’s logo, colours and fonts on one side and a finished post on the other',
+  // The whole story, for someone who reads nothing else.
+  story: [
+    { label: 'The problem', text: 'AI tools forget the brand, and agencies juggle too many tools' },
+    { label: 'The constraint', text: 'It had to be fast, with no time for user research' },
+    { label: 'The solution', text: 'One CRM that learns the brand once and reuses it' },
+    { label: 'The result', text: 'Two workspaces, designed from login to reports' }
   ],
-  // Shown right under the Problem / Solution / Result strip.
-  context: {
-    facts: [
-      { label: 'Role', value: 'Sole product designer' },
-      { label: 'Timeline', value: '1.5 months' },
-      { label: 'Team', value: 'Founder + developers' }
-    ],
-    constraint:
-      'The founder needed the product ready fast, so there was no time for user research. I designed **30+ screens end to end** and made decisions using proven UX principles, competitor patterns and regular founder reviews.'
-  },
-  facts: [
-    { label: 'Role', value: 'Sole product designer' },
-    { label: 'Scope', value: 'Onboarding, Individual, Agency' },
-    { label: 'Output', value: 'Clickable prototype' }
+  numbers: [
+    { value: '1 link', name: 'to set up a whole brand' },
+    { value: '3 answers', name: 'to plan a month of posts' },
+    { value: '4 steps', name: 'from brief to a ready post' },
+    { value: '30+', name: 'screens designed end to end' }
   ]
 };
 
-// The headline decisions, listed near the top so a skim shows them before the detail.
-export const DECISIONS = {
-  strategic: ['Learn the brand from a link', 'Separate Individual and Agency workspaces', 'Agency home built around clients'],
-  micro: ['Four-step post flow', 'Three-question planner', 'Post button on every trend', 'Roles set per brand']
-};
-
-// What stood in for user research. Shown before the first feature.
-export const METHOD = {
-  title: 'How I decided without research',
-  text: 'No research time, so I used three things instead:',
-  items: [
-    { label: 'UX principles', text: 'to make choices I could defend.' },
-    { label: 'Competitor tools', text: 'what marketers already know from similar apps.' },
-    { label: 'Founder reviews', text: 'to check every flow before moving on.' }
-  ]
-};
-
-// Each decision and some smaller ones carry the principle behind them: { name, why }.
-export const FEATURES = [
-  {
-    id: 'sy-onboarding',
-    video: 'onboarding',
-    videoLabel: 'Walkthrough: login, workspace choice, brand setup, Brand Vibe and connecting accounts',
-    title: 'Onboarding that reads your brand',
-    what: 'Seven short steps, one question each, from sign up to connected accounts.',
-    why: 'Describing a brand is the slowest part of setup. So Sylus reads a website link and drafts it. People start from a draft they can edit.',
-    decision: {
-      hook: 'Read a link, don’t ask for a form',
-      before: 'Brand setup was a long form: voice, audience, colours, products.',
-      decision: 'Paste a website link or drop brand files. **AI drafts the brand; people edit it.**',
-      result: 'Setup becomes **reviewing a draft**. A manual form stays as a fallback.',
-      principle: { name: 'Recognition over recall', why: 'Reviewing a draft is easier than writing from memory.' }
-    },
-    micro: [
-      { text: 'Individual or Agency is asked first, since it changes the whole workspace.', principle: 'Progressive disclosure' },
-      'The login explains the product beside the form, for people arriving from an ad.',
-      { text: 'Every AI field stays editable, because people trust AI more when they can change it.', principle: 'User control and freedom' }
-    ],
-    screens: [
-      { label: 'Login', img: 'login-final', alt: 'Login with a panel describing what Sylus does beside the form' },
-      { label: 'Workspace', img: 'workspace', alt: 'Choosing between an Individual and an Agency workspace' },
-      { label: 'Brand setup', img: 'brand-upload', alt: 'Brand setup: drop brand files or paste a website link' },
-      { label: 'Brand Vibe', img: 'brand-vibe', alt: 'Brand Vibe generated from the website: logo, colours, type and mockups' },
-      { label: 'Connect', img: 'connect-accounts', alt: 'Connecting social accounts, with an option to skip' }
-    ],
-  },
-  {
-    id: 'sy-create',
-    video: 'create',
-    videoLabel: 'Walkthrough: brief, caption, media and the final preview',
-    title: 'Creating a post',
-    what: 'Four steps: Brief, Caption, Media, Preview. Describe the post once; AI writes and illustrates it.',
-    why: 'One long page made every field compete. Steps keep each screen to one job, and the preview catches mistakes.',
-    decision: {
-      hook: 'Four short steps',
-      before: 'Topic, platforms, caption, hashtags, image and schedule all sat on one page.',
-      decision: 'Split it into Brief, Caption, Media and Preview, **each with one job**.',
-      result: 'Each screen stays focused, and the preview shows the real post before it goes out.',
-      principle: { name: 'Goal-gradient effect', why: 'People push harder when they can see the finish line.' }
-    },
-    micro: [
-      'A step counter shows how close you are to done.',
-      'Captions and hashtags are written per platform.',
-      { text: 'The last step previews the post as it will appear, to catch mistakes before they go public.', principle: 'Error prevention' }
-    ],
-    screens: [
-      { label: 'Brief', img: 'post-brief', alt: 'Create Post: describe what the post is about' },
-      { label: 'Caption', img: 'post-caption', alt: 'Create Post: AI caption and hashtags per platform' },
-      { label: 'Media', img: 'post-media', alt: 'Create Post: generate or upload an image' },
-      { label: 'Preview', img: 'post-preview', alt: 'Create Post: preview with publish, schedule or save as draft' }
-    ]
-  },
-  {
-    id: 'sy-planner',
-    video: 'planner',
-    videoLabel: 'Walkthrough: choosing a cadence, then the content mix',
-    title: 'Planning a month of content',
-    what: 'Three answers build a month: how often, which formats, and a short brief.',
-    why: 'Posting every week is the hard part. The planner asks only what people know and fills the rest.',
-    decision: {
-      hook: 'Ask three things, fill the rest',
-      before: 'A blank calendar made people decide every slot themselves.',
-      decision: 'Ask only cadence, content mix and a short brief. AI builds the plan.',
-      result: '**A month of posts from three answers**, reviewed before anything is scheduled.',
-      principle: { name: 'Hick’s Law', why: 'Fewer choices means a faster decision; AI fills the rest.' }
-    },
-    micro: [
-      { text: 'Plus and minus steppers for format counts, since big tap targets are faster than typing.', principle: 'Fitts’s Law' }
-    ],
-    screens: [
-      { label: 'Cadence', img: 'planner', alt: 'Planner: choose a week, 15 days, a month or a custom range' },
-      { label: 'Content mix', img: 'planner-mix', alt: 'Planner: set how many image posts, carousels, videos and reels, and the platforms' }
-    ]
-  },
-  {
-    id: 'sy-research',
-    video: 'research',
-    videoLabel: 'Walkthrough: trending stories, then competitor tracking',
-    title: 'Research that turns into posts',
-    what: 'Trending topics for the brand, plus competitor followers, frequency and engagement.',
-    why: 'Every trend has a Post button, so an idea becomes a post in one click.',
-    decision: {
-      hook: 'Every idea gets a Post button',
-      before: 'Research tools end at a list of links.',
-      decision: 'Each trending story has a Post button that opens Create Post with it as the brief.',
-      result: 'Finding an idea and acting on it **happen in one place**.'
-    },
-    micro: [
-      'Competitors are compared on followers, frequency and engagement in one table.'
-    ],
-    screens: [
-      { label: 'Trends', img: 'trends', alt: 'Trending Content Research with news cards and Post buttons' },
-      { label: 'Competitors', img: 'competitors', alt: 'Competitor Intelligence table with followers, posts per week and engagement' }
-    ]
-  },
-  {
-    id: 'sy-agency',
-    video: 'agency',
-    videoLabel: 'Walkthrough: agency overview, tasks, calendar, team roles and the library',
-    title: 'The agency CRM',
-    what: 'Every client in one place: overview, tasks, calendar, team roles, chat, library and reports.',
-    why: 'An agency runs many clients at once. Home shows approvals across brands, and roles are set per brand.',
-    decision: {
-      hook: 'Built around clients',
-      before: 'Agencies were treated as one big user.',
-      decision: 'Home shows every client: today’s posts and pending approvals. Roles are set per brand.',
-      result: '**Approvals don’t get lost**, and a designer on one brand can’t see another client’s drafts.',
-      principle: { name: 'Least privilege', why: 'People only see the clients they work on.' }
-    },
-    micro: [
-      'Tasks show as a board or a calendar: same data, different ways to plan.',
-      'Clients and teammates are added during setup, so day one is useful.'
-    ],
-    screens: [
-      { label: 'Overview', img: 'agency-overview', alt: 'Agency Overview: brands, posts this week, pending approvals and client cards' },
-      { label: 'Tasks', img: 'agency-tasks', alt: 'Agency Tasks as a board' },
-      { label: 'Calendar', img: 'calendar', alt: 'Agency Tasks as a calendar' },
-      { label: 'Brands', img: 'brands', alt: 'Brands managed by the agency' },
-      { label: 'Team & roles', img: 'team-roles', alt: 'Team members and their roles per brand' },
-      { label: 'Chat', img: 'team-chat', alt: 'Team chat with channels per brand' },
-      { label: 'Library', img: 'library', alt: 'Central library of files grouped by brand' },
-      { label: 'Reports', img: 'reports', alt: 'Reports per brand with export' }
-    ],
-  }
+// The bar that follows the reader down the page. Each id is a chapter below.
+export const CHAPTERS = [
+  { id: 'decisions', label: 'Decisions' },
+  { id: 'try-it', label: 'Prototype' },
+  { id: 'process', label: 'Process' },
+  { id: 'design', label: 'Design' },
+  { id: 'iterations', label: 'Iterations' },
+  { id: 'ui-kit', label: 'UI kit' },
+  { id: 'measuring', label: 'Measuring' },
+  { id: 'looking-back', label: 'Looking back' }
 ];
 
-export const REFLECTION = {
-  title: 'Looking back',
-  well: ['30+ screens across two workspaces in 1.5 months, with a clear reason behind every decision.'],
-  differently: [
-    'Speed meant no user research. Next time I’d do even 3 quick calls with marketers or agency owners in week 1.',
-    'Now that the flows exist, I’d test onboarding first, because it’s the step most likely to lose people.'
+/* ---------- 1. Decisions ---------- */
+
+// Each links to the part of the design that explains it.
+export const DECISIONS = {
+  heading: 'Three choices that shaped Sylus, and four smaller ones',
+  big: [
+    {
+      id: 'brand-link',
+      to: 'onboarding',
+      title: 'Learn the brand from a link',
+      text: 'Describing a brand is the slowest part of setup'
+    },
+    {
+      id: 'workspaces',
+      to: 'onboarding',
+      title: 'Separate Individual and Agency workspaces',
+      text: 'A creator runs one brand, an agency runs many'
+    },
+    {
+      id: 'clients',
+      to: 'agency',
+      title: 'Agency home built around clients',
+      text: 'Agencies were treated as one big user'
+    }
+  ],
+  smallerHeading: 'Four smaller ones',
+  smaller: [
+    { text: 'Four-step post flow', to: 'create' },
+    { text: 'Three-question planner', to: 'planner' },
+    { text: 'Post button on every trend', to: 'research' },
+    { text: 'Roles set per brand', to: 'agency' }
   ]
 };
 
-export const NEXT = {
-  title: 'What I would do next',
-  paragraphs: [
-    'Not live yet, so no usage numbers. First I would measure onboarding drop-off, how often the AI brand is kept as is, and client approval time.'
-  ]
+/* ---------- 2. Prototype ---------- */
+
+export const TRY = {
+  heading: 'Click through the real screens, the way a user would',
+  title: 'Sylus AI prototype'
 };
 
-// What I would track once the product is live. Not live yet, so none of this was measured.
-export const METRICS = {
-  intro: 'Sylus isn’t live yet, so these are the numbers I would track first, each tied to a decision above.',
-  items: [
-    { metric: 'Onboarding completion', what: 'People who paste a link and finish with a brand set up', why: 'Onboarding is the step most likely to lose people.' },
-    { metric: 'AI brand kept as is', what: 'Brands accepted without edits after reading the link', why: 'Tests whether learning the brand from a link really replaces the long form.' },
-    { metric: 'Time to first post', what: 'Minutes from sign-up to the first post scheduled', why: 'Tests the four-step post flow.' },
-    { metric: 'Planned posts published', what: 'Share of posts from the monthly planner that go out', why: 'Shows whether three answers really give a usable month of content.' },
-    { metric: 'Client approval time', what: 'Hours from draft to client sign-off in the Agency workspace', why: 'Tests the agency home built around clients.' }
-  ]
+/* ---------- 3. Process ---------- */
+
+export const PROCESS = {
+  heading: 'With no time for research, every flow went back to the founder',
+  first: {
+    name: 'Steps',
+    heading: '1.5 months, from a brief to a clickable product',
+    more: {
+      label: 'Where it looped back, and why',
+      text: ['1.5 months, no time for user research. The loop that kept the work honest was the founder: every flow went back before I moved on.'],
+      items: [
+        { name: 'Founder review, back to Flows', text: 'Regular reviews to check every flow before I moved on to the next one.' },
+        { name: 'Screens, back to Principles', text: 'With no research, each decision went back to a UX principle or a competitor pattern I could defend.' },
+        { name: 'Next loop', text: '3 quick calls with marketers or agency owners in week 1, then test onboarding first.' }
+      ]
+    }
+  },
+  stages: [
+    { name: 'Brief', text: 'Ready fast: onboarding, Individual and Agency workspaces' },
+    { name: 'Principles', text: 'Proven UX principles and competitor tools in place of research' },
+    { name: 'Flows', text: 'Onboarding, post creation, planner, research, agency CRM' },
+    { name: 'Screens', text: '30+ screens end to end, as a clickable prototype' },
+    { name: 'Founder review', text: 'Regular reviews to check every flow' }
+  ],
+  // from, to: stages, counted from 0. A planned loop hasn't happened yet, so its line is dotted.
+  loops: [
+    { from: 4, to: 2 },
+    { from: 3, to: 1 },
+    { from: 4, to: 0, planned: true }
+  ],
+  // What stood in for user research.
+  method: {
+    name: 'How I decided',
+    heading: 'Three things stood in for user research',
+    items: [
+      { id: 'principles', name: 'UX principles', text: 'For choices I could defend' },
+      { id: 'competitors', name: 'Competitor tools', text: 'What marketers already know' },
+      { id: 'founder', name: 'Founder reviews', text: 'A check on every flow' }
+    ],
+    to: 'Every decision on this page'
+  }
 };
 
-// UI kit: real components cropped from the final Sylus screens, colours from those screens, and
-// contrast ratios measured on the exported designs (WCAG 2.2).
-const syKit = import.meta.glob('../assets/sylus/kit/*.webp', { eager: true, import: 'default' });
-const sk = k => syKit[`../assets/sylus/kit/${k}.webp`];
+/* ---------- 4. Design ---------- */
+
+// Each part: a recording of it, the decision behind it, and its screens. `notes` are the smaller
+// decisions, numbered on the screens.
+export const DESIGN = {
+  heading: 'One setup, then one of two workspaces',
+  first: { name: 'Product map', heading: 'One answer during setup decides which workspace opens' },
+  // The whole product on one picture: what the setup asks, and what each workspace’s menu holds.
+  map: {
+    start: { name: 'Setup', steps: ['Log in', 'Choose a workspace', 'Set up the brand', 'Connect accounts'] },
+    workspaces: [
+      {
+        name: 'Individual workspace',
+        text: 'For one brand',
+        screens: ['Dashboard', 'Create post', 'Content planner', 'Calendar', 'Research', 'Automation', 'Competitors', 'AI consultant', 'Library', 'Review', 'Team chat', 'Settings']
+      },
+      {
+        name: 'Agency workspace',
+        text: 'For many brands, with a team',
+        screens: ['Overview', 'Brands', 'Team and roles', 'Tasks', 'Team chat', 'Reports', 'Shared library', 'Settings']
+      }
+    ]
+  },
+  onboarding: {
+    id: 'onboarding',
+    name: 'Onboarding',
+    heading: 'Paste a link, and the AI drafts your brand',
+    clip: 'Walkthrough: login, workspace choice, brand setup, Brand Vibe and connecting accounts',
+    decision: {
+      before: 'A long form: voice, audience, colours, products',
+      now: 'Paste a link or drop files, then edit the draft',
+      why: 'Reviewing a draft is easier than writing from memory',
+      law: 'Recognition over recall'
+    },
+    screens: [
+      { id: 'login-final', name: 'Login', text: 'What Sylus does, beside the form' },
+      { id: 'workspace', name: 'Workspace', text: 'One brand, or many' },
+      { id: 'brand-upload', name: 'Brand setup', text: 'Drop files or paste a link' },
+      { id: 'brand-vibe', name: 'Brand Vibe', text: 'Logo, colours and type, from the website' },
+      { id: 'connect-accounts', name: 'Connect', text: 'Social accounts, or skip for now' }
+    ],
+    notes: [
+      { text: 'Tells people from an ad what Sylus does' },
+      { text: 'Asked first, since it changes the whole workspace' },
+      { text: 'Everything the AI fills in can be edited' }
+    ],
+    more: {
+      label: 'How the setup works, and why',
+      text: [
+        'Seven short steps, one question each, from sign up to connected accounts.',
+        'Describing a brand is the slowest part of setup. So Sylus reads a website link and drafts it, and people start from a draft they can edit. Correcting what you can see is easier than remembering it, which is recognition over recall. A manual form stays as a fallback.'
+      ],
+      items: [
+        { name: 'Workspace first', text: 'Individual or Agency is asked first, since it changes the whole workspace. This is progressive disclosure.' },
+        { name: 'Editable AI', text: 'Every AI field stays editable, because people trust AI more when they can change it. This is user control and freedom.' },
+        { name: 'Brand Vibe', text: 'Made from the website: logo, colours, type and mockups.' }
+      ]
+    }
+  },
+  create: {
+    id: 'create',
+    name: 'Create a post',
+    heading: 'Four steps, with one small job in each',
+    clip: 'Walkthrough: brief, caption, media and the final preview',
+    decision: {
+      before: 'Topic, caption, image and schedule on one page',
+      now: 'Brief, Caption, Media and Preview, one at a time',
+      why: 'Each screen has one job, and the preview catches mistakes',
+      law: 'Goal-gradient effect'
+    },
+    screens: [
+      { id: 'post-brief', name: 'Brief', text: 'Say what the post is about' },
+      { id: 'post-caption', name: 'Caption', text: 'The AI writes the words and hashtags' },
+      { id: 'post-media', name: 'Media', text: 'Generate a picture or upload one' },
+      { id: 'post-preview', name: 'Preview', text: 'Publish, schedule or save as a draft' }
+    ],
+    notes: [
+      { text: 'Written separately for each platform' },
+      { text: 'Shows how close you are to done' },
+      { text: 'The real post, before anyone else sees it' }
+    ],
+    more: {
+      label: 'Why four steps, not one page',
+      text: [
+        'Topic, platforms, caption, hashtags, image and schedule all sat on one page, and every field competed. Now you describe the post once, and AI writes and illustrates it.',
+        'A step counter shows how close you are to done, because people push harder when they can see the finish line. This is the goal-gradient effect. The last step previews the post as it will appear, to catch mistakes before they go public. This is error prevention.'
+      ]
+    }
+  },
+  planner: {
+    id: 'planner',
+    name: 'Monthly planner',
+    heading: 'Three answers fill a month of posts',
+    clip: 'Walkthrough: choosing a cadence, then the content mix',
+    decision: {
+      before: 'A blank calendar, filled slot by slot',
+      now: 'Say how often, which formats and a short brief',
+      why: 'People answer what they know, and the AI fills in the rest',
+      law: 'Hick’s law'
+    },
+    screens: [
+      { id: 'planner', name: 'How often', text: 'A week, 15 days, a month or your own' },
+      { id: 'planner-mix', name: 'Which formats', text: 'How many of each, and on which platforms' }
+    ],
+    notes: [{ text: 'Plus and minus are quicker than typing' }],
+    more: {
+      label: 'Why the planner asks only three things',
+      text: [
+        'Posting every week is the hard part, and a blank calendar made people decide every slot themselves. The planner asks only what people know: cadence, content mix and a short brief. AI builds the plan, and it is reviewed before anything is scheduled.',
+        'Fewer choices means a faster decision, which is Hick’s law. The plus and minus steppers are there because big tap targets are faster than typing, which is Fitts’s law.'
+      ]
+    }
+  },
+  research: {
+    id: 'research',
+    name: 'Trend research',
+    heading: 'Every trend can become a post in one click',
+    clip: 'Walkthrough: trending stories, then competitor tracking',
+    decision: {
+      before: 'Research tools end at a list of links',
+      now: 'Each story has a Post button',
+      why: 'Finding an idea and using it happen in one place'
+    },
+    screens: [
+      { id: 'trends', name: 'Trends', text: 'News for this brand, each with a Post button' },
+      { id: 'competitors', name: 'Competitors', text: 'Followers, posts per week and engagement' }
+    ],
+    notes: [{ text: 'All competitors in one table' }],
+    more: {
+      label: 'What the Post button does',
+      text: ['Each trending story has a Post button that opens Create Post with the story as the brief. The Competitors page sits next to it, with followers, frequency and engagement in one table.']
+    }
+  },
+  agency: {
+    id: 'agency',
+    name: 'Agency workspace',
+    heading: 'Every client on one home screen',
+    clip: 'Walkthrough: agency overview, tasks, calendar, team roles and the library',
+    decision: {
+      before: 'An agency was treated as one big user',
+      now: 'Home shows every client, with roles set per brand',
+      why: 'Approvals don’t get lost, and people only see their own clients',
+      law: 'Least privilege'
+    },
+    screens: [
+      { id: 'agency-overview', name: 'Overview', text: 'Clients, posts and approvals' },
+      { id: 'agency-tasks', name: 'Tasks', text: 'On a board' },
+      { id: 'calendar', name: 'Calendar', text: 'The same tasks, by date' },
+      { id: 'brands', name: 'Brands', text: 'Every client' },
+      { id: 'team-roles', name: 'Team and roles', text: 'Who does what, per brand' },
+      { id: 'team-chat', name: 'Chat', text: 'A channel per brand' },
+      { id: 'library', name: 'Library', text: 'Files, by brand' },
+      { id: 'reports', name: 'Reports', text: 'One per brand' }
+    ],
+    notes: [{ text: 'Switch between a board and a calendar' }],
+    more: {
+      label: 'How an agency works in it',
+      text: [
+        'An agency runs many clients at once, so home shows today’s posts and pending approvals across brands. Roles are set per brand: a designer on one brand can’t see another client’s drafts. This is least privilege: each person can open only what their work needs.',
+        'Clients and teammates are added during setup, so day one is useful. Tasks show as a board or a calendar, the same data for different ways to plan, and every report can be exported.'
+      ]
+    }
+  }
+};
+
+/* ---------- 5. Iterations ---------- */
+
+// Every version is a frame from my Figma file. The ring on each is placed in src/pages/Sylus.jsx.
+export const ITERATIONS = {
+  heading: 'Four screens, from their first version to the final one',
+  home: {
+    name: 'Agency home',
+    heading: 'From one lonely number to a calm overview',
+    last: 'Final',
+    items: [
+      { id: 'iterations/home-1', name: 'One number', text: 'One number on top, and a lot of empty space' },
+      { id: 'iterations/home-2', name: 'Four colours', text: 'Four numbers on top, and every card shouts' },
+      { id: 'agency-overview', name: 'One dark button', text: 'Colour is left for the clients’ logos' }
+    ]
+  },
+  planner: {
+    name: 'Planner',
+    heading: 'From cards without a question to four clear answers',
+    last: 'Final',
+    items: [
+      { id: 'iterations/planner-1', name: 'No question', text: 'Three cards, with numbers too pale to read' },
+      { id: 'iterations/planner-2', name: 'A question and a list', text: 'It asks how often, and adds 15 days' },
+      { id: 'planner', name: 'The number first', text: 'How many posts is the first thing you see' }
+    ]
+  },
+  space: {
+    name: 'Workspace choice',
+    heading: 'From a choice made for you to one you make',
+    last: 'Final',
+    items: [
+      { id: 'iterations/space-1', name: 'Already ticked', text: 'Individual was picked before you read it' },
+      { id: 'iterations/space-2', name: 'Five labelled steps', text: 'Nothing is ticked, and you can go back' },
+      { id: 'workspace', name: 'One thin bar', text: 'Step 1 of 5, with a way to skip' }
+    ]
+  },
+  brand: {
+    name: 'Brand setup',
+    heading: 'From files only to files or a link',
+    last: 'Final',
+    items: [
+      { id: 'iterations/brand-1', name: 'Files only', text: 'No use if you have no brand files at hand' },
+      { id: 'brand-upload', name: 'Files or a link', text: 'A website address is enough' }
+    ]
+  }
+};
+
+/* ---------- 6. UI kit ---------- */
+
+// Real components cropped from the final screens, colours from those screens, and contrast ratios
+// measured on the exported designs (WCAG 2.2).
 export const KIT = {
-  intro: 'The parts Sylus is built from, cropped from the final screens, with the accessibility checks I ran on them.',
+  heading: 'The parts Sylus is built from, cropped from the final screens',
   colors: [
     { name: 'Charcoal', hex: '#232323', use: 'Primary buttons, active pills' },
     { name: 'Violet', hex: '#C56ED4', use: 'Gradient start' },
@@ -228,21 +354,67 @@ export const KIT = {
     { name: 'Slate tint', hex: '#F1F5F9', use: 'Chips, active nav' },
     { name: 'Slate', hex: '#8D9CA7', use: 'Secondary text' }
   ],
+  // span: how much of a row of six it takes. half: half a row is enough in a narrow window.
   components: [
-    { img: sk('dark-button'), label: 'Primary button' },
-    { img: sk('nav-buttons'), label: 'Back and gradient Continue' },
-    { img: sk('text-input'), label: 'Text input' },
-    { img: sk('hashtag-chips'), label: 'Hashtag chips' },
-    { img: sk('segmented'), label: 'Segmented pills' },
-    { img: sk('progress'), label: 'Progress bar' }
+    { img: 'dark-button', label: 'Primary button', span: 2, half: true },
+    { img: 'nav-buttons', label: 'Back and gradient Continue', span: 4 },
+    { img: 'text-input', label: 'Text input', span: 4 },
+    { img: 'segmented', label: 'Segmented pills', span: 2, half: true },
+    { img: 'hashtag-chips', label: 'Hashtag chips', span: 3, wide: true },
+    { img: 'progress', label: 'Progress bar', span: 3 }
   ],
-  a11y: {
-    contrast: [
-      { what: 'White text on charcoal buttons', pair: ['#FFFFFF', '#232323'], ratio: '15.7:1', result: 'pass', note: 'Passes AAA.' }
-    ],
-    notes: [
-      'Not colour alone: the onboarding bar also says “3 / 5”, and a valid brand name gets a check icon, not just a green border.',
-      'Click targets: the LinkedIn / IG / X pills are about 24px tall, right at the WCAG 2.2 minimum. I’d make them 32px. Skip is about 36px.'
+  contrast: [
+    { what: 'White on charcoal buttons', pair: ['#FFFFFF', '#232323'], ratio: '15.7:1', result: 'Passes AAA' },
+    { what: 'The progress bar on white', pair: ['#AE00A1', '#FFFFFF'], ratio: '6.3:1', result: 'Passes, a bar needs 3:1' }
+  ],
+  more: {
+    label: 'The accessibility checks I ran',
+    items: [
+      { name: 'Not colour alone', text: 'The onboarding bar also says “3 / 5”, and a valid brand name gets a check icon as well as a green border.' },
+      { name: 'Click targets', text: 'The LinkedIn, IG and X pills are about 24px tall, right at the WCAG 2.2 minimum. I’d make them 32px. Skip is about 36px.' }
     ]
   }
+};
+
+/* ---------- 7. Measuring ---------- */
+
+// What I would track once the product is live. Nothing here was measured.
+export const MEASURE = {
+  heading: 'Not live yet, so here are five numbers I’d watch first',
+  items: [
+    { way: 'up', metric: 'Onboarding completion', text: 'From a pasted link to a finished brand' },
+    { way: 'up', metric: 'AI brand kept as is', text: 'Can a link replace the long form?' },
+    { way: 'down', metric: 'Time to first post', text: 'Do the four steps work?' },
+    { way: 'up', metric: 'Planned posts published', text: 'Do three answers make a usable month?' },
+    { way: 'down', metric: 'Client approval time', text: 'Does the agency home help?' }
+  ],
+  more: {
+    label: 'What each number is, and why it matters',
+    text: ['Sylus isn’t live yet, so there are no usage numbers. First I would measure onboarding drop-off, how often the AI brand is kept as is, and client approval time.'],
+    items: [
+      { name: 'Onboarding completion', text: 'People who paste a link and finish with a brand set up. Onboarding is the step most likely to lose people.' },
+      { name: 'AI brand kept as is', text: 'Brands accepted without edits after reading the link. Tests whether learning the brand from a link replaces the long form.' },
+      { name: 'Time to first post', text: 'Minutes from sign-up to the first post scheduled. Tests the four-step post flow.' },
+      { name: 'Planned posts published', text: 'Share of posts from the monthly planner that go out. Shows whether three answers give a usable month of content.' },
+      { name: 'Client approval time', text: 'Hours from draft to client sign-off in the Agency workspace. Tests the agency home built around clients.' }
+    ]
+  }
+};
+
+/* ---------- 8. Looking back ---------- */
+
+export const REFLECTION = {
+  heading: 'Fast work, but next time I’d talk to users first',
+  columns: [
+    {
+      heading: 'What went well',
+      sign: 'tick',
+      items: ['30+ screens across two workspaces', 'Done in 1.5 months', 'A clear reason behind every decision']
+    },
+    {
+      heading: 'What I’d do differently',
+      sign: 'again',
+      items: ['Call 3 marketers or agency owners in week 1', 'Test onboarding first, where people are most likely to leave']
+    }
+  ]
 };

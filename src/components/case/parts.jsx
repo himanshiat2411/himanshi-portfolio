@@ -1,4 +1,4 @@
-import { Children, createContext, isValidElement, useContext, useEffect, useRef, useState } from 'react';
+import { Children, createContext, useContext, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { PROJECTS } from '../../content/projects';
@@ -9,6 +9,7 @@ import { isJumping, JumpLink } from './jump';
 import { useReveal } from './reveal';
 import Scene from './Scene';
 import { ViewerProvider } from './Shot';
+import SideMenu from './SideMenu';
 import Sign from './Sign';
 import './case.css';
 
@@ -20,9 +21,9 @@ import './case.css';
 const Chapters = createContext([]);
 const Place = createContext(null);
 
-// hero: the opening's words. story: a picture for each line of its story, see Crop. logo: the project's
-// logo, if its name isn't enough. intro: a film that plays before the page.
-export const CasePage = ({ project, hero, story, logo, intro, chapters, children }) => {
+// hero: the opening's words. logo: the project's logo, if its name isn't enough. intro: a film that plays
+// before the page.
+export const CasePage = ({ project, hero, logo, intro, chapters, children }) => {
   const pageRef = useRef(null);
   useReveal(pageRef);
 
@@ -38,7 +39,7 @@ export const CasePage = ({ project, hero, story, logo, intro, chapters, children
     <ViewerProvider>
       {intro}
       <article ref={pageRef} className="cs-page" data-project={project}>
-        <Opening project={project} data={hero} story={story} logo={logo} />
+        <Opening project={project} data={hero} logo={logo} />
         <ChapterBar chapters={chapters} />
         <Chapters.Provider value={chapters}>{children}</Chapters.Provider>
         <MoreProjects project={project} />
@@ -78,13 +79,13 @@ export const Crop = ({ src, width, height, box = [0, 0, width, height], mark, al
   </span>
 );
 
-// A story in one row of small pictures, with one line under each. items: [{ label, text }]
-// pictures: one for each of them, as Crop takes it, or a drawing.
+// Things in one row, each a picture with one line under it. items: [{ label, text }]
+// pictures: one for each of them, as Crop takes it.
 export const Brief = ({ items, pictures }) => (
   <ol className="cs-brief">
     {items.map((s, i) => (
       <li key={s.label}>
-        {isValidElement(pictures[i]) ? <span className="cs-crop">{pictures[i]}</span> : <Crop {...pictures[i]} />}
+        <Crop {...pictures[i]} />
         <div>
           <p className="cs-small">{s.label}</p>
           <p>{s.text}</p>
@@ -94,9 +95,22 @@ export const Brief = ({ items, pictures }) => (
   </ol>
 );
 
+// The whole story in four cards, from the problem to the result, for someone who reads nothing else.
+// items: [{ label, text }]
+const Story = ({ items }) => (
+  <ol className="cs-story">
+    {items.map(s => (
+      <li key={s.label}>
+        <p className="cs-small">{s.label}</p>
+        <p>{s.text}</p>
+      </li>
+    ))}
+  </ol>
+);
+
 // What came of the project in the largest words on the page, then what it is, who did it and when,
-// one picture, and the whole story in four more, for someone who reads nothing else.
-const Opening = ({ project, data, story, logo }) => (
+// one picture, and the whole story in four cards.
+const Opening = ({ project, data, logo }) => (
   <header className="cs-hero">
     <h1>
       <span
@@ -129,7 +143,7 @@ const Opening = ({ project, data, story, logo }) => (
       </dl>
     </div>
     <Scene id={project} alt={data.alt} />
-    <Brief items={data.story} pictures={story} />
+    <Story items={data.story} />
     <Numbers items={data.numbers} />
   </header>
 );
@@ -278,8 +292,8 @@ export const Columns = ({ items }) => (
   </div>
 );
 
-// Sticks to the top of the window. It marks the chapter being read and how far into it the reader is, and
-// ticks the ones they have read. Jumping past a chapter doesn't tick it.
+// Sticks to the top of the window. On wide ones it is a menu down the left edge instead, see SideMenu.
+// It marks the chapter being read and how far into it the reader is, and ticks the ones they have read. Jumping past a chapter doesn't tick it.
 export const ChapterBar = ({ chapters }) => {
   // A chapter's id, 'opening' above the first chapter, or nothing past the last one.
   const [active, setActive] = useState('opening');
@@ -338,30 +352,33 @@ export const ChapterBar = ({ chapters }) => {
   }, [active]);
 
   return (
-    <nav ref={navRef} className="cs-bar" aria-label="Chapters">
-      <ul ref={listRef}>
-        {chapters.map((c, i) => {
-          const done = read.includes(c.id);
-          return (
-            <li key={c.id}>
-              <JumpLink to={c.id} aria-current={active === c.id ? 'true' : undefined} data-read={done ? '' : undefined}>
-                <span className="cs-bar-mark" aria-hidden="true">
-                  {done ? (
-                    <svg viewBox="0 0 20 20" width="20" height="20">
-                      <path d="M5.5 10.5l3 3 6-7" pathLength="1" />
-                    </svg>
-                  ) : (
-                    i + 1
-                  )}
-                </span>
-                {c.label}
-                {done && <span className="cs-unseen">, done</span>}
-              </JumpLink>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+    <>
+      <nav ref={navRef} className="cs-bar" aria-label="Chapters">
+        <ul ref={listRef}>
+          {chapters.map((c, i) => {
+            const done = read.includes(c.id);
+            return (
+              <li key={c.id}>
+                <JumpLink to={c.id} aria-current={active === c.id ? 'true' : undefined} data-read={done ? '' : undefined}>
+                  <span className="cs-bar-mark" aria-hidden="true">
+                    {done ? (
+                      <svg viewBox="0 0 20 20" width="20" height="20">
+                        <path d="M5.5 10.5l3 3 6-7" pathLength="1" />
+                      </svg>
+                    ) : (
+                      i + 1
+                    )}
+                  </span>
+                  {c.label}
+                  {done && <span className="cs-unseen">, done</span>}
+                </JumpLink>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+      <SideMenu chapters={chapters} active={active} />
+    </>
   );
 };
 
@@ -427,19 +444,16 @@ export const Feature = ({ data, band, solves, split, under, children, after }) =
   </Beat>
 );
 
-// What the project came down to, in pictures. Each card links to the place on the page that explains it.
-// items: [{ id, to, title, text }]. close: the picture of each card by its id, see Crop. Three cards are one
-// large one, 6 × 5, and two beside it. All others are 8 × 5.
-export const Cards = ({ items, close }) => (
+// What the project came down to, a few words to a card. Each links to the place on the page that explains it.
+// items: [{ id, to, title, text }]
+export const Cards = ({ items }) => (
   <ol className="cs-cards" data-count={items.length}>
     {items.map(c => (
       <li key={c.id}>
         <JumpLink to={c.to}>
-          <Crop {...close[c.id]} />
-          <div>
-            <Name>{c.title}</Name>
-            <p>{c.text}</p>
-          </div>
+          <Name>{c.title}</Name>
+          {c.text && <p>{c.text}</p>}
+          <Sign name="down" />
         </JumpLink>
       </li>
     ))}
@@ -447,9 +461,9 @@ export const Cards = ({ items, close }) => (
 );
 
 // The big decisions as cards, and the smaller ones as links under them.
-export const Decisions = ({ data, close }) => (
+export const Decisions = ({ data }) => (
   <>
-    <Cards items={data.big} close={close} />
+    <Cards items={data.big} />
     <div className="cs-sub">
       <Name>{data.smallerHeading}</Name>
       <ul className="cs-links" style={{ '--n': data.smaller.length }}>
@@ -465,7 +479,7 @@ export const Decisions = ({ data, close }) => (
 
 /* ---------- The end ---------- */
 
-// The next two projects, in the order of the home page.
+// The next two projects, in the order of the home page. Each stands on its own colour, like it does there.
 const MoreProjects = ({ project }) => {
   const at = PROJECTS.findIndex(p => p.id === project);
   const next = [1, 2].map(n => PROJECTS[(at + n) % PROJECTS.length]);
@@ -480,8 +494,8 @@ const MoreProjects = ({ project }) => {
       <ul>
         {next.map(p => (
           <li key={p.id}>
-            <Link to={p.to}>
-              <Scene id={p.id} />
+            <Link to={p.to} style={{ '--stage': p.color }}>
+              <Scene id={p.id} standing />
               <h3>{p.name}</h3>
               <p className="cs-small">{p.headline}</p>
             </Link>

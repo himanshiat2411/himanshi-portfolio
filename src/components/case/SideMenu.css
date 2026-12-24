@@ -1,0 +1,66 @@
+/* The page is 1080px wide, so the menu needs a window of 1440px or more. Narrower ones get the chapter bar. */
+.cs-side {
+  position: fixed;
+  top: 50%;
+  left: 24px;
+  z-index: 40;
+  display: none;
+  transform: translateY(calc(-50% + var(--lift, 0px)));
+}
+
+.cs-side li[data-active] button {
+  font-weight: 500;
+}
+
+.cs-side li[data-light] {
+  --ls-accent: var(--cs-on-dark);
+  --ls-text: color-mix(in srgb, var(--cs-on-dark) 72%, var(--cs-dark));
+  --ls-marker: color-mix(in srgb, var(--cs-on-dark) 40%, var(--cs-dark));
+}
+
+.cs-side .line-sidebar-index {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+}
+
+@media (min-width: 1440px) {
+  .cs-side {
+    display: block;
+  }
+
+  .cs-bar {
+    display: none;
+  }
+
+  .cs-page .cs-bar + .cs-side + .cs-chapter {
+    margin-top: 72px;
+  }
+
+  .cs-page .cs-side ~ .cs-chapter {
+    scroll-margin-top: 0;
+  }
+
+  .cs-page .cs-side ~ .cs-chapter .cs-beat {
+    scroll-margin-top: 24px;
+  }
+}
+
+/* A smaller margin, so a shorter tick and a smaller step to the side. */
+@media (min-width: 1440px) and (max-width: 1519px) {
+  .cs-side {
+    left: 16px;
+  }
+
+  .cs-side .line-sidebar-marker {
+    width: 20px;
+  }
+
+  .cs-side button {
+    gap: 8px;
+  }
+
+  .cs-side li {
+    transform: translateX(calc(var(--ls-shift, 0px) * 0.3));
+  }
+}

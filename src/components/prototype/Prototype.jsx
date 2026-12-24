@@ -2,13 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 
 import './Prototype.css';
 
-// A clickable prototype of real screens inside a phone or laptop frame. Each screen lists tap areas
-// over its real buttons as fractions of the screen image [x, y, w, h] and where they lead: another
-// screen's key, or { done: 'message' } to end with a note. A screen can also move on by itself
-// (`auto`), or sit as a sheet over another screen (`under`). Tall screens scroll inside the frame.
-// The steps list beside the frame jumps to any screen; "Show tap areas" lights them up briefly.
+// A clickable prototype of real screens. Each screen lists tap areas over its real buttons as shares of
+// the picture [x, y, w, h], and where they lead: another screen, or { done: 'message' } to end with a
+// note. The screens and their tap areas are in src/content/prototypes.js. A screen can also
+//   auto: { to, ms }   move on by itself
+//   under: 'screen'    sit as a sheet over another screen
 //
 // Taps act on the finger lifting, so phones never wait for, or lose, the click.
+
+// device: 'phone' or 'laptop'. steps: the screens listed next to it, to jump to.
 const Prototype = ({ screens, start, steps, device = 'phone', title }) => {
   const [key, setKey] = useState(start);
   const [done, setDone] = useState(null);
@@ -79,12 +81,19 @@ const Prototype = ({ screens, start, steps, device = 'phone', title }) => {
         draggable="false"
         onLoad={e => spots && setRatio(Math.max(4 / 3, e.currentTarget.naturalWidth / e.currentTarget.naturalHeight))}
       />
-      {spots && s.spots.map(sp => <button key={sp.name} {...spotProps(sp)} />)}
+      {spots &&
+        s.spots
+          .filter(sp => sp.to !== key)
+          .map(sp => (
+            <button key={sp.name} {...spotProps(sp)} />
+          ))}
     </div>
   );
 
   return (
-    <div className="pt" data-device={device}>
+    <div className="pt" data-device={device} role="group" aria-label={title}>
+      <p className="pt-tip">Tap the buttons on the screen, just like the real product.</p>
+
       <div className="pt-device">
         <div className="pt-frame" style={device === 'laptop' ? { aspectRatio: ratio } : undefined}>
           <div ref={viewRef} className="pt-view">
@@ -100,39 +109,41 @@ const Prototype = ({ screens, start, steps, device = 'phone', title }) => {
             )}
           </div>
           {done && (
-            <div className="pt-done">
+            <div className="pt-done" role="status">
               <p>{done}</p>
-              <button type="button" onClick={() => go(start)}>
+              <button
+                type="button"
+                onPointerDown={() => {
+                  touched.current = false;
+                }}
+                // On phones the tap that opened this note is followed by a click in the same place.
+                onClick={() => (touched.current ? (touched.current = false) : go(start))}
+              >
                 Start again
               </button>
             </div>
           )}
           {device === 'phone' && <span className="pt-island" aria-hidden="true" />}
         </div>
-        {device === 'laptop' && <span className="pt-base" aria-hidden="true" />}
       </div>
 
-      <div className="pt-side">
-        {title && <p className="pt-title">{title}</p>}
-        <p className="pt-tip">Tap the buttons on the screen, just like the real product.</p>
-        <ol className="pt-steps">
-          {steps.map((k, i) => (
-            <li key={k}>
-              <button type="button" aria-current={k === key && !done ? 'step' : undefined} onClick={() => go(k)}>
-                <span>{String(i + 1).padStart(2, '0')}</span>
-                {screens[k].label}
-              </button>
-            </li>
-          ))}
-        </ol>
-        <div className="pt-actions">
-          <button type="button" onClick={() => setHints(true)}>
-            Show tap areas
-          </button>
-          <button type="button" onClick={() => go(start)}>
-            Restart
-          </button>
-        </div>
+      <ol className="pt-steps">
+        {steps.map(k => (
+          <li key={k}>
+            <button type="button" aria-current={k === key && !done ? 'step' : undefined} onClick={() => go(k)}>
+              {screens[k].label}
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <div className="pt-actions">
+        <button type="button" onClick={() => setHints(true)}>
+          Show tap areas
+        </button>
+        <button type="button" onClick={() => go(start)}>
+          Restart
+        </button>
       </div>
     </div>
   );

@@ -34,34 +34,23 @@ export const To = () => (
   </span>
 );
 
-/* ---------- Small drawings ---------- */
+/* ---------- Things side by side ---------- */
 
-// A line drawing. What a shape looks like comes from its class, see figures.css.
-export const Drawing = ({ children }) => (
-  <svg className="cs-drawing" viewBox="7 4 106 80" aria-hidden="true">
-    {children}
-  </svg>
-);
-
-// Three or four things side by side, each drawn, so it is clear before the words are read.
-// items: [{ id, name, text }], and a role when they are people. drawings: the shapes of each, by id.
+// A few things side by side, a card each. items: [{ id, name, text }], and a role when they are people.
 // to: the one thing they all lead to.
-export const Drawn = ({ items, drawings, to }) => (
-  <div className="cs-figure cs-drawn">
+export const Points = ({ items, to }) => (
+  <div className="cs-points">
     <ul data-count={items.length}>
       {items.map(i => (
-        <li key={i.id}>
-          <Drawing>{drawings[i.id]}</Drawing>
-          <div>
-            <Name>{i.name}</Name>
-            {i.role && <p className="cs-small">{i.role}</p>}
-            <p className={i.role ? 'cs-need' : 'cs-small'}>{i.text}</p>
-          </div>
+        <li key={i.id || i.name}>
+          <Name>{i.name}</Name>
+          {i.role && <p className="cs-small">{i.role}</p>}
+          <p className={i.role ? 'cs-need' : 'cs-small'}>{i.text}</p>
         </li>
       ))}
     </ul>
     {to && (
-      <div className="cs-drawn-to">
+      <div className="cs-points-to">
         <svg className="cs-draw" viewBox="0 0 90 10" preserveAspectRatio="none" aria-hidden="true">
           <path d="M15 0C15 6 45 4 45 10M45 0V10M75 0C75 6 45 4 45 10" />
         </svg>
@@ -77,95 +66,21 @@ export const Drawn = ({ items, drawings, to }) => (
 // A line that leaves the row of steps and comes back down at another one. from, to: steps, counted from 0.
 // high: how far above the row it goes. shift: how far its left and right ends sit from the start of their steps.
 // pin: where its number sits, from 0 at the left end to 1 at the right.
-const Arc = ({ from, to, high, shift = [0, 0], pin = 0.5, planned, children }) => {
+const Arc = ({ from, to, high, children }) => {
   const first = Math.min(from, to);
   const last = Math.max(from, to);
   return (
     <span
       className="cs-arc"
-      data-way={to > from ? 'on' : 'back'}
-      data-planned={planned ? '' : undefined}
       style={{
         gridColumn: `${first + 1} / ${last + 2}`,
         '--of': last - first + 1,
-        '--high': `${high}px`,
-        '--a': `${shift[0]}px`,
-        '--b': `${shift[1]}px`,
-        '--pin': pin
+        '--high': `${high}px`
       }}
       aria-hidden="true"
     >
       {children}
     </span>
-  );
-};
-
-// Lines that touch the same stage each get a spot of their own, 20 pixels apart, so they never cross. The
-// ones from the left are first, then a loop on the stage itself, then the ones from the right. Among those
-// from the right the longest is first, because it goes over the others, and from the left it is last.
-const spotsOf = (loops, stage) =>
-  loops
-    .flatMap(l => [
-      { l, side: 0, at: Math.min(l.from, l.to), other: Math.max(l.from, l.to) },
-      { l, side: 1, at: Math.max(l.from, l.to), other: Math.min(l.from, l.to) }
-    ])
-    .filter(e => e.at === stage)
-    .sort((a, b) => Math.sign(a.other - stage) - Math.sign(b.other - stage) || b.other - a.other || a.side - b.side);
-
-const endsOf = l => [Math.min(l.from, l.to), Math.max(l.from, l.to)];
-
-// How high each line goes: the short ones stay low, and a line that shares part of the row with another one
-// goes above it.
-const levelsOf = loops => {
-  const levels = new Map();
-  [...loops]
-    .sort((a, b) => Math.abs(a.from - a.to) - Math.abs(b.from - b.to) || endsOf(a)[0] - endsOf(b)[0])
-    .forEach(l => {
-      const [a, b] = endsOf(l);
-      const below = [...levels].filter(([o]) => endsOf(o)[0] < b && a < endsOf(o)[1]).map(([, level]) => level + 1);
-      levels.set(l, Math.max(0, ...below));
-    });
-  return levels;
-};
-
-// stages: [{ name, text }]. loops: [{ from, to, text }], counted from 0. A loop with `planned` hasn't
-// happened yet, so its line is dotted.
-export const Process = ({ stages, loops }) => {
-  const spots = stages.map((_, i) => spotsOf(loops, i));
-  const levels = levelsOf(loops);
-  // A line's number sits in its middle, unless a higher line comes down there.
-  const pin = loop => {
-    const middle = (loop.from + loop.to) / 2;
-    return loops.some(l => levels.get(l) > levels.get(loop) && endsOf(l).includes(middle)) ? 0.25 : 0.5;
-  };
-  const shift = (loop, side) =>
-    spots[Math[side ? 'max' : 'min'](loop.from, loop.to)].findIndex(e => e.l === loop && e.side === side) * 20;
-  return (
-    <div className="cs-figure cs-process" style={{ '--n': stages.length }}>
-      <div className="cs-row cs-draw">
-        {loops.map((l, i) => (
-          <Arc key={l.text} {...l} high={40 + levels.get(l) * 44} shift={[shift(l, 0), shift(l, 1)]} pin={pin(l)}>
-            <Pin n={i + 1} />
-          </Arc>
-        ))}
-        <ol>
-          {stages.map((s, i) => (
-            <li key={s.name} style={{ '--node': `${16 + Math.max(0, spots[i].length - 1) * 20}px` }}>
-              <Name>{s.name}</Name>
-              <p className="cs-small">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <ol className="cs-loops">
-        {loops.map((l, i) => (
-          <li key={l.text}>
-            <Pin n={i + 1} />
-            <p>{l.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
   );
 };
 
@@ -257,18 +172,6 @@ export const Trial = ({ who, goals }) => (
   </div>
 );
 
-// Which way a number should move, as a line that goes there.
-const Way = ({ to }) => (
-  <svg className="cs-way cs-draw" viewBox="0 0 112 72" aria-hidden="true">
-    <circle cx="8" cy={to === 'same' ? 36 : to === 'up' ? 58 : 14} r="4" />
-    {to === 'same' ? (
-      <path d="M8 36h96M94 29l10 7-10 7" />
-    ) : (
-      <path d="M8 58C42 56 72 44 104 14M91 17l13-3-4 13" transform={to === 'down' ? 'translate(0 72) scale(1 -1)' : undefined} />
-    )}
-  </svg>
-);
-
 const WAYS = { up: 'Should go up', down: 'Should go down', same: 'Should stay the same' };
 
 // What to look at once people use it, sorted by the way it should move. items: [{ way, metric, text }]
@@ -279,7 +182,6 @@ export const Watch = ({ items }) => (
       .filter(([, metrics]) => metrics.length)
       .map(([way, metrics]) => (
         <div key={way}>
-          <Way to={way} />
           <Name>{WAYS[way]}</Name>
           <dl>
             {metrics.map(m => (
@@ -407,14 +309,13 @@ export const Asking = ({ no, yes }) => (
 );
 
 // Speech bubbles. items: [{ from, id, said, of, text, so }]. so: what it changed. said, of: how many of the
-// people said it. drawings: a small drawing for each, by id.
-export const Quotes = ({ items, drawings }) => (
+// people said it.
+export const Quotes = ({ items }) => (
   <ul className="cs-quotes" data-count={items.length}>
     {items.map(q => (
       <li key={q.text}>
         {q.from && (
           <div className="cs-from">
-            {drawings && <Drawing>{drawings[q.id]}</Drawing>}
             <Name>{q.from}</Name>
             {q.said && (
               <p className="cs-small">

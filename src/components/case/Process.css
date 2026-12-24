@@ -1,0 +1,153 @@
+/* The process drawing. Colours come from the project, at the top of case.css. */
+.cs-process svg {
+  display: block;
+  width: 100%;
+}
+
+.cs-process path {
+  fill: none;
+  stroke: var(--cs-ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.6, 0.05, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 0.12s);
+}
+
+.cs-process marker path {
+  stroke-dasharray: none;
+  transition: none;
+}
+
+.cs-process .cs-process-arc {
+  stroke: color-mix(in srgb, var(--cs-mid) 72%, transparent);
+  stroke-width: 1.25;
+}
+
+.cs-process .cs-process-arc[data-lead] {
+  stroke: var(--cs-accent);
+  stroke-width: 1.75;
+}
+
+/* Dots can't draw themselves, so these fade in. */
+.cs-process .cs-process-arc[data-planned] {
+  stroke: var(--cs-accent);
+  stroke-dasharray: 1 7;
+  stroke-width: 2;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  transition: opacity 0.6s var(--cs-ease) 2.4s;
+}
+
+.cs-process [data-drawn] path {
+  stroke-dashoffset: 0;
+}
+
+.cs-process [data-drawn] .cs-process-arc[data-planned] {
+  opacity: 1;
+}
+
+.cs-process text {
+  fill: var(--cs-ink);
+  stroke: var(--cs-raised);
+  stroke-width: 8px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 22px;
+  font-weight: 500;
+  text-anchor: middle;
+  opacity: 0;
+  transition: opacity 0.6s var(--cs-ease) 0.2s;
+}
+
+.cs-process text:last-child {
+  fill: var(--cs-accent);
+}
+
+.cs-process [data-drawn] text {
+  opacity: 1;
+}
+
+.cs-process-key {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.cs-process ol {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.cs-process li {
+  padding-top: 16px;
+  border-top: 1px solid var(--cs-line);
+}
+
+.cs-process li > span {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-page .cs-process :is(h3, h4) {
+  margin: 4px 0;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+@media (max-width: 1000px) {
+  .cs-process text {
+    font-size: 27px;
+  }
+
+  .cs-process ol {
+    gap: 24px 16px;
+  }
+}
+
+@media (max-width: 860px) {
+  .cs-process ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .cs-process svg {
+    max-width: 400px;
+    margin-inline: auto;
+  }
+
+  .cs-process text {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 560px) {
+  .cs-process ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .cs-process li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    padding-top: 12px;
+  }
+
+  .cs-page .cs-process :is(h3, h4) {
+    margin: 0;
+  }
+
+  .cs-process li > p {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-process :is(path, text, .cs-process-arc[data-planned]) {
+    transition: none;
+  }
+}

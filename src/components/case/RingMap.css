@@ -1,0 +1,282 @@
+/* Rings of people. Colours come from the project, at the top of case.css. */
+.cs-ringmap {
+  --ring-1: color-mix(in srgb, var(--cs-fill) 55%, var(--cs-mid));
+  --ring-2: var(--cs-fill);
+  --ring-3: var(--cs-bg);
+  --ring-4: var(--cs-tint);
+  --lit: var(--cs-trace, var(--cs-ring));
+}
+
+.cs-ringmap-drawing {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 880px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  color: var(--cs-ink);
+}
+
+.cs-ringmap-drawing > * {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition:
+    opacity 240ms var(--cs-ease),
+    transform 280ms var(--cs-ease),
+    border-color 240ms var(--cs-ease),
+    box-shadow 240ms var(--cs-ease);
+}
+
+.cs-ringmap-drawing > i {
+  box-sizing: border-box;
+  width: var(--size);
+  height: var(--size);
+  border: 2px solid var(--cs-raised);
+  border-radius: 50%;
+  background: var(--fill);
+}
+
+.cs-ringmap [data-ring='1'] {
+  --size: 43%;
+  --fill: var(--ring-1);
+  --dot: var(--cs-accent);
+}
+
+.cs-ringmap [data-ring='2'] {
+  --size: 63%;
+  --fill: var(--ring-2);
+  --dot: var(--cs-ring);
+}
+
+.cs-ringmap [data-ring='3'] {
+  --size: 82%;
+  --fill: var(--ring-3);
+  --dot: var(--cs-mid);
+}
+
+.cs-ringmap [data-ring='4'] {
+  --size: 100%;
+  --fill: var(--ring-4);
+  --dot: var(--cs-soft);
+}
+
+.cs-ringmap-drawing > i[data-lit='on'] {
+  border-color: var(--lit);
+}
+
+.cs-ringmap-drawing > div {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: 21%;
+  height: 21%;
+  border-radius: 50%;
+  background: var(--cs-dark);
+  color: var(--cs-on-dark);
+  font-size: 2.6cqw;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  pointer-events: none;
+}
+
+.cs-ringmap-drawing > div small {
+  margin-top: 0.8cqw;
+  font-size: max(1.45cqw, 11px);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.cs-ringmap-drawing > div .cs-ringmap-logo {
+  width: 14cqw;
+  aspect-ratio: var(--ratio);
+  background: currentColor;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+
+/* The name of a ring, and on phones its number instead. */
+.cs-page .cs-ringmap-drawing > b {
+  font-size: max(1.6cqw, 12px);
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.cs-ringmap-drawing > b span + span {
+  display: none;
+}
+
+.cs-ringmap-drawing > b[data-lit='off'] {
+  opacity: 0.4;
+}
+
+.cs-ringmap-name {
+  display: flex;
+  gap: 0.8cqw;
+  align-items: center;
+  width: max-content;
+  max-width: 15.5cqw;
+  padding: 0.75cqw 1cqw;
+  border-radius: 8px;
+  background: var(--cs-raised);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--cs-ink) 8%, transparent),
+    0 4px 12px -6px color-mix(in srgb, var(--cs-ink) 40%, transparent);
+  font-size: max(1.55cqw, 11px);
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: default;
+}
+
+.cs-ringmap-name::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.cs-ringmap-name[data-lit='off'] {
+  opacity: 0.3;
+}
+
+.cs-ringmap-name[data-lit='on'] {
+  transform: translate(-50%, calc(-50% - 3px));
+}
+
+.cs-ringmap-name[data-on] {
+  z-index: 1;
+  box-shadow:
+    0 0 0 2px var(--lit),
+    0 12px 24px -12px color-mix(in srgb, var(--cs-ink) 55%, transparent);
+  transform: translate(-50%, calc(-50% - 4px)) scale(1.1);
+}
+
+.cs-ringmap ol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+  margin-top: 32px;
+}
+
+.cs-ringmap li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: default;
+  transition:
+    opacity 240ms var(--cs-ease),
+    background-color 240ms var(--cs-ease);
+}
+
+.cs-ringmap li[data-lit='on'] {
+  background: var(--cs-tint);
+}
+
+.cs-ringmap li[data-lit='off'] {
+  opacity: 0.5;
+}
+
+.cs-ringmap li > span {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid color-mix(in srgb, var(--cs-ink) 24%, transparent);
+  border-radius: 50%;
+  background: var(--fill);
+  font-size: 0;
+}
+
+.cs-page .cs-ringmap :is(h3, h4) {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0;
+}
+
+/* Everyone is in the drawing, so on larger screens this is only read out. */
+.cs-ringmap-people {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The names no longer fit in the rings, so they stand in the list, and a number says which ring it is. */
+@media (max-width: 860px) {
+  .cs-ringmap-drawing {
+    max-width: 440px;
+  }
+
+  .cs-ringmap-name,
+  .cs-ringmap-drawing > div small,
+  .cs-ringmap-drawing > b span {
+    display: none;
+  }
+
+  .cs-ringmap-drawing > b span + span {
+    display: block;
+  }
+
+  .cs-page .cs-ringmap-drawing > b {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .cs-ringmap-drawing > div {
+    font-size: 4cqw;
+  }
+
+  .cs-ringmap ol {
+    margin-top: 24px;
+  }
+
+  .cs-ringmap li {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+
+  .cs-ringmap li > span {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-top: 0;
+    color: var(--cs-ink);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .cs-ringmap-people {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-top: 4px;
+    clip-path: none;
+    color: var(--cs-ink);
+    font-size: 16px;
+    line-height: 24px;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 720px) {
+  .cs-ringmap ol {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-ringmap :is(li, .cs-ringmap-drawing > *) {
+    transition: none;
+  }
+}

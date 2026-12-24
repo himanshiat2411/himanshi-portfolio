@@ -1,0 +1,176 @@
+.tl-threats svg {
+  display: block;
+  width: 100%;
+}
+
+.tl-threats svg > rect {
+  fill: var(--cs-tint);
+  stroke: var(--cs-raised);
+  stroke-width: 3;
+}
+
+.tl-threats svg > rect:nth-of-type(2) {
+  fill: var(--cs-fill);
+}
+
+.tl-threats svg > rect:nth-of-type(3) {
+  fill: color-mix(in srgb, var(--cs-fill) 55%, var(--cs-mid));
+}
+
+.tl-threats svg > g {
+  transition: opacity 260ms var(--cs-ease);
+}
+
+.tl-threats g[data-lit='off'] {
+  opacity: 0.25;
+}
+
+.tl-threat-area {
+  fill: transparent;
+  pointer-events: all;
+}
+
+.tl-threats path {
+  fill: none;
+  stroke: var(--cs-mid);
+  stroke-width: 1.75;
+}
+
+.tl-threats [data-lit='on'] path {
+  stroke: var(--cs-accent);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  animation: threat-line 600ms var(--cs-ease) both;
+}
+
+@keyframes threat-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.tl-threats text {
+  fill: var(--cs-text);
+  font-size: 25px;
+}
+
+.tl-threats text > tspan:first-child {
+  fill: var(--cs-accent);
+  font-weight: 500;
+}
+
+.tl-threat-name {
+  transition: transform 320ms var(--cs-ease);
+}
+
+.tl-threat-name circle {
+  fill: var(--cs-raised);
+  stroke: var(--cs-mid);
+  stroke-width: 2;
+  transition: stroke 260ms var(--cs-ease);
+}
+
+.tl-threats .tl-threat-name text > tspan {
+  fill: var(--cs-ink);
+  font-size: 23px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+
+.tl-threats [data-lit='on'] .tl-threat-name {
+  transform: scale(1.14);
+}
+
+.tl-threats [data-lit='on'] .tl-threat-name circle {
+  stroke: var(--cs-ring);
+  stroke-width: 4;
+}
+
+.tl-threats > p {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.tl-threats ol {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.tl-threats h4 {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0;
+}
+
+/* Only the middle of the drawing, with larger names, above a list of the same words. */
+@media (max-width: 900px) {
+  .tl-threats > div {
+    overflow: hidden;
+    max-width: 480px;
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+
+  .tl-threats svg {
+    width: calc(1610 / 960 * 100%);
+    margin: calc(-127 / 960 * 100%) 0 0 calc(-310 / 960 * 100%);
+  }
+
+  .tl-threats svg > g > :is(path, text, rect) {
+    display: none;
+  }
+
+  .tl-threat-name {
+    transform: scale(1.4);
+  }
+
+  .tl-threats [data-lit='on'] .tl-threat-name {
+    transform: scale(1.5);
+  }
+
+  .tl-threats ol {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 24px;
+    width: auto;
+    height: auto;
+    margin-top: 24px;
+    clip-path: none;
+  }
+
+  .tl-threats li {
+    padding: 12px;
+    border-radius: 12px;
+    transition: background-color 240ms var(--cs-ease);
+  }
+
+  .tl-threats li[data-lit='on'] {
+    background: var(--cs-tint);
+  }
+
+  .tl-threats .tl-score {
+    margin-block: 4px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .tl-threats ol {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-threats [data-lit='on'] path {
+    animation: none;
+  }
+
+  .tl-threats :is(li, .tl-threat-name, svg > g) {
+    transition: none;
+  }
+}

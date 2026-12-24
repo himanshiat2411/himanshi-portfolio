@@ -1,4 +1,4 @@
-import { Dots, Drawing, Drawn, share } from '../case/figures';
+import { Dots, share } from '../case/figures';
 import { Name } from '../case/parts';
 import Sign from '../case/Sign';
 import './figures.css';
@@ -6,141 +6,12 @@ import './figures.css';
 // Figures only the Earnings Season Desk case study uses. A yellow highlight always means the same
 // thing: a person has checked this.
 
-/* ---------- Small drawings ---------- */
-
-// The three problems. Each part of the design repeats the drawing of the one it solves.
-const PROBLEMS = {
-  // One person, and a line to each of the five places: a page, a terminal, a sheet, a chat and a tracker.
-  scattered: (
-    <>
-      <path className="d-faint" d="M60 52L24 24M60 52L96 24M60 52L24 70M60 52L96 70M60 52V20" />
-      <path className="d-sheet" d="M8 6h18l6 6v24H8zM46 6h28v20H46zM88 8h24v26H88zM8 58h24v16H20l-6 6v-6H8zM88 56h24v24H88z" />
-      <path d="M14 18h12M14 24h12M14 30h7M51 20l6-7 5 4 7-6M96 8v26M104 8v26M88 17h24M88 25h24M14 66h12M94 63h.1M94 68h.1M94 73h.1M99 63h8M99 68h8M99 73h8" />
-      <circle className="d-full" cx="60" cy="52" r="8" />
-    </>
-  ),
-  // Two people on one company, and nobody on the next.
-  missed: (
-    <>
-      <path className="d-sheet" d="M8 44h44v36H8zM68 44h44v36H68z" />
-      <path d="M16 54h20M16 62h28M16 70h16M76 54h20M76 62h28M76 70h16" />
-      <circle className="d-full" cx="20" cy="22" r="9" />
-      <circle className="d-full" cx="42" cy="22" r="9" />
-      <circle cx="90" cy="22" r="9" strokeDasharray="4 4.5" />
-    </>
-  ),
-  // A list of numbers. One is wrong, and nothing on it says so.
-  unchecked: (
-    <>
-      <path className="d-sheet" d="M8 8h104v72H8z" />
-      <path className="d-faint" d="M8 32h104M8 56h104" />
-      <path d="M18 20h22M18 44h30M18 68h18M62 20h18M62 68h18" />
-      <rect className="d-full" x="58" y="37" width="26" height="14" rx="3" />
-      <path strokeDasharray="3.5 3.5" d="M93 20a6 6 0 1 1 12 0a6 6 0 1 1-12 0M93 44a6 6 0 1 1 12 0a6 6 0 1 1-12 0M93 68a6 6 0 1 1 12 0a6 6 0 1 1-12 0" />
-    </>
-  )
-};
-
-export const Problems = ({ items }) => <Drawn items={items} drawings={PROBLEMS} />;
-
+// Which of the three problems a part of the design solves.
 export const Solves = ({ problem }) => (
-  <>
-    <Drawing>{PROBLEMS[problem.id]}</Drawing>
-    <span>
-      Solves <strong>{problem.solves}</strong>
-    </span>
-  </>
+  <span>
+    Solves <strong>{problem.solves}</strong>
+  </span>
 );
-
-// The four words the page can't do without.
-const WORDS = {
-  // Every broker's forecast, and the line through their middle.
-  consensus: (
-    <>
-      <path className="d-line" d="M8 44h104" />
-      <circle cx="20" cy="28" r="5" />
-      <circle cx="40" cy="58" r="5" />
-      <circle cx="60" cy="33" r="5" />
-      <circle cx="80" cy="62" r="5" />
-      <circle cx="100" cy="39" r="5" />
-    </>
-  ),
-  // The bar stops short of the line it was expected to reach.
-  surprise: (
-    <>
-      <path className="d-faint" d="M8 80h104" />
-      <path strokeDasharray="5 5" d="M8 16h104" />
-      <path className="d-full" d="M24 80V48a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v32z" />
-      <path className="d-line" d="M84 20v20M78 26l6-6 6 6M78 34l6 6 6-6" />
-    </>
-  ),
-  // What has happened, and what the company says comes next.
-  guidance: (
-    <>
-      <path className="d-faint" d="M60 8v72" />
-      <path className="d-line" d="M8 68l26-16 26-20" />
-      <path strokeDasharray="5 5" d="M66 30l46-8" />
-      <path className="d-line" strokeDasharray="5 5" d="M66 34l46 18" />
-      <circle className="d-full" cx="60" cy="32" r="6" />
-    </>
-  ),
-  // News about one company that lands on another.
-  'read-across': (
-    <>
-      <rect className="d-full" x="8" y="40" width="36" height="40" rx="4" />
-      <rect className="d-sheet" x="76" y="40" width="36" height="40" rx="4" />
-      <path d="M84 52h20M84 60h20M84 68h12" />
-      <path className="d-line" d="M26 32C32 8 84 8 92 28M85 24l8 6 5-9" />
-    </>
-  )
-};
-
-export const Terms = ({ items }) => <Drawn items={items} drawings={WORDS} />;
-
-// What each of the four people needs, not what they look like.
-const NEEDS = {
-  // A quarter past six.
-  Priya: (
-    <>
-      <circle className="d-sheet" cx="60" cy="44" r="35" />
-      <path className="d-faint" d="M60 14v6M60 68v6M30 44h6M84 44h6" />
-      <path className="d-line" strokeWidth="3" d="M60 44h20M60 44l-2 15" />
-      <circle className="d-full" cx="60" cy="44" r="3.5" />
-    </>
-  ),
-  // Looking closely at a page that isn't his.
-  Karan: (
-    <>
-      <path className="d-sheet" d="M24 8h42l12 12v60H24zM66 8v12h12" />
-      <path className="d-faint" d="M34 30h30M34 40h18M34 62h20" />
-      <circle className="d-open" cx="72" cy="50" r="17" />
-      <path className="d-line" strokeWidth="4" d="M85 63l15 15" />
-      <path d="M64 47h16M64 54h10" />
-    </>
-  ),
-  // The news about one company reaches the one she looks after.
-  Anita: (
-    <>
-      <path className="d-sheet" d="M8 26h38v36H8zM74 26h38v36H74z" />
-      <path className="d-line" d="M15 36l7 7 5-4 11 12M38 45v6h-6M46 44h22M62 38l6 6-6 6" />
-      <path d="M82 38h16M82 46h22M82 54h12" />
-      <circle className="d-full" cx="112" cy="26" r="8" />
-    </>
-  ),
-  // Ten seconds.
-  David: (
-    <>
-      <circle className="d-sheet" cx="60" cy="50" r="31" />
-      <path className="d-line" d="M53 8h14M60 8v11M84 24l5-5" />
-      <path className="d-line" strokeWidth="4" d="M60 19a31 31 0 0 1 26.8 15.5" />
-      <text className="d-dark" x="60" y="56" fontSize="18" style={{ fontSize: 18 }}>
-        10 s
-      </text>
-    </>
-  )
-};
-
-export const People = ({ items }) => <Drawn items={items.map(p => ({ id: p.name, ...p }))} drawings={NEEDS} />;
 
 /* ---------- The problem ---------- */
 
@@ -164,35 +35,6 @@ export const Places = ({ items, one }) => (
       <h4>{one.name}</h4>
       <p>{one.text}</p>
     </div>
-  </div>
-);
-
-// Everyone around the work, as rings that share their lowest point, so each one has a band of its own to
-// point at. rings: from the outside in, [{ name, who, gets }]
-export const Rings = ({ rings }) => (
-  <div className="cs-figure ed-rings">
-    <svg viewBox="0 0 520 400" aria-hidden="true">
-      {rings.map((r, i) => (
-        <circle key={r.name} cx="200" cy={200 + i * 50} r={196 - i * 50} />
-      ))}
-      {rings.map((r, i) => (
-        <g key={r.name}>
-          <path d={`M200 ${50 + i * 100}H520`} />
-          <circle cx="200" cy={50 + i * 100} r="5" />
-        </g>
-      ))}
-    </svg>
-    <ul>
-      {rings.map(r => (
-        <li key={r.name}>
-          <div>
-            <h4>{r.name}</h4>
-            <p className="cs-small">{r.who}</p>
-          </div>
-          <p>{r.gets}</p>
-        </li>
-      ))}
-    </ul>
   </div>
 );
 
@@ -255,7 +97,7 @@ export const Scores = ({ label, scores, note }) => (
 /* ---------- One morning ---------- */
 
 // The case in three facts. bars: two values that share a scale, the first one is the longest.
-// away: the empty chair of the person who would know.
+// away: where the person who would know is.
 export const Facts = ({ items }) => (
   <ul className="cs-figure ed-facts">
     {items.map(f => (
@@ -273,15 +115,7 @@ export const Facts = ({ items }) => (
             ))}
           </dl>
         )}
-        {f.away && (
-          <p className="ed-away">
-            <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
-              <circle cx="28" cy="28" r="26" />
-              <path d="M36 22a8 8 0 1 1-16 0a8 8 0 1 1 16 0M14 43c2-8 7-11 14-11s12 3 14 11" />
-            </svg>
-            {f.away}
-          </p>
-        )}
+        {f.away && <p className="ed-away">{f.away}</p>}
       </li>
     ))}
   </ul>

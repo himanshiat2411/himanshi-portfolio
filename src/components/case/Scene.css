@@ -67,7 +67,7 @@
   }
 }
 
-/* On the home page the screens stand on the bottom edge of their card, phones in a thin black frame. */
+/* On the home page, and under More projects, the screens stand on the bottom edge of their card, phones in a thin black frame. */
 .cs-scene[data-standing] {
   --stage-w: 812;
   --stage-h: 560;

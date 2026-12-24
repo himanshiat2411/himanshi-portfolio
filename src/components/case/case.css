@@ -4,19 +4,20 @@
 
    Each project only brings its own colours. They are set on the page and on <body>, so the site bar
    and the full-size pictures around the page match it too.
-     bg, raised, tint, fill, mid   paper, from the page itself to its strongest shade
+     bg                            the page, white everywhere
+     raised, tint, fill, mid       cards, then the bands and the drawings, each a step stronger
      accent                        links, the current step, the most important mark
      ring                          only rings and lines around a point worth looking at
      trace                         the drawn loops, when the ring is too pale for the paper
      ink, text, soft               headings, reading text, labels
      dark, on-dark                 the one dark panel, numbered pins and the picture viewer */
 
-/* Takshila: cream paper, plum ink, gold. */
+/* Takshila: white, plum ink, gold. */
 :is([data-project='takshila'], body:has([data-project='takshila'])) {
-  --cs-bg: #f5efe7;
-  --cs-raised: #fbf8f3;
-  --cs-tint: #ede0d6;
-  --cs-fill: #d3bfc0;
+  --cs-bg: #ffffff;
+  --cs-raised: #f7f5f7;
+  --cs-tint: #f0eaee;
+  --cs-fill: #dccbd4;
   --cs-mid: #a38190;
   --cs-accent: #6d3b54;
   --cs-ring: #c09435;
@@ -24,14 +25,14 @@
   --cs-text: #4b363b;
   --cs-soft: #665055;
   --cs-dark: #2b1016;
-  --cs-on-dark: #f5efe7;
+  --cs-on-dark: #ffffff;
 }
 
-/* Finworld: ledger paper and blue ink. */
+/* Finworld: white and blue ink. */
 :is([data-project='finworld'], body:has([data-project='finworld'])) {
-  --cs-bg: #f3f5fa;
-  --cs-raised: #ffffff;
-  --cs-tint: #e4eaf6;
+  --cs-bg: #ffffff;
+  --cs-raised: #f5f7fb;
+  --cs-tint: #e9eef8;
   --cs-fill: #c2d2f3;
   --cs-mid: #7f92bb;
   --cs-accent: #1c55d9;
@@ -40,32 +41,32 @@
   --cs-text: #41475c;
   --cs-soft: #596077;
   --cs-dark: #13182b;
-  --cs-on-dark: #f3f5fa;
+  --cs-on-dark: #ffffff;
 }
 
-/* Earnings Season Desk: newsprint grey, black, and the yellow of a highlighter. */
+/* Earnings Season Desk: white, black, and the yellow of a highlighter. */
 :is([data-project='earnings-desk'], body:has([data-project='earnings-desk'])) {
-  --cs-bg: #f3f3ef;
-  --cs-raised: #ffffff;
-  --cs-tint: #e6e6df;
-  --cs-fill: #cfcfc6;
-  --cs-mid: #8c8c84;
+  --cs-bg: #ffffff;
+  --cs-raised: #f5f5f5;
+  --cs-tint: #ebebeb;
+  --cs-fill: #d2d2d2;
+  --cs-mid: #8c8c8c;
   --cs-accent: #0d0d0d;
   --cs-ring: #ecf13b;
   --cs-trace: #0d0d0d;
   --cs-ink: #0d0d0d;
-  --cs-text: #3e3e3a;
-  --cs-soft: #5d5d57;
+  --cs-text: #3d3d3d;
+  --cs-soft: #5c5c5c;
   --cs-dark: #0d0d0d;
-  --cs-on-dark: #f3f3ef;
+  --cs-on-dark: #ffffff;
 }
 
-/* Grub'n Grab: campus green on second-hand paper. */
+/* Grub'n Grab: white and campus green. */
 :is([data-project='grub-n-grab'], body:has([data-project='grub-n-grab'])) {
-  --cs-bg: #f4f6ec;
-  --cs-raised: #ffffff;
-  --cs-tint: #e4ebcf;
-  --cs-fill: #c8d7a5;
+  --cs-bg: #ffffff;
+  --cs-raised: #f4f7f4;
+  --cs-tint: #e6efe6;
+  --cs-fill: #c3d9c5;
   --cs-mid: #7d9a7c;
   --cs-accent: #024a3f;
   --cs-ring: #a8bf3c;
@@ -73,14 +74,14 @@
   --cs-text: #35504a;
   --cs-soft: #506760;
   --cs-dark: #023a32;
-  --cs-on-dark: #f4f6ec;
+  --cs-on-dark: #ffffff;
 }
 
-/* Sylus AI: a studio wall, with the product's own violet. */
+/* Sylus AI: white, with the product's own violet. */
 :is([data-project='sylus-ai'], body:has([data-project='sylus-ai'])) {
-  --cs-bg: #f7f3f7;
-  --cs-raised: #ffffff;
-  --cs-tint: #ede2ee;
+  --cs-bg: #ffffff;
+  --cs-raised: #f8f5f9;
+  --cs-tint: #f0e8f2;
   --cs-fill: #dcc2e0;
   --cs-mid: #a07aa8;
   --cs-accent: #8d0a86;
@@ -89,7 +90,7 @@
   --cs-text: #4a4050;
   --cs-soft: #64596a;
   --cs-dark: #2a1033;
-  --cs-on-dark: #f7f3f7;
+  --cs-on-dark: #ffffff;
 }
 
 :is(.cs-page, body:has(.cs-page)) {
@@ -383,8 +384,36 @@ body:has(.cs-page) .footer {
   gap: 32px 24px;
 }
 
-.cs-hero > .cs-brief {
-  margin-top: 56px;
+/* From the problem to the result. The result is the dark one, because it is what the page is about. */
+.cs-story {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.cs-story li {
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--cs-raised);
+}
+
+.cs-story .cs-small + p {
+  margin-top: 8px;
+  color: var(--cs-ink);
+  line-height: 1.45;
+}
+
+.cs-story li:last-child {
+  background: var(--cs-dark);
+}
+
+.cs-page .cs-story li:last-child p {
+  color: var(--cs-on-dark);
+}
+
+.cs-page .cs-story li:last-child .cs-small {
+  color: color-mix(in srgb, var(--cs-on-dark) 72%, var(--cs-dark));
 }
 
 .cs-brief .cs-small {
@@ -562,7 +591,7 @@ body:has(.cs-page) .footer {
   scroll-margin-top: 57px;
 }
 
-.cs-bar + .cs-chapter {
+.cs-bar + .cs-side + .cs-chapter {
   margin-top: 0;
 }
 
@@ -1216,19 +1245,24 @@ body:has(.cs-page) .footer {
 
 /* ---------- Cards ---------- */
 
-/* One large card with two beside it, or rows of equal ones. The picture runs to the edges of its card. */
+/* A few words to a card, and an arrow, because each one leads to its place further down. */
 .cs-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(var(--across, 3), minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cs-cards[data-count='4'] {
+  --across: 4;
 }
 
 .cs-page .cs-cards a {
-  position: relative;
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
   height: 100%;
-  overflow: hidden;
+  min-height: 168px;
+  padding: 24px;
   border-radius: 16px;
   background: var(--cs-raised);
   color: inherit;
@@ -1240,46 +1274,31 @@ body:has(.cs-page) .footer {
   background: var(--cs-tint);
 }
 
-/* Its edge. Many screens have the colour of the page. */
-.cs-cards a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--cs-line);
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-.cs-cards .cs-crop {
-  flex: none;
-  border-radius: 0;
-}
-
-.cs-cards .cs-crop::after {
-  border-width: 0 0 1px;
-}
-
-.cs-cards a > div {
-  padding: 20px 24px 24px;
-}
-
-.cs-cards h4 {
+.cs-page .cs-cards :is(h3, h4) {
   font-size: 20px;
-  line-height: 1.35;
+  line-height: 28px;
   letter-spacing: -0.01em;
 }
 
-.cs-cards h4 + p {
-  margin-top: 4px;
+.cs-cards p {
+  margin-top: 8px;
+  line-height: 1.5;
 }
 
-.cs-cards[data-count='4'] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.cs-cards .cs-sign {
+  width: 20px;
+  height: 20px;
+  margin-top: auto;
+  color: var(--cs-accent);
+}
+
+.cs-cards a > :nth-last-child(2) {
+  margin-bottom: 24px;
 }
 
 /* Five are two large ones above three smaller ones. */
 .cs-cards[data-count='5'] {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  --across: 6;
 }
 
 .cs-cards[data-count='5'] > li {
@@ -1288,22 +1307,6 @@ body:has(.cs-page) .footer {
 
 .cs-cards[data-count='5'] > li:nth-child(-n + 2) {
   grid-column: span 3;
-}
-
-@media (min-width: 901px) {
-  .cs-cards[data-count='3'] > li:first-child {
-    grid-row: span 2;
-    grid-column: span 2;
-  }
-
-  .cs-cards[data-count='3'] > li:first-child h4 {
-    font-size: 24px;
-    letter-spacing: -0.01em;
-  }
-
-  .cs-cards[data-count='3'] > li:first-child a > div {
-    padding: 24px 32px 32px;
-  }
 }
 
 /* The smaller decisions, in one row under the cards. */
@@ -1612,13 +1615,25 @@ body:has(.cs-page) .footer {
     margin-top: 32px;
   }
 
-  .cs-hero > :is(.cs-brief, .cs-numbers) {
+  .cs-hero > :is(.cs-story, .cs-numbers) {
     order: 3;
   }
 
   .cs-brief,
   .cs-hero > .cs-numbers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-story {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-cards[data-count='4'] {
+    --across: 2;
+  }
+
+  .cs-page .cs-cards a {
+    min-height: 0;
   }
 
   .cs-numbers[data-count='4'] {
@@ -1628,47 +1643,47 @@ body:has(.cs-page) .footer {
   .cs-numbers strong {
     font-size: 40px;
   }
+}
 
-  .cs-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+@media (max-width: 720px) {
+  .cs-cards:is(*, [data-count='4'], [data-count='5']) {
+    --across: 1;
 
-  .cs-cards[data-count='3'] > li:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .cs-cards[data-count='3'] > li:first-child .cs-crop {
-    --ratio: 4 / 3 !important;
-  }
-
-  .cs-cards[data-count='5'] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .cs-cards[data-count='5'] > li:is(*, :nth-child(-n + 2)) {
     grid-column: auto;
   }
 
-  /* The last of five has a row to itself, so its picture goes beside its words. */
-  .cs-cards[data-count='5'] > li:last-child {
-    grid-column: 1 / -1;
+  /* One under the other, so the arrow stands beside the words. */
+  .cs-page .cs-cards a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20px;
+    column-gap: 16px;
+    padding: 20px;
   }
 
-  .cs-page .cs-cards[data-count='5'] > li:last-child a {
-    flex-direction: row;
-    align-items: center;
+  .cs-page .cs-cards :is(h3, h4) {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0;
   }
 
-  .cs-cards[data-count='5'] > li:last-child .cs-crop {
-    width: 50%;
+  .cs-cards p {
+    margin-top: 4px;
   }
 
-  .cs-cards[data-count='5'] > li:last-child .cs-crop::after {
-    border-width: 0 1px 0 0;
+  .cs-cards .cs-sign {
+    grid-row: 1;
+    grid-column: 2;
+    margin-top: 2px;
   }
-}
 
-@media (max-width: 720px) {
+  .cs-cards a > :nth-last-child(2) {
+    margin-bottom: 0;
+  }
+
   .cs-page {
     padding-top: 104px;
     padding-bottom: 72px;
@@ -1729,10 +1744,6 @@ body:has(.cs-page) .footer {
 
   .cs-facts {
     margin-top: 24px;
-  }
-
-  .cs-hero > .cs-brief {
-    margin-top: 32px;
   }
 
   .cs-brief,
@@ -1798,19 +1809,6 @@ body:has(.cs-page) .footer {
 
   .cs-page .cs-detail dt {
     font-size: 17px;
-  }
-
-  .cs-cards {
-    gap: 16px;
-  }
-
-  .cs-cards a > div {
-    padding: 16px 20px 20px;
-  }
-
-  .cs-cards h4 {
-    font-size: 18px;
-    letter-spacing: 0;
   }
 
   .cs-links {
@@ -1962,6 +1960,19 @@ body:has(.cs-page) .footer {
 
 /* Phones: one column. */
 @media (max-width: 560px) {
+  .cs-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .cs-story li {
+    padding: 20px;
+  }
+
+  .cs-story .cs-small + p {
+    margin-top: 4px;
+  }
+
   .cs-inside ol {
     display: block;
   }
@@ -1969,7 +1980,6 @@ body:has(.cs-page) .footer {
   .cs-brief,
   .cs-columns,
   .cs-detail dl > div,
-  .cs-cards:is(*, [data-count]),
   .cs-links,
   .cs-gallery,
   .cs-more ul {
@@ -1978,23 +1988,6 @@ body:has(.cs-page) .footer {
 
   .cs-numbers[data-count='3'] {
     gap: 12px;
-  }
-
-  .cs-cards[data-count='3'] > li:first-child .cs-crop {
-    --ratio: 6 / 5 !important;
-  }
-
-  .cs-page .cs-cards[data-count='5'] > li:last-child a {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .cs-cards[data-count='5'] > li:last-child .cs-crop {
-    width: auto;
-  }
-
-  .cs-cards[data-count='5'] > li:last-child .cs-crop::after {
-    border-width: 0 0 1px;
   }
 
   .cs-solves > svg {

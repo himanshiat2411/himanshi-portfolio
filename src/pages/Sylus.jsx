@@ -1,393 +1,200 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-
-import CaseNav from '../components/LineSidebar/CaseNav';
-import BackToTop from '../components/BackToTop';
-import Rich from '../components/Rich';
-import SuccessMetrics from '../components/SuccessMetrics';
-import UiKit from '../components/UiKit';
-import CaseProcess from '../components/CaseProcess';
-import Prototype from '../components/prototype/Prototype';
-import { SYLUS } from '../content/prototypes';
+import portrait from '../assets/sylus/film/intro-portrait.mp4';
+import film from '../assets/sylus/film/intro.mp4';
+import { Kit, Points, Screens, Versions, Watch } from '../components/case/figures';
+import { pictures } from '../components/case/images';
+import { Beat, CasePage, Chapter, Columns, Decisions, Feature } from '../components/case/parts';
+import { Process } from '../components/case/Process';
+import { Clip } from '../components/case/video';
 import FilmIntro from '../components/finworld/FilmIntro';
-import sylusFilm from '../assets/sylus/film/intro.mp4';
-import sylusFilmPortrait from '../assets/sylus/film/intro-portrait.mp4';
-import { ScreenViewerProvider, useOpenScreen } from '../components/takshila/basics';
-import { DECISIONS, FEATURES, INTRO, KIT, METHOD, METRICS, NEXT, REFLECTION } from '../content/sylus';
-import './Takshila.css';
-import './Sylus.css';
-import './CaseLight.css';
+import Prototype from '../components/prototype/Prototype';
+import { ProductMap } from '../components/sylus/figures';
+import { SYLUS } from '../content/prototypes';
+import { CHAPTERS, DECISIONS, DESIGN, HERO, ITERATIONS, KIT, MEASURE, PROCESS, REFLECTION, TRY } from '../content/sylus';
 
-// Sylus AI case study page (/work/sylus-ai). A plain, editorial layout: one narrow column of short
-// paragraphs and large screens. Each feature's screen has tabs underneath to step through its states.
-// (Takshila.css is only for the shared full-size screen viewer.)
-const SHOTS = import.meta.glob('../assets/sylus/*.webp', { eager: true, import: 'default' });
-const shot = key => SHOTS[`../assets/sylus/${key}.webp`];
+const pic = pictures('sylus');
+const clips = import.meta.glob('../assets/sylus/video/*.mp4', { eager: true, import: 'default' });
 
-const NAV = [{ label: 'Overview', selector: '#sy-overview' }, { label: 'Process', selector: '#sy-process' }, { label: 'How I decided', selector: '#sy-method' }, ...FEATURES.map(f => ({ label: f.title, selector: `#${f.id}` })), { label: 'UI kit', selector: '#sy-kit' }, { label: 'Success metrics', selector: '#sy-metrics' }, { label: 'Reflection', selector: '#sy-reflect' }];
+// Every box below is a part of a picture, [x, y, width, height] in its own pixels.
 
-const NAV_THEME = { accent: '#ffffff', text: '#8f8a9e', marker: '#3a3446', panel: '#000000' };
-
-// A screen that opens full size on click.
-const Screen = ({ img, alt, ratio }) => {
-  const open = useOpenScreen();
-  const src = shot(img);
-  return (
-    <a
-      className="sy-screen"
-      data-fixed={ratio ? '' : undefined}
-      style={ratio ? { aspectRatio: ratio } : undefined}
-      href={src}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-haspopup="dialog"
-      onClick={e => {
-        e.preventDefault();
-        open({ src, alt, label: alt });
-      }}
-    >
-      <img src={src} alt={alt} loading="lazy" />
-    </a>
-  );
+// How each part shows its screens: spans and boxes by screen, and a pin for every note. See Screens in
+// components/case/figures.jsx.
+const LAYOUT = {
+  onboarding: {
+    pairs: 'thirds',
+    across: 5,
+    spans: { workspace: 2, 'brand-upload': 2, 'brand-vibe': 2, 'connect-accounts': 2 },
+    boxes: {
+      'login-final': [53, 0, 1257, 838],
+      workspace: [53, 0, 1257, 838],
+      'brand-upload': [282, 210, 800, 533],
+      'brand-vibe': [205, 268, 950, 633],
+      'connect-accounts': [280, 214, 804, 536]
+    },
+    pins: [
+      { on: 'login-final', at: [612, 300], near: [100, 130, 420, 340] },
+      { on: 'workspace', at: [682, 440], near: [300, 220, 770, 450] },
+      { on: 'brand-vibe', at: [1130, 306], near: [432, 270, 400, 300] }
+    ]
+  },
+  create: {
+    pairs: 'all',
+    across: 4,
+    boxes: {
+      'post-brief': [425, 262, 840, 560],
+      'post-caption': [270, 252, 1160, 773],
+      'post-media': [270, 252, 1160, 773],
+      'post-preview': [262, 240, 830, 553]
+    },
+    pins: [
+      { on: 'post-caption', at: [880, 301], near: [290, 270, 460, 300] },
+      { on: 'post-caption', at: [690, 993], near: [600, 945, 380, 80] },
+      { on: 'post-preview', at: [1062, 420], near: [584, 256, 480, 480] }
+    ]
+  },
+  planner: {
+    boxes: { planner: [420, 258, 900, 600], 'planner-mix': [420, 290, 900, 600] },
+    pins: [{ on: 'planner-mix', at: [1230, 540], near: [520, 380, 660, 320] }]
+  },
+  research: {
+    boxes: { trends: [280, 336, 842, 561], competitors: [270, 90, 842, 561] },
+    marks: { trends: [482, 590, 76, 40] },
+    pins: [{ on: 'competitors', at: [1004, 262], near: [280, 236, 700, 240] }]
+  },
+  agency: {
+    pairs: 'thirds',
+    across: 4,
+    spans: { calendar: 2, brands: 2, 'team-roles': 2, 'team-chat': 2, library: 2, reports: 2 },
+    boxes: {
+      'agency-overview': [190, 88, 1136, 757],
+      'agency-tasks': [180, 160, 900, 600],
+      calendar: [150, 240, 860, 573],
+      brands: [180, 190, 780, 520],
+      'team-roles': [200, 216, 740, 493],
+      'team-chat': [392, 180, 708, 472],
+      library: [370, 250, 960, 640],
+      reports: [278, 180, 700, 467]
+    },
+    pins: [{ on: 'agency-tasks', at: [406, 200], near: [180, 176, 440, 228] }]
+  }
 };
 
-// One feature's screens as a slideshow: it moves to the next screen on its own while in view, and the
-// tabs and arrows let people take over. A manual pick pauses the autoplay for a while; hovering or
-// focusing it pauses it too. The caption follows the screen.
-const SLIDE_MS = 3600;
-const RESUME_MS = 9000;
-
-const Switcher = ({ screens }) => {
-  const [i, setI] = useState(0);
-  const [held, setHeld] = useState(false);
-  const [inView, setInView] = useState(false);
-  const pausedUntil = useRef(0);
-  const ref = useRef(null);
-  const n = screens.length;
-  // Screens differ slightly in shape. Load them all up front and size the frame to the tallest, so
-  // switching never changes the page height (which made the page jump on phones) or flashes blank.
-  const [ratio, setRatio] = useState(null);
-  useEffect(() => {
-    let alive = true;
-    Promise.all(
-      screens.map(
-        s =>
-          new Promise(done => {
-            const im = new Image();
-            im.onload = () => done(im.naturalWidth / im.naturalHeight);
-            im.onerror = () => done(null);
-            im.src = shot(s.img);
-          })
-      )
-    ).then(rs => {
-      const ok = rs.filter(Boolean);
-      if (alive && ok.length) setRatio(Math.min(...ok));
-    });
-    return () => {
-      alive = false;
-    };
-  }, [screens]);
-
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.4 });
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (n < 2 || !inView || held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const id = setInterval(() => {
-      if (Date.now() < pausedUntil.current) return;
-      setI(k => (k + 1) % n);
-    }, SLIDE_MS);
-    return () => clearInterval(id);
-  }, [n, inView, held]);
-
-  const pick = k => {
-    pausedUntil.current = Date.now() + RESUME_MS;
-    setI((k + n) % n);
-  };
-  const s = screens[i];
-  const playing = n > 1 && inView && !held;
-
-  return (
-    <figure
-      ref={ref}
-      className="sy-switch"
-      onMouseEnter={() => setHeld(true)}
-      onMouseLeave={() => setHeld(false)}
-      onFocus={() => setHeld(true)}
-      onBlur={() => setHeld(false)}
-    >
-      <Screen img={s.img} alt={s.alt} ratio={ratio} key={s.img} />
-      {n > 1 && (
-        <div className="sy-controls">
-          <div className="sy-tabs" role="tablist" aria-label="Screens">
-            {screens.map((t, k) => (
-              <button
-                key={t.img}
-                type="button"
-                role="tab"
-                aria-selected={k === i}
-                onClick={() => pick(k)}
-                style={k === i && playing ? { '--slide': `${SLIDE_MS}ms` } : undefined}
-                data-playing={k === i && playing ? '' : undefined}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-          <div className="sy-arrows">
-            <button type="button" aria-label="Previous screen" onClick={() => pick(i - 1)}>
-              ←
-            </button>
-            <button type="button" aria-label="Next screen" onClick={() => pick(i + 1)}>
-              →
-            </button>
-          </div>
-        </div>
-      )}
-      <figcaption>{s.alt}</figcaption>
-    </figure>
-  );
+// The part of each version to show, and the ring around what changed in it.
+const VERSIONS = {
+  home: {
+    boxes: { 'iterations/home-2': [0, 0, 1440, 1024], 'agency-overview': [0, 0, 1440, 1024] },
+    marks: {
+      'iterations/home-1': [280, 264, 220, 160],
+      'iterations/home-2': [246, 180, 1166, 190],
+      'agency-overview': [1166, 104, 152, 54]
+    }
+  },
+  planner: {
+    boxes: {
+      'iterations/planner-1': [391, 214, 900, 480],
+      'iterations/planner-2': [395, 262, 900, 480],
+      planner: [395, 250, 900, 480]
+    },
+    marks: {
+      'iterations/planner-1': [472, 320, 740, 228],
+      'iterations/planner-2': [636, 286, 420, 62],
+      planner: [482, 410, 726, 96]
+    }
+  },
+  space: {
+    boxes: { 'iterations/space-2': [0, 0, 1280, 832], workspace: [37, 0, 1288, 837] },
+    marks: {
+      'iterations/space-1': [296, 262, 336, 358],
+      'iterations/space-2': [326, 134, 624, 68],
+      workspace: [376, 162, 614, 54]
+    }
+  },
+  brand: {
+    boxes: { 'brand-upload': [37, 0, 1288, 837] },
+    marks: { 'iterations/brand-1': [412, 432, 480, 168], 'brand-upload': [322, 546, 720, 82] }
+  }
 };
 
-// A short zoom walkthrough of the feature, looping silently. It keeps the screen's own shape on
-// every device, so on phones it sits at the column width like the screens around it.
-const VIDEOS = import.meta.glob('../assets/sylus/video/*.mp4', { eager: true, import: 'default' });
+// One part of the design: a recording, the decision behind it, and its screens.
+const Part = ({ data, band }) => (
+  <Feature
+    data={data}
+    band={band}
+    split
+    after={
+      <Screens
+        items={data.screens}
+        notes={data.notes}
+        pic={pic}
+        layout={LAYOUT[data.id]}
+        beside={data.screens.length < 3 && '2fr 1fr'}
+      />
+    }
+  >
+    <Clip src={clips[`../assets/sylus/video/${data.id}.mp4`]} width={1600} height={1000} label={data.clip} />
+  </Feature>
+);
 
-// One decision told as a story: the hook, what was there before, what I chose, and what it changed.
-const Decision = ({ d }) =>
-  d ? (
-    <div className="sy-decision">
-      <p className="sy-decision-label">Decision</p>
-      <p className="sy-decision-hook">{d.hook}</p>
-      <dl>
-        <div>
-          <dt>Before</dt>
-          <dd><Rich text={d.before} /></dd>
-        </div>
-        <div>
-          <dt>Decision</dt>
-          <dd><Rich text={d.decision} /></dd>
-        </div>
-        <div>
-          <dt>Result</dt>
-          <dd><Rich text={d.result} /></dd>
-        </div>
-      </dl>
-      {d.principle && (
-        <p className="sy-principle">
-          <span>Principle used · {d.principle.name}</span>
-          {d.principle.why}
-        </p>
-      )}
-    </div>
-  ) : null;
-
-// Phones (iOS Low Power Mode especially) can refuse to autoplay, which left a blank box. Start it
-// when it scrolls into view; if the browser still says no, show the controls so it can be tapped.
-const Walkthrough = ({ name, label }) => {
-  const src = VIDEOS[`../assets/sylus/video/${name}.mp4`];
-  const ref = useRef(null);
-  const [blocked, setBlocked] = useState(false);
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return undefined;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) v.play().catch(() => setBlocked(true));
-      else v.pause();
-    });
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
-  if (!src) return null;
-  return (
-    <figure className="sy-video">
-      <video ref={ref} src={`${src}#t=0.1`} muted loop playsInline preload="auto" controls={blocked} aria-label={label} />
-      <figcaption>{label}</figcaption>
-    </figure>
-  );
-};
-
+// Sylus AI case study (/work/sylus-ai).
 const Sylus = () => {
-  useEffect(() => {
-    const previous = document.title;
-    document.title = 'Sylus AI - Himanshi';
-    return () => {
-      document.title = previous;
-    };
-  }, []);
+  const { first, method } = PROCESS;
+  const rounds = ['home', 'planner', 'space', 'brand'].map(id => ({ id, data: ITERATIONS[id] }));
 
   return (
-    <ScreenViewerProvider>
-      <FilmIntro film={sylusFilm} portrait={sylusFilmPortrait} background="#000000" />
-      <CaseNav sections={NAV} theme={NAV_THEME} />
-      <div className="sy">
-        <article className="sy-page">
-          <header id="sy-overview" className="sy-head">
-            <p className="sy-crumb">
-              <Link to="/#work">Work</Link> / Sylus AI
-            </p>
-            <h1>{INTRO.title}</h1>
-            <p className="sy-tags">
-              {INTRO.tags.map(t => (
-                <span key={t}>{t}</span>
-              ))}
-            </p>
-            <p className="sy-hook">{INTRO.hook}</p>
-            <dl className="sy-stats">
-              {INTRO.stats.map(st => (
-                <div key={st.label}>
-                  <dt>{st.value}</dt>
-                  <dd>{st.label}</dd>
-                </div>
-              ))}
-            </dl>
-            <figure className="sy-cover">
-              <Screen img={INTRO.cover.img} alt={INTRO.cover.alt} />
-            </figure>
-            <div className="sy-overview">
-              {INTRO.overview.map(o => (
-                <div key={o.label}>
-                  <h3>{o.label}</h3>
-                  <p>{o.text}</p>
-                </div>
-              ))}
-            </div>
-            <section className="sy-context" aria-label="Context">
-              <dl>
-                {INTRO.context.facts.map(f => (
-                  <div key={f.label}>
-                    <dt>{f.label}</dt>
-                    <dd>{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p>
-                <strong>Constraint:</strong> <Rich text={INTRO.context.constraint} />
-              </p>
-            </section>
-            {INTRO.paragraphs.map(p => (
-              <p key={p}><Rich text={p} /></p>
-            ))}
-            <section className="sy-glance" aria-label="Key decisions">
-              <h3>Key decisions</h3>
-              <div>
-                <p className="sy-glance-kind">Strategic</p>
-                <ul>
-                  {DECISIONS.strategic.map(d => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="sy-glance-kind">Micro</p>
-                <ul>
-                  {DECISIONS.micro.map(d => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-          </header>
+    <CasePage
+      project="sylus-ai"
+      hero={HERO}
+      chapters={CHAPTERS}
+      intro={<FilmIntro film={film} portrait={portrait} background="#000000" />}
+    >
+      <Chapter id="decisions" data={DECISIONS}>
+        <Decisions data={DECISIONS} />
+      </Chapter>
 
-          {/* Clickable prototype, right after the overview */}
-          <section id="sy-prototype" className="sy-feature">
-            <h2>Try the prototype</h2>
-            <p>Click through the real screens, the way a user would.</p>
-            <Prototype {...SYLUS} device="laptop" title="Sylus AI prototype" />
-          </section>
+      <Chapter id="try-it" data={TRY}>
+        <Prototype {...SYLUS} device="laptop" title={TRY.title} />
+      </Chapter>
 
-          <CaseProcess
-            id="sy-process"
-            title="How I went into it"
-            intro="1.5 months, no time for user research. The loop that kept the work honest was the founder: every flow went back before I moved on."
-            stages={[
-              { k: 'Brief', d: 'Ready fast: onboarding, Individual and Agency workspaces' },
-              { k: 'Principles', d: 'Proven UX principles and competitor tools in place of research' },
-              { k: 'Flows', d: 'Onboarding, post creation, planner, research, agency CRM' },
-              { k: 'Screens', d: '30+ screens end to end, as a clickable prototype' },
-              { k: 'Founder review', d: 'Regular reviews to check every flow' }
-            ]}
-            loops={[
-              { from: 'Founder review', to: 'Flows', text: 'Every flow was checked with the founder before I moved on to the next one.' },
-              { from: 'Screens', to: 'Principles', text: 'With no research, each decision went back to a UX principle or a competitor pattern I could defend.' },
-              { from: 'Founder review', to: 'Brief', text: 'Next loop: 3 quick calls with marketers or agency owners in week 1, then test onboarding first.' }
-            ]}
-          />
+      <Chapter id="process" data={PROCESS}>
+        <Beat data={first}>
+          <Process stages={PROCESS.stages} loops={PROCESS.loops} />
+        </Beat>
 
-          <section id="sy-method" className="sy-feature">
-            <h2>{METHOD.title}</h2>
-            <p>{METHOD.text}</p>
-            <ul className="sy-method">
-              {METHOD.items.map(m => (
-                <li key={m.label}>
-                  <strong>{m.label}</strong> {m.text}
-                </li>
-              ))}
-            </ul>
-          </section>
+        <Beat data={method}>
+          <Points items={method.items} to={method.to} />
+        </Beat>
+      </Chapter>
 
-          {FEATURES.map(f => (
-            <section key={f.id} id={f.id} className="sy-feature">
-              <h2>{f.title}</h2>
-              <p><Rich text={f.what} /></p>
-              {f.video && <Walkthrough name={f.video} label={f.videoLabel} />}
-              <Decision d={f.decision} />
-              {f.micro?.length > 0 && (
-                <>
-                  <h3>Smaller decisions</h3>
-                  <ul className="sy-micro">
-                    {f.micro.map(m =>
-                      typeof m === 'string' ? (
-                        <li key={m}>{m}</li>
-                      ) : (
-                        <li key={m.text}>
-                          {m.text} <span className="sy-tag">{m.principle}</span>
-                        </li>
-                      )
-                    )}
-                  </ul>
-                </>
-              )}
-              <Switcher screens={f.screens} />
-            </section>
-          ))}
+      <Chapter id="design" data={DESIGN}>
+        <Beat data={DESIGN.first}>
+          <ProductMap {...DESIGN.map} />
+        </Beat>
+        <Part data={DESIGN.onboarding} band />
+        <Part data={DESIGN.create} />
+        <Part data={DESIGN.planner} />
+        <Part data={DESIGN.research} />
+        <Part data={DESIGN.agency} />
+      </Chapter>
 
-          <UiKit id="sy-kit" className="sy-feature" kit={KIT} />
+      <Chapter id="iterations" data={ITERATIONS}>
+        {rounds.map(({ id, data }) => (
+          <Beat key={id} data={data}>
+            <Versions items={data.items} pic={pic} last={data.last} {...VERSIONS[id]} />
+          </Beat>
+        ))}
+      </Chapter>
 
-          <SuccessMetrics id="sy-metrics" className="sy-feature" intro={METRICS.intro} items={METRICS.items} />
+      <Chapter id="ui-kit" data={KIT}>
+        <Kit kit={KIT} pic={pic} />
+      </Chapter>
 
-          <section id="sy-reflect" className="sy-feature">
-            <h2>{REFLECTION.title}</h2>
-            <div className="sy-glance sy-reflect">
-              <div>
-                <p className="sy-glance-kind">What went well</p>
-                <ul>
-                  {REFLECTION.well.map(t => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="sy-glance-kind">What I’d do differently</p>
-                <ul>
-                  {REFLECTION.differently.map(t => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <h3>{NEXT.title}</h3>
-            {NEXT.paragraphs.map(p => (
-              <p key={p}><Rich text={p} /></p>
-            ))}
-          </section>
-          <BackToTop />
-        </article>
-      </div>
-    </ScreenViewerProvider>
+      <Chapter id="measuring" data={MEASURE}>
+        <Watch items={MEASURE.items} />
+      </Chapter>
+
+      <Chapter id="looking-back" data={REFLECTION}>
+        <Columns items={REFLECTION.columns} />
+      </Chapter>
+    </CasePage>
   );
 };
 

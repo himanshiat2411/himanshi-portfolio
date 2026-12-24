@@ -33,6 +33,7 @@ const LineSidebar = ({
   defaultActive = 0,
   active,
   onItemClick,
+  label,
   className = '',
   style
 }) => {
@@ -71,14 +72,15 @@ const LineSidebar = ({
     return () => cancelAnimationFrame(raf);
   }, [falloff, maxShift, proximityRadius, smoothing]);
 
-  const select = (i, label) => {
+  const select = (i, name) => {
     setOwnActive(i);
-    onItemClick?.(i, label);
+    onItemClick?.(i, name);
   };
 
   return (
     <nav
       ref={listRef}
+      aria-label={label}
       className={`line-sidebar ${className}`}
       style={{
         '--ls-accent': accentColor,
@@ -99,12 +101,12 @@ const LineSidebar = ({
       }}
     >
       <ol>
-        {items.map((label, i) => (
-          <li key={label} ref={el => (itemRefs.current[i] = el)} data-active={i === current ? '' : undefined}>
-            <button type="button" onClick={() => select(i, label)} aria-current={i === current ? 'true' : undefined}>
+        {items.map((name, i) => (
+          <li key={name} ref={el => (itemRefs.current[i] = el)} data-active={i === current ? '' : undefined}>
+            <button type="button" onClick={() => select(i, name)} aria-current={i === current ? 'true' : undefined}>
               {showMarker && <span className="line-sidebar-marker" aria-hidden="true" />}
               {showIndex && <span className="line-sidebar-index">{String(i + 1).padStart(2, '0')}</span>}
-              <span className="line-sidebar-label">{label}</span>
+              <span className="line-sidebar-label">{name}</span>
             </button>
           </li>
         ))}

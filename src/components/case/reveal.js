@@ -20,7 +20,7 @@ const MARKS = '.cs-pinned > span';
 const DRAWN = '.cs-draw';
 // These only hold other things, which come in one by one. So does anything with a picture in it.
 const GROUPS =
-  'ul, ol, dl, table, tbody, .cs-hero-words, .cs-opener, .cs-opener > div, .cs-words, .cs-decision > div, :is(.cs-chapter, .cs-beat, .cs-sub) > div:not(.pt, .cs-figure, .tl-rings)';
+  'ul, ol, dl, table, tbody, .cs-hero-words, .cs-opener, .cs-opener > div, .cs-words, .cs-decision > div, :is(.cs-chapter, .cs-beat, .cs-sub) > div:not(.pt, .cs-figure)';
 
 const partsOf = el => {
   if (el.matches(PICTURES)) return [[el, 'uncover']];

@@ -1,6 +1,8 @@
-import { Asking, Process, Screens, Steps, Versions, Watch } from '../components/case/figures';
+import { Asking, Points, Screens, Steps, Versions, Watch } from '../components/case/figures';
 import { pictures } from '../components/case/images';
 import { Beat, Button, Cards, CasePage, Chapter, Columns, Decisions, Feature, Sub } from '../components/case/parts';
+import { Process } from '../components/case/Process';
+import { RingMap } from '../components/case/RingMap';
 import {
   BadDay,
   Facts,
@@ -9,14 +11,10 @@ import {
   Keys,
   Margin,
   Morning,
-  People,
   Places,
-  Problems,
-  Rings,
   Score,
   Scores,
   Solves,
-  Terms,
   Tools
 } from '../components/earnings/figures';
 import { CHAPTERS, DECISIONS, DESIGN, HERO, ITERATIONS, MORNING, OUTCOME, PROBLEM, PROCESS, RESEARCH, TRY } from '../content/earnings-desk';
@@ -24,30 +22,6 @@ import { CHAPTERS, DECISIONS, DESIGN, HERO, ITERATIONS, MORNING, OUTCOME, PROBLE
 const pic = pictures('earnings-desk');
 
 // Every box below is a part of a picture, [x, y, width, height] in its own pixels.
-
-// The story at the top, in the order of HERO.story.
-const STORY = [
-  pic('story/unchecked'),
-  pic('story/tools'),
-  { ...pic('numbers'), box: [1330, 736, 384, 288] },
-  { ...pic('publish'), box: [400, 620, 404, 303] }
-];
-
-// The part of a screen each decision's card shows.
-const CLOSE = {
-  'at-the-source': { ...pic('numbers'), box: [1320, 587, 606, 505] },
-  'one-owner': { ...pic('team'), box: [400, 352, 768, 480] },
-  signed: { ...pic('publish'), box: [404, 396, 540, 338] }
-};
-
-// The part of the app each finding changed.
-const CHANGED = {
-  numbers: { ...pic('numbers'), box: [400, 296, 868, 542], mark: [1030, 508, 232, 102] },
-  verified: { ...pic('verified'), box: [404, 716, 854, 534], mark: [434, 1160, 800, 42] },
-  overview: { ...pic('overview'), box: [1294, 714, 685, 428], mark: [1334, 784, 576, 38] },
-  views: { ...pic('views'), box: [404, 838, 566, 354], mark: [452, 1106, 382, 64] },
-  source: { ...pic('numbers'), box: [1330, 736, 368, 230] }
-};
 
 // How each part shows its screens: spans and boxes by screen, and a pin for every note. See Screens in
 // components/case/figures.jsx.
@@ -164,9 +138,9 @@ const EarningsDesk = () => {
   const { metrics, reflection } = OUTCOME;
 
   return (
-    <CasePage project="earnings-desk" hero={HERO} story={STORY} chapters={CHAPTERS}>
+    <CasePage project="earnings-desk" hero={HERO} chapters={CHAPTERS}>
       <Chapter id="decisions" data={DECISIONS}>
-        <Decisions data={DECISIONS} close={CLOSE} />
+        <Decisions data={DECISIONS} />
       </Chapter>
 
       <Chapter id="try-it" data={TRY}>
@@ -179,7 +153,7 @@ const EarningsDesk = () => {
 
       <Chapter id="problem" data={PROBLEM}>
         <Beat data={PROBLEM.first}>
-          <Problems items={PROBLEM.items} />
+          <Points items={PROBLEM.items} />
         </Beat>
 
         <Beat data={places}>
@@ -189,16 +163,16 @@ const EarningsDesk = () => {
         <Beat data={numbers}>
           <Steps items={numbers.steps} />
           <Sub heading={numbers.wordsHeading}>
-            <Terms items={numbers.words} />
+            <Points items={numbers.words} />
           </Sub>
         </Beat>
 
         <Beat data={stakeholders}>
-          <Rings rings={stakeholders.rings} />
+          <RingMap rings={stakeholders.rings} centre={stakeholders.centre} />
         </Beat>
 
         <Beat data={people}>
-          <People items={people.items} />
+          <Points items={people.items} />
         </Beat>
       </Chapter>
 
@@ -212,7 +186,7 @@ const EarningsDesk = () => {
         </Beat>
 
         <Beat data={findings}>
-          <Cards items={findings.items} close={CHANGED} />
+          <Cards items={findings.items} />
         </Beat>
 
         <Beat data={question}>

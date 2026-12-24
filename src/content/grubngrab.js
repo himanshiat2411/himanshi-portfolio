@@ -1,195 +1,445 @@
-// All copy for the Grub'n Grab case study (/work/grub-n-grab). Same shape as the Sylus page: a hook,
-// a few numbers, an overview, then each part of the app told as a decision (Before / Decision /
-// Result). Screens are keys into src/assets/grub-n-grab/screens.
+// All copy for the Grub'n Grab case study (/work/grub-n-grab), in page order. Edit text here. The page is
+// put together in src/pages/GrubNGrab.jsx, which also says where the numbered notes sit on the screens.
+// What shows on the page is a few words at a time. `more` holds the longer version: it sits in a closed
+// row under the part it belongs to. **Double stars** mark the few words a skimming reader should catch.
 
-export const INTRO = {
-  title: 'Grub’n Grab, a campus app to buy, sell and swap with verified students',
-  tags: ['Academic project', 'Mobile app', 'C2C marketplace'],
-  hook: 'Buy, sell or swap, only with students you can trust.',
-  stats: [
-    { value: '10', label: 'students and graduates interviewed' },
-    { value: '4', label: 'apps and groups compared' },
-    { value: '1 ID + selfie', label: 'to become a verified seller' },
-    { value: '6', label: 'error states designed' }
+export const HERO = {
+  title: 'Grub’n Grab',
+  headline: 'Buy, sell or swap, only with students you can trust',
+  summary: [
+    'Grub’n Grab is a marketplace app for one campus. Students **buy, sell or swap** books, clothes and everyday things with each other.',
+    'I did the research, the flows, the design system and the screens on my own, in 16 weeks.'
   ],
-  overview: [
-    { label: 'Problem', text: 'Students trade in messy WhatsApp groups with sellers nobody can verify.' },
-    { label: 'Solution', text: 'A campus-only marketplace where every member is a verified student.' },
-    { label: 'Result', text: 'A clickable prototype: sign up, verify, browse, offer and swap.' }
+  meta: [
+    { label: 'My role', value: 'Sole designer and researcher' },
+    { label: 'Timeline', value: '16 weeks' },
+    { label: 'Type', value: 'Academic project, student-to-student mobile app' }
   ],
-  paragraphs: [
-    'Grub’n Grab is a mobile marketplace for one college campus. Students **buy, sell or swap** books, clothes and everyday items with each other.',
-    'I did the research, the flows, the design system and the final screens on my own, as a 16-week academic project.'
+  actions: [{ label: 'Try the prototype', to: '#try-it' }],
+  alt: 'Three Grub’n Grab screens: the home screen, an item page and the swap feed, with the seller’s verified badge enlarged',
+  // The whole story, for someone who reads nothing else.
+  story: [
+    { label: 'The problem', text: 'Students trade in WhatsApp groups, with sellers nobody can verify' },
+    { label: 'What students told me', text: '6 of 10 trust a fellow student more than a stranger' },
+    { label: 'The solution', text: 'A campus-only marketplace where everyone is verified' },
+    { label: 'The result', text: 'A clickable app, from sign-up to a swap' }
   ],
-  facts: [
-    { label: 'Role', value: 'Sole designer and researcher' },
-    { label: 'Duration', value: '16 weeks' },
-    { label: 'Type', value: 'Academic project' }
+  numbers: [
+    { value: '10', name: 'students and graduates interviewed' },
+    { value: '4', name: 'apps and groups compared' },
+    { value: '1 ID + selfie', name: 'to get verified' },
+    { value: '6', name: 'error states designed' }
   ]
 };
 
-// The headline decisions, listed near the top so a skim shows them first.
-export const DECISIONS = {
-  strategic: ['Campus-only, verified members', 'Swap built into the same listing form', 'Price offers in one step'],
-  micro: ['Verify once, at sign-up', 'Distance shown on every item', 'Clear fixes in every error']
-};
-
-export const RESEARCH = {
-  title: 'What students told me',
-  text: 'I interviewed 8 college students and 2 recent graduates about buying and selling on campus.',
-  // The four themes that came up most, ordered by how often. `theme` is the big word on each card.
-  insights: [
-    { theme: 'Trust', quote: 'I don’t trust strangers from a WhatsApp group.', then: 'So every member is a verified student.' },
-    { theme: 'Money', quote: 'Saving money matters more than anything.', then: 'So swapping is built in, for when nobody has cash.' },
-    { theme: 'Access', quote: 'Juniors can’t reach seniors to buy their old things.', then: 'So the app shows everyone on campus.' },
-    { theme: 'Waste', quote: 'Books and clothes pile up, and many get thrown away.', then: 'So listing an item takes one short form.' }
-  ]
-};
-
-// Competitor comparison, rebuilt from the Figma table. WhatsApp groups get no tick for trust, since
-// unverified sellers are the problem this project starts from.
-export const COMPETITORS = {
-  title: 'Where other options fall short',
-  text: 'Big apps aren’t built for a campus. WhatsApp groups are, but nobody is verified.',
-  cols: ['OLX', 'FreeUp', 'Depop', 'WhatsApp', 'Grub’n Grab'],
-  rows: [
-    ['Chat', 1, 1, 1, 1, 1],
-    ['Swap', 0, 0, 0, 0, 1],
-    ['Books and stationery', 1, 1, 0, 1, 1],
-    ['Campus focused', 0, 0, 0, 1, 1],
-    ['Student pricing', 0, 0, 0, 1, 1],
-    ['Trust and safety', 0, 1, 1, 0, 1],
-    ['Community feel', 0, 0, 0, 1, 1]
-  ]
-};
-
-export const FEATURES = [
-  {
-    id: 'gg-verify',
-    title: 'Sign up and verification',
-    what: 'Sign up asks for a roll number, college and course, then a college ID and a selfie.',
-    solves: { theme: 'Trust', problem: 'Buyers can’t tell who is really a student.' },
-    decision: {
-      hook: 'Verify everyone at sign-up',
-      before: 'In WhatsApp groups, anyone can sell, and buyers can’t tell who is a student.',
-      decision: 'Everyone verifies once, when they join. I also considered verifying only sellers, before their first sale.',
-      result: '**Every profile is a real student**, so buyers trust the whole app. The cost is a longer sign-up, so it’s split into two short steps.'
-    },
-    micro: ['A “Step 1 of 2” label shows how much is left.', 'Uploads show a tick and the file name, so people know it worked.', 'A clear “submitted” screen says how long the check takes.'],
-    screens: [
-      { label: 'Welcome', img: 'welcome', alt: 'Welcome screen with log in and sign up' },
-      { label: 'Details', img: 'signup', alt: 'Sign up step 1: roll number, college, year and course' },
-      { label: 'ID card', img: 'verify', alt: 'Sign up step 2: upload college ID and a selfie' },
-      { label: 'Uploaded', img: 'submit', alt: 'Both documents uploaded, ready to submit' },
-      { label: 'Submitted', img: 'submitted', alt: 'Verification submitted, with how long the check takes' }
-    ]
-  },
-  {
-    id: 'gg-browse',
-    title: 'Finding an item',
-    what: 'Home shows categories and nearby items. Each item page shows the price, distance, condition and the seller.',
-    solves: { theme: 'Trust · Access', problem: 'Students can’t see what’s on campus or who is selling it.' },
-    decision: {
-      hook: 'Show distance and the seller up front',
-      before: 'Students asked “where are you?” and “are you legit?” in every chat.',
-      decision: 'Each item shows how far away it is, and the seller’s rating, swaps and verified badge.',
-      result: 'The two questions people asked most are **answered before they start a chat**.'
-    },
-    micro: ['Categories match what students trade most: books, clothes, electronics, stationery.', '“Great deal” and “Recently added” tags help people scan.'],
-    screens: [
-      { label: 'Home', img: 'home', alt: 'Home: search, categories and nearby items' },
-      { label: 'Item', img: 'product', alt: 'Item page: price, distance, condition and the verified seller' }
-    ]
-  },
-  {
-    id: 'gg-list',
-    title: 'Listing an item',
-    what: 'One form to sell or swap: photos, title, size, category, condition, then a price or what you want in return.',
-    solves: { theme: 'Waste · Money', problem: 'Unused things end up in the bin.' },
-    decision: {
-      hook: 'One form, with a Sell / Swap switch',
-      before: 'Selling and swapping could have been two separate flows to learn.',
-      decision: 'The same form for both. A switch at the top swaps the price field for “Looking to swap for?”.',
-      result: 'People **learn one form**. Swaps get their own feed, showing what each person wants in return.'
-    },
-    micro: ['Condition is a row of chips, so it takes one tap.', 'Campus location is asked, since students meet in person.', 'Save Draft, so a listing can be finished later.'],
-    screens: [
-      { label: 'Sell', img: 'sell', alt: 'List an Item in Sell mode: photos, details, condition and price' },
-      { label: 'Swap', img: 'swap-item', alt: 'List an Item in Swap mode: the price field becomes “Looking to swap for?”' },
-      { label: 'Swap feed', img: 'swaps', alt: 'Swap Listing: each item shows what the owner wants in return' }
-    ]
-  },
-  {
-    id: 'gg-offer',
-    title: 'Making an offer or a swap',
-    what: 'People send a proposal in place of a Buy button: a price offer or a swap request, with a message.',
-    solves: { theme: 'Money', problem: 'Students want to bargain, or trade when they have no cash.' },
-    decision: {
-      hook: 'A price offer in one step',
-      before: 'On campus, almost every sale starts with bargaining in chat.',
-      decision: 'A proposal sheet with a suggested price, a lower option, “Other”, and room for a swap request.',
-      result: '**Bargaining happens in one step**, and swaps fit into the same flow. The trade-off is one more tap than a Buy button.'
-    },
-    micro: ['The suggested price is highlighted, so most people just accept it.'],
-    screens: [{ label: 'Proposal', img: 'proposal', alt: 'Send Proposal: offer price, a suggested amount and a message for the seller' }]
-  },
-  {
-    id: 'gg-errors',
-    title: 'When something goes wrong',
-    what: 'Every error says what went wrong and how to fix it.',
-    solves: { theme: 'Drop-off', problem: 'People get stuck at verification and give up.' },
-    decision: {
-      hook: 'Every error tells you the fix',
-      before: 'Verification can fail in many ways, and a vague “try again” leaves people stuck.',
-      decision: 'Six error states, each with the reason and the next step, from a wrong roll number to rejected documents.',
-      result: 'People can **fix the problem themselves** and finish sign-up.'
-    },
-    micro: ['Errors appear next to the field, in red, with plain words.', 'Rejected documents list exactly which file to upload again.'],
-    screens: [
-      { label: 'Roll number', img: 'err-roll', alt: 'Invalid roll number, shown under the field' },
-      { label: 'College', img: 'err-college', alt: 'College not selected' },
-      { label: 'Upload', img: 'err-3', alt: 'An ID upload that needs fixing, flagged in red' },
-      { label: 'File size', img: 'err-size', alt: 'File too large, with the size limit' },
-      { label: 'Failed', img: 'err-failed', alt: 'Verification failed, with a Try again button' },
-      { label: 'Rejected', img: 'err-rejected', alt: 'Documents rejected, with the reasons and Resubmit' }
-    ]
-  }
+// The bar that follows the reader down the page. Each id is a chapter below.
+export const CHAPTERS = [
+  { id: 'decisions', label: 'Decisions' },
+  { id: 'try-it', label: 'Prototype' },
+  { id: 'research', label: 'Research' },
+  { id: 'design', label: 'Design' },
+  { id: 'iterations', label: 'Iterations' },
+  { id: 'ui-kit', label: 'UI kit' },
+  { id: 'testing', label: 'Testing' },
+  { id: 'learned', label: 'Looking back' }
 ];
 
-export const TEST = {
-  title: 'How I would test it',
-  text: '**This was not usability tested yet.** My next step is 5 students on two tasks.',
-  tasks: [
-    'Sign up and get verified. Success: 4 of 5 finish without help.',
-    'Find a book and send an offer. Success: done in under 2 minutes.'
+/* ---------- 1. Decisions ---------- */
+
+// Each links to the part of the design that explains it.
+export const DECISIONS = {
+  heading: 'Three choices that shaped the app, and three smaller ones',
+  big: [
+    {
+      id: 'verified',
+      to: 'verify',
+      title: 'Only verified students get in',
+      text: 'In a WhatsApp group, anyone can sell'
+    },
+    {
+      id: 'swap',
+      to: 'list',
+      title: 'Swap built into the sell form',
+      text: 'For when nobody has cash'
+    },
+    {
+      id: 'offers',
+      to: 'offer',
+      title: 'Price offers in one step',
+      text: 'Almost every campus sale starts with bargaining'
+    }
+  ],
+  smallerHeading: 'Three smaller ones',
+  smaller: [
+    { text: 'Verify once, at sign-up', to: 'verify' },
+    { text: 'Distance on every item', to: 'browse' },
+    { text: 'A fix in every error', to: 'errors' }
   ]
 };
 
-export const NEXT = {
-  title: 'What I learned',
-  paragraphs: [
-    'Trust was the real product. Next time I would test the verification flow first, since it is the step most likely to make people quit.'
-  ]
+/* ---------- 2. Prototype ---------- */
+
+export const TRY = {
+  heading: 'Tap through it yourself, or watch it in seven seconds',
+  first: { name: 'Click through it' },
+  title: 'Grub’n Grab prototype',
+  clip: { name: 'Short preview', label: 'Grub’n Grab prototype walkthrough' }
 };
 
-// What I would track once the app is live. None of this was measured; the project wasn't launched.
-export const METRICS = {
-  intro: 'The app wasn’t launched, so these are the numbers I would track first, each tied to a decision above.',
-  items: [
-    { metric: 'Verification completion', what: 'Students who start sign-up and finish ID and selfie checks', why: 'Verification is the step most likely to make people quit, and the whole app’s trust depends on it.' },
-    { metric: 'Self-fixed errors', what: 'Sign-up errors people fix on their own, without contacting support', why: 'Tests whether the 6 error states actually help people recover.' },
-    { metric: 'Time to first listing', what: 'Minutes from verified to first item posted', why: 'Tests the single listing form for selling and swapping.' },
-    { metric: 'Listing-to-deal rate', what: 'Listings that end in a sale or swap within 14 days', why: 'Shows whether the marketplace actually moves things, not just collects them.' },
-    { metric: 'Reports per 100 deals', what: 'Scam, no-show or dispute reports', why: 'The real test of “every profile is a real student”.' }
-  ]
+/* ---------- 3. Research ---------- */
+
+export const RESEARCH = {
+  heading: 'Ten interviews, and what they changed',
+  steps: {
+    name: 'Steps',
+    heading: 'From ten interviews to a second version',
+    more: {
+      label: 'What happened in each step, and where it looped back',
+      items: [
+        { name: 'Interviews', text: '8 college students and 2 recent graduates, about buying and selling on campus.' },
+        { name: 'Grouping', text: 'What they said went on 31 notes, sorted into eight groups. Four themes came up most: access, trust, waste and money.' },
+        { name: 'Comparing', text: 'Three apps and WhatsApp groups, checked for what a campus needs.' },
+        { name: 'Wireframes', text: 'The main screens in grey, without any styling.' },
+        { name: 'Screens', text: 'The final screens and a design system, as a clickable prototype.' },
+        { name: 'Version 2', text: 'It went back to the interviews. Home and the item page were redone, and two screens the first version never had were added. The reasons are under Iterations.' },
+        { name: 'Next loop', text: '5 students try two tasks.' }
+      ]
+    }
+  },
+  stages: [
+    { name: 'Interviews', text: '10 people' },
+    { name: 'Grouping', text: '31 notes' },
+    { name: 'Wireframes', text: 'In plain grey' },
+    { name: 'Screens', text: 'Version 1' },
+    { name: 'Test plan', text: '5 students' }
+  ],
+  // from, to: stages, counted from 0. A planned loop hasn't happened yet, so its line is dotted.
+  loops: [
+    { from: 3, to: 0 },
+    { from: 4, to: 3, planned: true }
+  ],
+  // Their own words, from my affinity diagram. said: how many of the ten brought it up.
+  interviews: {
+    name: 'Interviews',
+    heading: 'Finding someone, and trusting them, came up most',
+    who: [
+      { n: 8, name: 'college students' },
+      { n: 2, name: 'recent graduates' }
+    ],
+    quotes: [
+      {
+        id: 'access',
+        from: 'Access',
+        said: 7,
+        of: 10,
+        text: '“Wanted to sell books and notes but didn’t get the right platform”',
+        so: 'Everyone on campus sees what’s for sale'
+      },
+      {
+        id: 'trust',
+        from: 'Trust',
+        said: 6,
+        of: 10,
+        text: '“I’d rather trust a college junior/senior than an unknown local”',
+        so: 'Every member is a verified student'
+      },
+      {
+        id: 'waste',
+        from: 'Waste',
+        said: 3,
+        of: 10,
+        text: '“My books and notes pile up in my room after each semester”',
+        so: 'Listing an item takes one short form'
+      },
+      {
+        id: 'money',
+        from: 'Money',
+        said: 3,
+        of: 10,
+        text: '“On a scale of 10, saving money is 10 for me”',
+        so: 'Swapping is built in, for when nobody has cash'
+      }
+    ],
+    board: {
+      alt: 'The affinity diagram: 31 notes from the interviews in eight groups, from piled-up belongings to openness to a thrift app',
+      caption: 'All 31 notes from the interviews, in eight groups'
+    },
+    more: {
+      label: 'What else they told me',
+      items: [
+        { name: '9 of 10', text: 'Liked the idea of a thrift app for campus.' },
+        { name: '6 of 10', text: 'Asked for online verification and trusted sellers.' },
+        { name: '4 of 10', text: 'Get money from home, so saving isn’t much of a priority for them.' },
+        { name: '3 of 10', text: 'Brought up scams and fraud in thrift apps.' },
+        { name: '2 of 10', text: 'Trust someone from college because they can go back to them if there is a problem.' },
+        { name: '1 of 10', text: 'Wanted to give things to juniors, found it too hard to reach one, and threw them away.' }
+      ]
+    }
+  },
+  // The two people the interviews added up to, side by side.
+  people: {
+    name: 'Personas',
+    heading: 'A final-year has a mattress to sell, a first-year needs one',
+    middle: 'One mattress',
+    ends: [
+      { name: 'Akash, the seller', text: 'Fourth year, moving out' },
+      { name: 'Rashmi, the buyer', text: 'First year, just arrived' }
+    ],
+    pairs: [
+      { name: 'Wants', a: ['A fair price', 'A quick sale'], b: ['A low price', 'To check it first'] },
+      { name: 'Stuck on', a: ['Little time', 'Who needs it?'], b: ['Knows no seniors', 'Who to trust?'] }
+    ],
+    more: {
+      label: 'Akash and Rashmi in full',
+      items: [
+        { name: 'Akash', text: '22, from Mumbai. Wants to sell a mattress, textbooks and a kettle before leaving, and give notes to juniors. Can’t take heavy things on a flight, and doesn’t want to throw useful things away.' },
+        { name: 'Rashmi', text: '18, from Kerala. Wants a comfortable mattress and good notes from seniors on a tight budget. Local vendors ask for too much, and it’s hard to tell which sellers are safe.' }
+      ]
+    }
+  },
+  // The first three rows are what the heading is about. WhatsApp groups get no dot for trust, since
+  // unverified sellers are the problem this project starts from. Y: yes, N: no.
+  others: {
+    name: 'Alternatives',
+    heading: 'Nobody else offers swaps, or a campus with verified sellers',
+    label: 'What four alternatives offer, next to Grub’n Grab',
+    columns: ['OLX', 'FreeUp', 'Depop', 'WhatsApp', 'Grub’n Grab'],
+    ours: 'Grub’n Grab',
+    words: { Y: 'Yes', N: 'No' },
+    rows: [
+      { name: 'Swap', marks: 'NNNNY', gap: true },
+      { name: 'Campus focused', marks: 'NNNYY', gap: true },
+      { name: 'Trust and safety', marks: 'NYYNY', gap: true },
+      { name: 'Student pricing', marks: 'NNNYY' },
+      { name: 'Community feel', marks: 'NNNYY' },
+      { name: 'Books and stationery', marks: 'YYNYY' },
+      { name: 'Chat', marks: 'YYYYY' }
+    ]
+  }
 };
 
-// UI kit: real components cropped from the final Grub'n Grab screens, colours from those screens,
-// and contrast ratios measured on the exported designs (WCAG 2.2).
-const ggKit = import.meta.glob('../assets/grub-n-grab/kit/*.webp', { eager: true, import: 'default' });
-const gg = k => ggKit[`../assets/grub-n-grab/kit/${k}.webp`];
+/* ---------- 4. Design ---------- */
+
+// Each part: which of the themes from the interviews it answers, its screens, and the decision behind it.
+// `notes` are the smaller decisions, numbered on the screens.
+export const DESIGN = {
+  heading: 'The five parts of version 1, and what each one answers',
+  // One sale, the way students told me it goes today, and the way it goes in the app.
+  flows: {
+    name: 'One sale',
+    heading: 'The item answers the questions before anyone asks',
+    lines: [
+      {
+        name: 'In a WhatsApp group',
+        count: '5 steps',
+        steps: ['Someone posts an item', '“Where are you?”', '“Are you legit?”', 'Bargaining in chat', 'Meeting']
+      },
+      { name: 'In Grub’n Grab', count: '3 steps', ours: true, steps: ['Open the item', 'Send an offer or a swap', 'Meeting'] }
+    ],
+    more: {
+      label: 'What happens in each step',
+      text: ['A sale in a WhatsApp group is mostly questions: where, who and how much. The app puts the answers on the item itself.'],
+      items: [
+        { name: 'In a WhatsApp group', text: 'Anyone can post. Buyers ask “Where are you?” to find out how far it is, “Are you legit?” to find out who is selling, then bargain message by message.' },
+        { name: 'In Grub’n Grab', text: 'Distance, price and a verified seller are already on the item. An offer or a swap takes one step, with a suggested price.' }
+      ]
+    }
+  },
+  verify: {
+    id: 'verify',
+    name: 'Verification',
+    heading: 'A college ID and a selfie, and you’re in',
+    answers: { text: 'Answers **trust**' },
+    screens: [
+      { id: 'welcome', name: 'Welcome', text: 'Log in or sign up' },
+      { id: 'signup', name: 'Details', text: 'Roll number, college, year, course' },
+      { id: 'verify', name: 'ID card', text: 'College ID and a selfie' },
+      { id: 'submit', name: 'Uploaded', text: 'Both files, ready to send' },
+      { id: 'submitted', name: 'Submitted', text: 'Now wait for the check' }
+    ],
+    notes: [
+      { text: '“Step 1 of 2” shows how much is left' },
+      { text: 'A tick and the file name prove it worked' },
+      { text: 'Says how long the check takes' }
+    ],
+    decision: {
+      before: 'Anyone in the group can sell',
+      now: 'Everyone is verified once, at sign-up',
+      why: 'Every profile is a real student, so buyers trust the whole app',
+      cost: 'A longer sign-up, so it’s two short steps'
+    },
+    more: {
+      label: 'Why everyone, and not only sellers',
+      text: [
+        'Buyers couldn’t tell who was really a student. I also considered verifying only sellers, before their first sale. Verifying everyone when they join means every profile can be trusted.',
+        'Sign-up asks for a roll number, college, year and course, then a college ID and a selfie.'
+      ]
+    }
+  },
+  browse: {
+    id: 'browse',
+    name: 'Browsing',
+    heading: 'Every item says how far it is and who’s selling',
+    answers: { text: 'Answers **trust** and **access**' },
+    screens: [
+      { id: 'home', name: 'Home', text: 'Search, categories and nearby items' },
+      { id: 'product', name: 'Item', text: 'Price, distance, condition and the seller' }
+    ],
+    notes: [
+      { text: 'The things students trade most: clothes, stationery, electronics, books' },
+      { text: 'A tag for what’s new, to help people scan' }
+    ],
+    decision: {
+      before: '“Where are you?” and “Are you legit?” in every chat',
+      now: 'Distance, rating and a verified badge on the item',
+      why: 'The two most asked questions are answered before the chat'
+    }
+  },
+  list: {
+    id: 'list',
+    name: 'Selling',
+    heading: 'One short form, to sell or to swap',
+    answers: { text: 'Answers **waste** and **money**' },
+    screens: [
+      { id: 'sell', name: 'Sell', text: 'Photos, details, condition and price' },
+      { id: 'swap-item', name: 'Swap', text: 'What you want back, instead of a price' },
+      { id: 'swaps', name: 'Swap feed', text: 'Every item open to a swap' }
+    ],
+    notes: [
+      { text: 'One switch between selling and swapping' },
+      { text: 'Condition takes one tap' },
+      { text: 'Says what the owner wants in return' }
+    ],
+    decision: {
+      instead: 'Two flows to learn, one for each',
+      now: 'The same form, with a switch at the top',
+      why: 'People learn one form, and unused things find a new owner'
+    },
+    more: {
+      label: 'What else the form asks',
+      items: [
+        { name: 'Campus location', text: 'Asked because students meet in person.' },
+        { name: 'Save draft', text: 'A listing can be finished later.' },
+        { name: 'All the fields', text: 'Photos, title, size, category, condition, then a price or what you want in return.' }
+      ]
+    }
+  },
+  offer: {
+    id: 'offer',
+    name: 'Offers',
+    heading: 'Bargaining happens in one step',
+    answers: { text: 'Answers **money**' },
+    screens: [{ id: 'proposal', name: 'Proposal', text: 'A price, a lower one or your own, and a message' }],
+    notes: [{ text: 'The suggested price stands out, so it’s the easiest one to accept' }],
+    decision: {
+      before: 'Bargaining in chat, message by message',
+      now: 'One offer, with a suggested price',
+      why: 'Offers and swaps fit into the same step',
+      cost: 'One more tap than a Buy button'
+    }
+  },
+  errors: {
+    id: 'errors',
+    name: 'Errors',
+    heading: 'Six things can go wrong, and each one says how to fix it',
+    answers: { text: 'Stops people **giving up halfway**' },
+    screens: [
+      { id: 'err-roll', name: 'Roll number', text: 'In the wrong format' },
+      { id: 'err-college', name: 'College', text: 'Not selected' },
+      { id: 'err-3', name: 'File type', text: 'Lists the ones that work' },
+      { id: 'err-size', name: 'File size', text: 'Too large, with the limit' },
+      { id: 'err-failed', name: 'Failed', text: 'Try again, or get help' },
+      { id: 'err-rejected', name: 'Rejected', text: 'With the reasons' }
+    ],
+    notes: [
+      { text: 'Next to the field, in red, in plain words' },
+      { text: 'Says exactly what to upload again' }
+    ],
+    decision: {
+      before: 'A vague “try again”',
+      now: 'The reason, and the next step',
+      why: 'People fix it themselves and finish signing up'
+    }
+  }
+};
+
+/* ---------- 5. Iterations ---------- */
+
+// Every version is a frame from my Figma file, and so are the reasons. The screens above are version 1.
+// The ring on each is placed in src/pages/GrubNGrab.jsx.
+export const ITERATIONS = {
+  heading: 'What I changed when I went back to the first version',
+  home: {
+    name: 'Home',
+    heading: 'From two buttons on every card to one tap',
+    last: 'Latest',
+    items: [
+      { id: 'iterations/home-0', name: 'Wireframe', text: 'Chat and Buy on every card' },
+      { id: 'iterations/home-1', name: 'Version 1', text: 'The buttons push half the items off the screen' },
+      { id: 'iterations/home-2', name: 'Version 2', text: 'The whole card opens the item, so more fit' },
+      { id: 'iterations/home-3', name: 'Version 3', text: 'Filters, and a tag on what you can swap' }
+    ],
+    more: {
+      label: 'Why each thing changed',
+      items: [
+        { name: 'No buttons on cards', text: 'Chat and Buy asked people to trust a seller before they had looked at the item, and cut the visible listings roughly in half. A card now shows the photo, price, title, condition and distance.' },
+        { name: 'Words for categories', text: 'The photo circles were cropped in different ways and read as noise.' },
+        { name: 'No “New” tag', text: 'It was on every card, so it said nothing.' },
+        { name: 'Filter and sort', text: 'The journey map assumed filters, and the first version had none.' },
+        { name: 'Swap in the feed', text: 'Swapping only lived in the bottom bar. Now it’s a tag and a filter.' }
+      ]
+    }
+  },
+  item: {
+    name: 'Item page',
+    heading: 'From “Send proposal” to buy, offer or swap',
+    last: 'Latest',
+    items: [
+      { id: 'iterations/item-1', name: 'Version 1', text: '“Proposal” is a word no student used' },
+      { id: 'iterations/item-2', name: 'Version 2', text: 'The seller comes first, then a public place to meet' },
+      { id: 'iterations/item-3', name: 'Version 3', text: 'All three ways to get it, in one place' }
+    ],
+    more: {
+      label: 'Why each thing changed',
+      items: [
+        { name: 'Make an offer', text: 'Nobody in the interviews used the word proposal.' },
+        { name: 'Seller first', text: 'Students decide on trust before price, so the badge, the rating and the reply time come before the description.' },
+        { name: 'A place to meet', text: 'What students feared was the meet-up, so the seller suggests a public spot.' },
+        { name: 'Buy now', text: 'Home had a Buy button, but this page had none.' },
+        { name: 'No “Great deal”', text: 'It was a claim with nothing behind it.' },
+        { name: 'A real description', text: 'It even points out a small ink mark on the cuff.' }
+      ]
+    }
+  },
+  added: {
+    id: 'added',
+    name: 'New screens',
+    heading: 'Two moments the first version had no screen for',
+    screens: [
+      { id: 'iterations/empty', name: 'An empty hostel', text: 'The first day on a new campus' },
+      { id: 'iterations/offer', name: 'An offer in chat', text: 'Where the price is settled' }
+    ],
+    notes: [
+      { text: 'Asks for the first item, since day one starts with none' },
+      { text: 'Accept, counter or decline, so the price doesn’t get lost in chat' },
+      { text: 'Meet in a public place, then rate the seller' }
+    ],
+    more: {
+      label: 'Why a marketplace needs both',
+      items: [
+        { name: 'An empty hostel', text: 'A new campus has no listings, so the first students would only see an empty grid. The screen asks them to list something, and says why now: final-years clear their rooms in June, and first-years arrive in July.' },
+        { name: 'An offer in chat', text: 'The first version had ratings and an inbox, but no way to agree on a price, and no moment when a rating could be given.' }
+      ]
+    }
+  }
+};
+
+/* ---------- 6. UI kit ---------- */
+
+// Real components cropped from the final screens, colours from those screens, and contrast ratios
+// measured on the exported designs (WCAG 2.2).
 export const KIT = {
-  intro: 'The parts the app is built from, cropped from the final screens, with the accessibility checks I ran on them.',
+  heading: 'The parts the app is built from, cropped from the final screens',
   colors: [
     { name: 'Campus green', hex: '#024A3F', use: 'Primary buttons, app bar, nav' },
     { name: 'Off-white', hex: '#FFFAF9', use: 'Screen background' },
@@ -198,22 +448,78 @@ export const KIT = {
     { name: 'Error red', hex: '#9C2B27', use: 'Error text and borders' },
     { name: 'Info blue', hex: '#0C8DEA', use: 'Privacy note icon' }
   ],
+  // span: how much of a row of six it takes. rows: how many rows. half: half a row is enough in a
+  // narrow window.
   components: [
-    { img: gg('primary-button'), label: 'Primary and text button' },
-    { img: gg('text-field'), label: 'Text field' },
-    { img: gg('error-field'), label: 'Error state' },
-    { img: gg('search-bar'), label: 'Search' },
-    { img: gg('product-card'), label: 'Product card' },
-    { img: gg('bottom-nav'), label: 'Bottom navigation' }
+    { img: 'primary-button', label: 'Primary and text button', span: 2, half: true },
+    { img: 'text-field', label: 'Text field', span: 2, half: true },
+    { img: 'product-card', label: 'Product card', span: 2, rows: 3, half: true },
+    { img: 'error-field', label: 'Error state', span: 2, half: true },
+    { img: 'search-bar', label: 'Search', span: 2, half: true },
+    { img: 'bottom-nav', label: 'Bottom navigation', span: 4 }
   ],
-  a11y: {
-    contrast: [
-      { what: 'White text on green buttons', pair: ['#FFFFFF', '#024A3F'], ratio: '10.2:1', result: 'pass', note: 'Passes AAA.' },
-      { what: 'Error text on the background', pair: ['#9C2B27', '#FFFAF9'], ratio: '7.3:1', result: 'pass', note: 'Passes AA.' }
-    ],
-    notes: [
-      'Not colour alone: every error has a red border, an icon and a written fix, so it reads for people who can’t see red.',
-      'Tap targets: Continue is about 50pt tall and category chips about 52pt, above the 44pt touch guideline. Chat and Buy are about 38pt: fine for WCAG’s 24pt minimum, but I’d raise them to 44pt.'
+  contrast: [
+    { what: 'White on green buttons', pair: ['#FFFFFF', '#024A3F'], ratio: '10.2:1', result: 'Passes AAA' },
+    { what: 'Error text on the background', pair: ['#9C2B27', '#FFFAF9'], ratio: '7.3:1', result: 'Passes AAA' }
+  ],
+  more: {
+    label: 'The accessibility checks I ran',
+    items: [
+      { name: 'Not colour alone', text: 'Every error has a red border, an icon and a written fix, so it reads for people who can’t see red.' },
+      { name: 'Tap targets', text: 'Continue is about 50pt tall and category chips about 52pt, above the 44pt touch guideline. Chat and Buy are about 38pt: fine for WCAG’s 24pt minimum, but I’d want 44pt. Version 2 takes them off the cards.' }
     ]
   }
+};
+
+/* ---------- 7. Testing ---------- */
+
+export const TESTING = {
+  heading: 'Not tested with students yet, so here is the plan',
+  first: { name: 'Test plan', heading: 'Five students, two tasks' },
+  who: [{ n: 5, name: 'students' }],
+  goals: [
+    { n: 4, of: 5, name: '4 of 5 get verified', text: 'Without any help' },
+    { time: '2 min', name: 'Find a book, send an offer', text: 'In under 2 minutes' }
+  ],
+  // What I would track once the app is live. Nothing here was measured.
+  metrics: {
+    name: 'Numbers to watch',
+    heading: 'Five numbers I’d track first once it’s live',
+    items: [
+      { way: 'up', metric: 'Verification completion', text: 'The step most likely to make people quit' },
+      { way: 'up', metric: 'Self-fixed errors', text: 'Do the six errors help?' },
+      { way: 'down', metric: 'Time to first listing', text: 'Is one form enough?' },
+      { way: 'up', metric: 'Listings that end in a deal', text: 'Within 14 days' },
+      { way: 'down', metric: 'Reports per 100 deals', text: 'Is every profile a real student?' }
+    ],
+    more: {
+      label: 'What each number is, and why it matters',
+      text: ['The app wasn’t launched, so none of these were measured. Each one is tied to a decision above.'],
+      items: [
+        { name: 'Verification completion', text: 'Students who start sign-up and finish the ID and selfie checks. The whole app’s trust depends on it.' },
+        { name: 'Self-fixed errors', text: 'Sign-up errors people fix on their own, without contacting support. Tests whether the six error states help people recover.' },
+        { name: 'Time to first listing', text: 'Minutes from verified to first item posted. Tests the single form for selling and swapping.' },
+        { name: 'Listings that end in a deal', text: 'Listings that end in a sale or swap within 14 days. Shows whether listed things find a new owner.' },
+        { name: 'Reports per 100 deals', text: 'Scam, no-show or dispute reports. The real test of “every profile is a real student”.' }
+      ]
+    }
+  }
+};
+
+/* ---------- 8. Looking back ---------- */
+
+export const LEARNED = {
+  heading: 'Trust was the real product',
+  columns: [
+    {
+      heading: 'What I learned',
+      sign: 'tick',
+      items: ['Students decide on trust before price', 'Use their words: offer, not proposal', 'The empty first day needs a design too']
+    },
+    {
+      heading: 'What comes next',
+      sign: 'right',
+      items: ['Test verification first, where people are most likely to quit', 'Then time the second task: find a book, send an offer']
+    }
+  ]
 };

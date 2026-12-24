@@ -20,7 +20,7 @@ export const HERO = {
   ],
   actions: [PROTOTYPE],
   alt: 'The Earnings Desk app asking an analyst to check one number, in front of the board of companies',
-  // The whole story, for someone who reads nothing else. Its pictures are in src/pages/EarningsDesk.jsx.
+  // The whole story, for someone who reads nothing else.
   story: [
     { label: 'The problem', text: 'Nobody can see which numbers a person has checked' },
     { label: 'What I found', text: 'Four tools show the numbers, none shows who checked them' },
@@ -53,7 +53,6 @@ export const CHAPTERS = [
 // Each links to the part of the design that explains it.
 export const DECISIONS = {
   heading: 'Three choices that shaped the app, and three smaller ones',
-  // The part of a screen each card shows is set in src/pages/EarningsDesk.jsx, by id.
   big: [
     {
       id: 'at-the-source',
@@ -133,7 +132,6 @@ export const PROBLEM = {
       ]
     }
   },
-  // Each one has a drawing in src/components/earnings/figures.jsx.
   items: [
     { id: 'scattered', name: 'Scattered', text: 'Five places to open for every company' },
     { id: 'missed', name: 'Missed', solves: 'missed companies', text: 'Two people on one company, nobody on the next' },
@@ -185,12 +183,51 @@ export const PROBLEM = {
   stakeholders: {
     name: 'Stakeholders',
     heading: 'The closer to the work, the more of the app they get',
-    // From the outside in, the way the rings are drawn.
+    centre: 'The work',
+    // From the centre outwards. x, y: the middle of each name, as a percentage of the drawing.
     rings: [
-      { name: 'Outside', who: 'Brokers, exchanges, news', gets: 'No screens, only a connection' },
-      { name: 'Across the firm', who: 'Compliance, IT, other readers', gets: 'One record of who decided what' },
-      { name: 'Next to the team', who: 'Portfolio manager, colleagues', gets: 'A short signed summary' },
-      { name: 'The team', who: 'Team lead, analyst', gets: 'The full workspace' }
+      {
+        id: 'team',
+        name: 'The team',
+        note: 'The full workspace',
+        people: [
+          { name: 'Team lead', x: 36.5, y: 40 },
+          { name: 'Analyst', x: 63.5, y: 40 }
+        ]
+      },
+      {
+        id: 'next',
+        name: 'Next to the team',
+        note: 'A short signed summary',
+        people: [
+          { name: 'Portfolio manager', x: 50, y: 23.5 },
+          { name: 'Covering colleague', x: 25, y: 59 },
+          { name: 'Analyst on a linked company', x: 75, y: 59 }
+        ]
+      },
+      {
+        id: 'firm',
+        name: 'Across the firm',
+        note: 'One record of who decided what',
+        people: [
+          { name: 'Compliance', x: 24, y: 25 },
+          { name: 'Data and IT', x: 76, y: 25 },
+          { name: 'Owner on leave', x: 18, y: 68 },
+          { name: 'Other readers', x: 82, y: 68 }
+        ]
+      },
+      {
+        id: 'outside',
+        name: 'Outside',
+        note: 'No screens, only a connection',
+        people: [
+          { name: 'Data providers', x: 50, y: 5 },
+          { name: 'Brokers', x: 8, y: 34 },
+          { name: 'Exchanges', x: 92, y: 34 },
+          { name: 'Companies', x: 12, y: 78 },
+          { name: 'News wires', x: 88, y: 78 }
+        ]
+      }
     ],
     more: {
       label: 'Everyone in each ring',
@@ -268,11 +305,11 @@ export const RESEARCH = {
     name: 'Findings',
     heading: 'Five papers, and what each one changed in the app',
     items: [
-      { id: 'numbers', to: 'at-the-source', title: 'AI slips on sums and tables', text: 'So the numbers it doubts come first' },
-      { id: 'verified', to: 'at-the-source', title: 'People lean on AI less when they stop to think', text: 'So a correction needs a reason' },
-      { id: 'overview', to: 'draft', title: 'AI failed most questions on filings', text: 'So it never publishes anything' },
-      { id: 'views', to: 'who-checked', title: 'Trust should match reliability', text: 'So every step carries a name' },
-      { id: 'source', to: 'at-the-source', title: 'AI should show how it got there', text: 'So the cells it used are outlined' }
+      { id: 'numbers', to: 'at-the-source', title: 'AI slips on sums and tables' },
+      { id: 'verified', to: 'at-the-source', title: 'People lean on AI less when they stop to think' },
+      { id: 'overview', to: 'draft', title: 'AI failed most questions on filings' },
+      { id: 'views', to: 'who-checked', title: 'Trust should match reliability' },
+      { id: 'source', to: 'at-the-source', title: 'AI should show how it got there' }
     ],
     more: {
       label: 'The five papers in full',
@@ -291,11 +328,11 @@ export const RESEARCH = {
         },
         {
           name: 'Lee and See, 2004',
-          text: 'Trust should match how reliable a system really is. So the AI’s work is called a draft, and a person’s work is signed.'
+          text: 'Trust should match how reliable a system really is. So the AI’s work is called a draft, a person’s work is signed, and every step carries a name.'
         },
         {
           name: 'Amershi and others, 2019',
-          text: 'Show how the AI got there, and make it easy to correct. So every number shows its working and can be corrected in place.'
+          text: 'Show how the AI got there, and make it easy to correct. So every number shows its working, the cells it used are outlined, and it can be corrected in place.'
         }
       ]
     }
@@ -316,7 +353,7 @@ export const PROCESS = {
     name: 'Steps',
     heading: 'One company, one morning, one flow, drawn three times',
     more: {
-      label: 'What happened at each step',
+      label: 'What happened at each step, and where it looped back',
       text: ['I kept the scope small and went deep: one company, one morning, one flow from the first result to the signed view.'],
       items: [
         { name: 'Research', text: 'How the numbers travel, four tools, and papers on AI mistakes.' },
@@ -326,7 +363,8 @@ export const PROCESS = {
           text: 'The same screens in Figma, three times over. Version 1 came from my own reasoning. I went back to the tools I had studied, and version 2 uses patterns that already work there.'
         },
         { name: 'Review', text: 'Checking accessibility, layout and wording sent every screen back once more. That became version 3.' },
-        { name: 'Working app', text: 'Built with Next.js and Claude Code.' }
+        { name: 'Working app', text: 'Built with Next.js and Claude Code.' },
+        { name: 'Next loop', text: 'See where real analysts get stuck.' }
       ]
     }
   },
@@ -339,9 +377,9 @@ export const PROCESS = {
   ],
   // from and to count the stages from 0.
   loops: [
-    { from: 2, to: 0, text: 'Version 1 was a guess, so I went back to real tools' },
-    { from: 3, to: 2, text: 'The review sent every screen back once more' },
-    { from: 4, to: 0, planned: true, text: 'Next: see where real analysts get stuck' }
+    { from: 2, to: 0 },
+    { from: 3, to: 2 },
+    { from: 4, to: 0, planned: true }
   ],
   critique: {
     name: 'Working with AI',

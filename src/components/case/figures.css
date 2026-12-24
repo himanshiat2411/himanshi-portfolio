@@ -126,8 +126,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.cs-notes > li,
-.cs-loops li {
+.cs-notes > li {
   display: flex;
   gap: 12px;
 }
@@ -139,8 +138,7 @@
   letter-spacing: 0;
 }
 
-.cs-notes p,
-.cs-loops p {
+.cs-notes p {
   padding-top: 2px;
   color: var(--cs-ink);
   line-height: 28px;
@@ -165,96 +163,64 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* ---------- Small drawings ---------- */
-.cs-drawing {
-  display: block;
-  width: 100%;
-  overflow: visible;
-  fill: none;
-  stroke: var(--cs-mid);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.cs-drawing .d-faint {
-  stroke: var(--cs-fill);
-  stroke-width: 1.5;
-}
-
-.cs-drawing .d-sheet {
-  fill: var(--cs-raised);
-}
-
-.cs-drawing .d-open {
-  fill: var(--cs-raised);
-  stroke: var(--cs-accent);
-}
-
-.cs-drawing .d-line {
-  stroke: var(--cs-accent);
-}
-
-.cs-drawing .d-full {
-  fill: var(--cs-accent);
-  stroke: none;
-}
-
-.cs-drawing text {
-  fill: var(--cs-bg);
-  stroke: none;
-  font-size: 12px;
-  font-weight: 500;
-  text-anchor: middle;
-}
-
-.cs-drawing .d-dark {
-  fill: var(--cs-ink);
-}
-
-.cs-drawn > ul {
+/* ---------- Things side by side ---------- */
+.cs-points > ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 56px;
+  gap: 16px;
 }
 
-.cs-drawn > ul[data-count='4'] {
+.cs-points > ul[data-count='4'] {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px;
 }
 
-.cs-drawn li :is(h3, h4) {
-  margin-top: 24px;
+.cs-points li {
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--cs-raised);
+}
+
+.cs-points li :is(h3, h4) {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+
+.cs-points li p {
+  margin-top: 8px;
+}
+
+.cs-points li .cs-small + p {
+  margin-top: 12px;
 }
 
 /* What a person needs, under what they do. */
-.cs-drawn .cs-need {
-  margin-top: 8px;
+.cs-points .cs-need {
   color: var(--cs-ink);
   line-height: 1.45;
 }
 
 /* Three lines that end in one place. */
-.cs-drawn-to > svg {
+.cs-points-to > svg {
   display: block;
   width: 100%;
   height: 56px;
-  margin-top: 24px;
+  margin-top: 16px;
   overflow: visible;
 }
 
-.cs-drawn-to path {
+.cs-points-to path {
   fill: none;
   stroke: var(--cs-mid);
   stroke-width: 2px;
   vector-effect: non-scaling-stroke;
 }
 
-.cs-drawn-to > .cs-to {
+.cs-points-to > .cs-to {
   display: none;
 }
 
-.cs-drawn-to > p {
+.cs-points-to > p {
   width: fit-content;
   margin: 0 auto;
   padding: 12px 24px;
@@ -262,9 +228,7 @@
   background: var(--cs-dark);
   color: var(--cs-on-dark);
   font-size: 18px;
-  font-weight: 500;
-  line-height: 28px;
-  text-align: center;
+  line-height: 1;
 }
 
 /* ---------- Things in order ---------- */
@@ -339,38 +303,23 @@
   z-index: 1;
   box-sizing: border-box;
   height: var(--high);
-  margin: 0 calc(100% / var(--of) - var(--mid) - 2px - var(--b)) 6px calc(var(--mid) + var(--a));
+  margin: 0 calc(100% / var(--of) - var(--mid) - 2px) 6px var(--mid);
   border: 2px solid var(--cs-trace, var(--cs-ring));
   border-bottom: 0;
   border-radius: 16px 16px 0 0;
-}
-
-.cs-arc[data-planned] {
-  border-style: dashed;
 }
 
 /* Its arrowhead. */
 .cs-arc::after {
   content: '';
   position: absolute;
+  right: -6px;
   bottom: 0;
-  left: -6px;
   width: 8px;
   height: 8px;
   border: solid var(--cs-trace, var(--cs-ring));
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
-}
-
-.cs-arc[data-way='on']::after {
-  right: -6px;
-  left: auto;
-}
-
-.cs-arc > .cs-pin {
-  position: absolute;
-  top: -17px;
-  left: calc(var(--pin) * 100% - 16px);
 }
 
 /* Why people can skip a step, above the line that goes past it. */
@@ -388,45 +337,8 @@
   padding-top: 64px;
 }
 
-/* The stages of a project are plain dots, because the loops above them carry the numbers. */
-.cs-process {
-  --mid: 7px;
-}
-
 .cs-steps {
   --mid: 15px;
-}
-
-.cs-process li::before {
-  content: '';
-  display: block;
-  width: var(--node);
-  height: 16px;
-  border-radius: 8px;
-  background: var(--cs-accent);
-}
-
-.cs-process .cs-row li::after {
-  top: 7px;
-  left: var(--node);
-  width: calc(100% - var(--node));
-}
-
-.cs-process .cs-loops li::before {
-  content: none;
-}
-
-.cs-loops {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 32px;
-  margin-top: 40px;
-  padding-top: 32px;
-  border-top: 1px solid var(--cs-line);
-}
-
-.cs-loops:not(:has(> :nth-child(3))) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* The same job done two ways. */
@@ -551,20 +463,6 @@
   margin-top: 32px;
   padding-top: 32px;
   border-top: 1px solid var(--cs-line);
-}
-
-.cs-way {
-  width: 112px;
-  height: 72px;
-  fill: none;
-  stroke: var(--cs-accent);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.cs-way circle {
-  fill: var(--cs-accent);
 }
 
 .cs-watch h4 {
@@ -879,11 +777,6 @@
   gap: 12px;
   align-items: center;
   margin-bottom: 12px;
-}
-
-.cs-from .cs-drawing {
-  flex: none;
-  width: 48px;
 }
 
 .cs-from p {
@@ -1214,20 +1107,18 @@ li:not(:last-child) > .cs-version::after {
 
 /* ---------- Smaller windows ---------- */
 @media (max-width: 860px) {
-  /* The count goes under the name, beside the drawing. */
-  .cs-from:has(.cs-drawing) {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 0 12px;
+  .cs-points > ul:is(*, [data-count]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .cs-from:has(.cs-drawing) > .cs-drawing {
-    grid-row: span 2;
+  .cs-points > ul[data-count='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .cs-from:has(.cs-drawing) p {
-    margin-left: 0;
+  .cs-points li {
+    padding: 20px;
   }
+
 
   .cs-notes:is(*, [data-count]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1258,11 +1149,6 @@ li:not(:last-child) > .cs-version::after {
 
   .cs-row li {
     padding-right: 12px;
-  }
-
-  .cs-loops {
-    margin-top: 32px;
-    padding-top: 24px;
   }
 
   .cs-watch > div {
@@ -1301,17 +1187,32 @@ li:not(:last-child) > .cs-version::after {
 }
 
 @media (max-width: 720px) {
+  .cs-points > ul:is(*, [data-count]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .cs-points li :is(h3, h4) {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0;
+  }
+
+  .cs-points li p:is(*, .cs-small + p) {
+    margin-top: 4px;
+  }
+
+  .cs-points-to > svg {
+    display: none;
+  }
+
+  .cs-points-to > .cs-to {
+    display: grid;
+    margin: 12px 0;
+  }
+
   .cs-figure {
     padding: 24px;
-  }
-
-  .cs-drawn > ul {
-    gap: 32px;
-  }
-
-  .cs-drawn > ul[data-count='4'] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
   }
 
   .cs-asking li {
@@ -1319,10 +1220,6 @@ li:not(:last-child) > .cs-version::after {
     padding: 20px;
     font-size: 18px;
     letter-spacing: 0;
-  }
-
-  .cs-drawn li :is(h3, h4) {
-    margin-top: 16px;
   }
 
   .cs-steps[data-skip] {
@@ -1346,11 +1243,6 @@ li:not(:last-child) > .cs-version::after {
 
   .cs-headcount {
     gap: 20px 40px;
-  }
-
-  .cs-loops:is(*, :not(:has(> :nth-child(3)))) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
   }
 
   .cs-marks {
@@ -1481,34 +1373,8 @@ li:not(:last-child) > .cs-version::after {
     display: none;
   }
 
-  /* Each drawing beside its words, so all three fit one screen. */
-  .cs-drawn > ul:is(*, [data-count]) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
   .cs-asking {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .cs-drawn li {
-    display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    gap: 20px;
-    align-items: center;
-  }
-
-  .cs-drawn li :is(h3, h4) {
-    margin-top: 0;
-  }
-
-  .cs-drawn-to > svg {
-    display: none;
-  }
-
-  .cs-drawn-to > .cs-to {
-    display: grid;
-    margin: 16px 0;
   }
 
   .cs-to .cs-sign {
@@ -1584,24 +1450,6 @@ li:not(:last-child) > .cs-version::after {
     left: 15px;
     width: 2px;
     height: auto;
-  }
-
-  .cs-process .cs-row li {
-    padding-left: 32px;
-  }
-
-  .cs-process .cs-row li::before {
-    position: absolute;
-    top: 8px;
-    left: 0;
-    width: 16px;
-  }
-
-  .cs-process .cs-row li:not(:last-child)::after {
-    top: 24px;
-    bottom: -8px;
-    left: 7px;
-    width: 2px;
   }
 
   .cs-steps li > .cs-only-phone {
@@ -1699,8 +1547,8 @@ li:not(:last-child) > .cs-version::after {
 
   .cs-watch > div {
     grid-template-rows: none;
-    grid-template-columns: 56px minmax(0, 1fr);
-    row-gap: 20px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
     column-gap: 16px;
     align-items: center;
   }
@@ -1708,12 +1556,6 @@ li:not(:last-child) > .cs-version::after {
   .cs-watch > div + div {
     margin-top: 24px;
     padding-top: 24px;
-  }
-
-  .cs-way {
-    width: 56px;
-    height: 36px;
-    stroke-width: 4;
   }
 
   .cs-watch h4 {

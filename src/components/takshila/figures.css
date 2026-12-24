@@ -1,0 +1,1912 @@
+/* The figures only the Takshila case study has. The ones it shares are in ../case/figures.css. */
+
+/* ---------- Product ---------- */
+.tl-people {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 64px;
+}
+
+.tl-people li > span {
+  position: relative;
+  display: block;
+}
+
+.tl-people img {
+  width: 100%;
+  aspect-ratio: 44 / 41;
+  object-fit: cover;
+}
+
+.tl-people .cs-to {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 64px;
+}
+
+.tl-people h4 {
+  margin-top: 16px;
+}
+
+/* The Design Studio is what the story is about, so it gets the full width. */
+.tl-screens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+.tl-screens img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px var(--cs-line);
+}
+
+.tl-screens h4 {
+  margin-top: 16px;
+}
+
+/* ---------- Research ---------- */
+.tl-methods {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  color: var(--cs-ink);
+}
+
+.tl-methods li {
+  display: grid;
+  gap: 4px;
+}
+
+.tl-methods strong {
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+}
+
+.tl-unknowns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tl-unknowns li {
+  padding: 24px;
+  border: 2px dashed var(--cs-mid);
+  border-radius: 16px;
+  color: var(--cs-ink);
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.tl-screener {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr);
+  gap: 40px;
+  color: var(--cs-ink);
+}
+
+.tl-screener h4 {
+  margin-bottom: 20px;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.tl-screener .cs-dots i {
+  width: 16px;
+  height: 16px;
+}
+
+.tl-screener > div:nth-of-type(2) li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.tl-screener > div:nth-of-type(2) li + li {
+  margin-top: 8px;
+}
+
+.tl-screener li .cs-sign {
+  color: var(--cs-accent);
+}
+
+.tl-screener > div:last-child li + li {
+  margin-top: 16px;
+}
+
+.tl-screener li .cs-dots {
+  margin-top: 8px;
+}
+
+.tl-income {
+  --names: 268px;
+
+  position: relative;
+  padding-top: 72px;
+}
+
+/* One line for every $50K, behind all the rows. */
+.tl-income > div {
+  position: absolute;
+  inset: 64px 40px 40px calc(40px + var(--names));
+  color: var(--cs-soft);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-income > div span {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: var(--cs-line);
+}
+
+.tl-income > div i {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  font-style: normal;
+  line-height: 24px;
+  transform: translateX(-50%);
+}
+
+.tl-income li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--names) minmax(0, 1fr);
+  align-items: center;
+  padding: 10px 0;
+}
+
+.tl-income h5 {
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+.tl-income li > div:last-child {
+  position: relative;
+  height: 40px;
+}
+
+.tl-income li span {
+  position: absolute;
+  inset-block: 0;
+  padding-left: 12px;
+  border-radius: 8px;
+  background: var(--cs-fill);
+  color: var(--cs-ink);
+  font-weight: 500;
+  line-height: 40px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* "And up": the bar runs off the end of the scale. */
+.tl-income li span[data-open] {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  background: linear-gradient(90deg, var(--cs-fill) 40%, transparent);
+}
+
+.tl-led {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  color: var(--cs-ink);
+}
+
+/* Paper notes with a folded corner. */
+.tl-stickies {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tl-stickies li {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 12px;
+  border-radius: 4px;
+  background: linear-gradient(-45deg, transparent 12px, var(--cs-fill) 12.5px);
+  color: var(--cs-ink);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.tl-stickies li::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 17px;
+  height: 17px;
+  background: linear-gradient(135deg, var(--cs-mid) 50%, transparent 50.5%);
+  border-top-left-radius: 4px;
+}
+
+/* Three arrows in a row for each job. */
+.tl-jobs {
+  --kinds: 136px;
+  --tip: 12px;
+}
+
+.tl-jobs > p,
+.tl-jobs li {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.tl-jobs > p {
+  margin-left: var(--kinds);
+  color: var(--cs-soft);
+  font-size: 16px;
+}
+
+.tl-jobs > p span + span {
+  padding-left: var(--tip);
+}
+
+.tl-jobs > div {
+  display: grid;
+  grid-template-columns: var(--kinds) minmax(0, 1fr);
+  margin-top: 12px;
+}
+
+.tl-jobs h4 {
+  align-self: center;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.tl-jobs li > span {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  box-sizing: border-box;
+  padding: 6px calc(var(--tip) + 8px) 6px calc(var(--tip) + 12px);
+  background: var(--cs-fill);
+  color: var(--cs-ink);
+  font-size: 17px;
+  line-height: 1.25;
+  clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%);
+}
+
+.tl-jobs li > span:first-child {
+  padding-left: 16px;
+  background: var(--cs-tint);
+  clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+}
+
+.tl-jobs li > span:last-child {
+  background: var(--cs-accent);
+  color: var(--cs-bg);
+}
+
+/* Blocks shaped like arrows: two push forward, two push back. */
+.tl-forces > p {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  color: var(--cs-ink);
+  font-size: 18px;
+}
+
+/* The line from one side to the other, with its arrowhead. */
+.tl-forces i {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--cs-mid);
+}
+
+.tl-forces i::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 1px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--cs-mid);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+.tl-forces ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tl-forces > p + ul {
+  margin-top: 16px;
+}
+
+.tl-forces li {
+  padding: 28px 64px 28px 32px;
+  background: var(--cs-tint);
+  clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 50%, calc(100% - 36px) 100%, 0 100%);
+}
+
+.tl-forces [data-way='back'] li {
+  padding: 28px 32px 28px 64px;
+  clip-path: polygon(36px 0, 100% 0, 100% 100%, 36px 100%, 0 50%);
+}
+
+.tl-forces h4 {
+  margin-bottom: 8px;
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.tl-forces li p {
+  color: var(--cs-ink);
+}
+
+.tl-forces li[data-focus] {
+  background: var(--cs-accent);
+}
+
+.tl-forces li[data-focus] :is(h4, p) {
+  color: var(--cs-bg);
+}
+
+/* ---------- Competitors ---------- */
+.tl-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.tl-tiers ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tl-tiers li li {
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: var(--cs-fill);
+  color: var(--cs-ink);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.tl-tiers > li:first-child li {
+  background: var(--cs-accent);
+  color: var(--cs-bg);
+}
+
+.tl-tiers > li:last-child li {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--cs-line);
+}
+
+.tl-score {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--cs-ink);
+}
+
+.tl-score .cs-dots {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.tl-score .cs-dots i {
+  width: 12px;
+  height: 12px;
+}
+
+.tl-report {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tl-report li {
+  grid-column: span 2;
+  padding: 20px 24px 24px;
+  border-radius: 16px;
+  background: var(--cs-raised);
+}
+
+/* The two that are words, not numbers. */
+.tl-report li:nth-child(n + 7) {
+  grid-column: span 3;
+}
+
+.tl-report h4 {
+  margin-bottom: 12px;
+  color: var(--cs-soft);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.tl-report strong {
+  display: block;
+  color: var(--cs-ink);
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+
+.tl-report .tl-score {
+  font-size: 18px;
+}
+
+.tl-report .tl-score .cs-dots {
+  gap: 6px;
+}
+
+.tl-report .tl-score .cs-dots i {
+  width: 24px;
+  height: 24px;
+}
+
+.tl-report p:not(.cs-small) {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--cs-ink);
+  font-size: 18px;
+}
+
+.tl-report .cs-sign {
+  color: var(--cs-accent);
+}
+
+.tl-track {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--cs-tint);
+}
+
+.tl-track i {
+  align-self: stretch;
+  border-radius: 4px;
+  background: var(--cs-mid);
+}
+
+.tl-report .tl-track {
+  height: 16px;
+  margin-top: 8px;
+}
+
+.tl-report .tl-track i {
+  background: var(--cs-accent);
+}
+
+.tl-feelings li {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+}
+
+.tl-feelings li + li {
+  margin-top: 20px;
+}
+
+.tl-feelings h4 {
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+.tl-feelings li .cs-small {
+  grid-row: 2;
+}
+
+.tl-feelings .tl-track {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+}
+
+.tl-feelings strong {
+  color: var(--cs-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-feelings li:last-child .tl-track i {
+  background: var(--cs-accent);
+}
+
+.tl-feelings li p:last-child {
+  grid-column: 2;
+  margin-top: 4px;
+  color: var(--cs-ink);
+  font-weight: 500;
+}
+
+.tl-feelings > p {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cs-line);
+}
+
+/* Two axes, and what falls where. */
+.tl-build {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-rows: auto 32px;
+  gap: 12px;
+}
+
+.tl-build ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tl-build li {
+  padding: 24px 28px 28px;
+  border-radius: 16px;
+  background: var(--cs-raised);
+  color: var(--cs-ink);
+}
+
+.tl-build li:nth-child(2) {
+  background: var(--cs-tint);
+}
+
+.tl-build h4 {
+  margin-bottom: 12px;
+}
+
+.tl-build li p + p {
+  margin-top: 4px;
+}
+
+.tl-build li[data-lead] {
+  background: var(--cs-accent);
+}
+
+.tl-build li[data-lead] :is(h4, p) {
+  color: var(--cs-bg);
+}
+
+.tl-build > p {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--cs-ink);
+  font-size: 16px;
+  line-height: 32px;
+}
+
+.tl-build > p span {
+  position: relative;
+  padding: 0 16px;
+  background: var(--cs-bg);
+}
+
+.tl-build > p:first-child span {
+  padding: 16px 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.tl-build > p:last-child {
+  grid-column: 2;
+}
+
+.tl-build > p::before,
+.tl-build > p::after {
+  content: '';
+  position: absolute;
+  background: var(--cs-mid);
+}
+
+.tl-build > p::before {
+  inset: 15px 0;
+}
+
+.tl-build > p:first-child::before {
+  inset: 0 15px;
+}
+
+/* The arrowheads. */
+.tl-build > p::after {
+  top: 11px;
+  right: 1px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--cs-mid);
+  border-width: 2px 2px 0 0;
+  background: none;
+  transform: rotate(45deg);
+}
+
+.tl-build > p:first-child::after {
+  top: 1px;
+  right: 11px;
+  transform: rotate(-45deg);
+}
+
+.tl-sheets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+
+.tl-sheets h4 {
+  margin-top: 12px;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+/* ---------- North Star ---------- */
+
+/* All three sit at one desk: the pictures share a bottom line, and so do their names. */
+.tl-prompters {
+  display: grid;
+  grid-template-columns: minmax(0, 288fr) minmax(0, 440fr) minmax(0, 288fr);
+  gap: 12px 32px;
+}
+
+.tl-prompters li {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+
+.tl-prompters img {
+  align-self: end;
+  width: 100%;
+}
+
+.tl-prompters .cs-tag {
+  display: inline-block;
+  margin-top: 8px;
+  background: var(--cs-accent);
+  color: var(--cs-bg);
+}
+
+.tl-ring {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: var(--cs-bg);
+}
+
+.tl-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+}
+
+.tl-ring[data-frame] img {
+  transform: scale(1.18);
+}
+
+.tl-guess {
+  color: var(--cs-ink);
+}
+
+.tl-guess ol {
+  display: grid;
+  grid-template-columns: 144px 208px minmax(0, 1fr);
+  margin-top: 24px;
+}
+
+.tl-guess li {
+  position: relative;
+  line-height: 24px;
+}
+
+.tl-guess li p {
+  margin-top: 12px;
+}
+
+.tl-guess li + li {
+  padding-left: 64px;
+}
+
+.tl-guess .cs-to {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 144px;
+}
+
+.tl-guess-rings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tl-guess-rings .tl-ring {
+  border-radius: 8px;
+}
+
+/* The one that isn't there. */
+.tl-guess li > .tl-guess-none {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 144px;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 12px;
+  border: 1.5px dashed var(--cs-mid);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.tl-guess li:last-child {
+  display: grid;
+  align-items: center;
+  height: 144px;
+}
+
+.tl-guess li:last-child p {
+  max-width: 320px;
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+/* Every picture stands on the same line, and so do the words under them. */
+.tl-options {
+  display: grid;
+  grid-template-columns: 104px 168px minmax(0, 1fr) 168px;
+  gap: 0 56px;
+}
+
+.tl-options li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}
+
+.tl-options h4 {
+  margin-top: 20px;
+}
+
+.tl-options li > div {
+  display: grid;
+  grid-template-columns: repeat(2, 80px);
+  gap: 8px;
+  align-self: end;
+  padding-bottom: 36px;
+}
+
+.tl-options [data-chosen] > div {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+}
+
+.tl-options .tl-ring {
+  background: var(--cs-raised);
+}
+
+/* The counts we turned down stay in the background. */
+.tl-options li:not([data-chosen]) .tl-ring {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+.tl-options figcaption {
+  margin-top: 8px;
+  color: var(--cs-ink);
+}
+
+/* What the ring on the feed points out. */
+.cs-ring > span {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 56px);
+  color: var(--cs-dark);
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.cs-ring > span::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1px);
+  right: calc(100% + 13px);
+  width: 40px;
+  height: 2px;
+  background: var(--cs-ring);
+}
+
+/* ---------- Festive season ---------- */
+
+/* Both pages and five close-ups of the new one, the first two beside the pages and the rest under them. */
+.tl-product {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+
+.tl-product > * {
+  display: contents;
+}
+
+.tl-product figure {
+  grid-row: 1 / span 2;
+}
+
+.tl-choices li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 16px 12px;
+}
+
+.tl-choices .cs-shot {
+  grid-column: 1 / -1;
+}
+
+.tl-choices h4 {
+  font-size: 18px;
+  line-height: 32px;
+  letter-spacing: 0;
+}
+
+.tl-clicks li {
+  display: grid;
+  grid-template-columns: 80px 224px minmax(0, 1fr);
+  gap: 16px 24px;
+  align-items: center;
+}
+
+.tl-clicks li + li {
+  margin-top: 32px;
+}
+
+.tl-clicks strong {
+  color: var(--cs-soft);
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.tl-clicks [data-after] strong {
+  color: var(--cs-ink);
+}
+
+.tl-clicks .cs-dots i {
+  width: 32px;
+  height: 32px;
+}
+
+.tl-clicks li:not([data-after]) i {
+  border-color: var(--cs-mid);
+}
+
+.tl-clicks li:not([data-after]) i[data-on] {
+  background: var(--cs-mid);
+}
+
+.tl-clicks [data-after] i {
+  border-color: var(--cs-accent);
+}
+
+/* One place for everything, then a place for each. */
+.tl-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 72px;
+}
+
+.tl-split > div {
+  position: relative;
+}
+
+.tl-split h4 {
+  margin-bottom: 12px;
+  color: var(--cs-soft);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.tl-split .cs-to {
+  position: absolute;
+  top: 36px;
+  right: 100%;
+  bottom: 0;
+  width: 72px;
+}
+
+.tl-split ul {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 8px;
+}
+
+.tl-split li {
+  min-height: 120px;
+  padding: 20px 24px 24px;
+  border-radius: 12px;
+  background: var(--cs-tint);
+  color: var(--cs-ink);
+}
+
+.tl-split h5 {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+
+.tl-split li p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tl-split li p span {
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--cs-raised);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.tl-split [data-fresh] {
+  background: var(--cs-accent);
+}
+
+.tl-split [data-fresh] h5 {
+  color: var(--cs-bg);
+}
+
+/* ---------- Redesign ---------- */
+
+/* The new screen large, and the old one small beside its name. */
+.tl-redesigns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 24px;
+}
+
+.tl-redesigns > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 176px;
+  gap: 20px 24px;
+  align-content: start;
+}
+
+.tl-redesigns > li > :is(.cs-shot, div:last-child) {
+  grid-column: 1 / -1;
+}
+
+.tl-redesigns h4 + p {
+  margin-top: 4px;
+}
+
+.tl-redesigns figcaption {
+  margin-bottom: 8px;
+}
+
+.tl-redesigns figure .cs-shot {
+  border-radius: 10px;
+}
+
+.tl-gaps > ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.tl-gaps h4 {
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.tl-gaps dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.tl-gaps dl > div {
+  display: grid;
+  gap: 8px;
+}
+
+.tl-gaps dd {
+  display: grid;
+  place-items: center;
+  height: 104px;
+  border-radius: 12px;
+  background: var(--cs-bg);
+  color: var(--cs-ink);
+  font-size: 40px;
+}
+
+.tl-gaps dl > div + div dd {
+  background: var(--cs-tint);
+}
+
+.tl-gaps [data-gap='font-designed'] {
+  font-family: Georgia, serif;
+}
+
+.tl-gaps [data-gap='font-built'] {
+  font-family: Arial, sans-serif;
+}
+
+/* A step of the order journey. */
+.tl-gaps dd .cs-sign {
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--cs-ring);
+  color: var(--cs-raised);
+}
+
+.tl-gaps [data-gap='colour-built'] .cs-sign {
+  background: #d9822b;
+}
+
+.tl-gaps [data-gap='size-built'] .cs-sign {
+  width: 60px;
+  height: 60px;
+}
+
+.tl-gaps > p {
+  margin-top: 16px;
+}
+
+/* What came out of it: the same three questions, every week. */
+.tl-gaps > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--cs-line);
+}
+
+.tl-gaps > div > .cs-sign {
+  width: 24px;
+  height: 24px;
+  color: var(--cs-accent);
+}
+
+.tl-gaps > div ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.tl-gaps > div li {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--cs-tint);
+  color: var(--cs-ink);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* ---------- Outcome ---------- */
+
+/* ---------- Iterations ---------- */
+.tl-tries {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+
+.tl-tries h4 {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.tl-tries [data-picked] .cs-shot {
+  outline: 3px solid var(--cs-accent);
+  outline-offset: 3px;
+}
+
+.tl-tries [data-picked] h4 {
+  font-weight: 500;
+}
+
+/* ---------- Wide windows ---------- */
+@media (min-width: 901px) {
+  /* The screening and the five buyers fit one screen. */
+  .tl-screener,
+  .tl-income {
+    padding-block: 32px;
+  }
+
+  .tl-screener h4 {
+    margin-bottom: 12px;
+  }
+
+  .tl-screener > div:nth-of-type(2) li + li {
+    margin-top: 4px;
+  }
+
+  .tl-screener > div:last-child li + li {
+    margin-top: 12px;
+  }
+
+  .tl-income {
+    --names: 344px;
+
+    padding-top: 64px;
+  }
+
+  .tl-income > div {
+    inset-block: 56px 32px;
+  }
+
+  .tl-income li {
+    padding-block: 4px;
+  }
+
+  .tl-income li > div:first-child {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  .tl-income li > div:first-child > * {
+    text-wrap: nowrap;
+  }
+
+  .tl-screener + .cs-sub {
+    margin-top: 40px;
+  }
+}
+
+/* ---------- Smaller windows ---------- */
+@media (max-width: 1040px) {
+  .tl-options {
+    column-gap: 32px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .tl-income {
+    --names: 296px;
+  }
+
+  .tl-stickies {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .tl-screener {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .tl-income {
+    --names: 196px;
+  }
+
+  .tl-redesigns {
+    gap: 48px 16px;
+  }
+
+  .tl-redesigns > li {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    gap: 16px;
+  }
+
+  /* The two pages first, then three small close-ups above two wide ones. */
+  .tl-product {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .tl-product figure {
+    grid-row: auto;
+    grid-column: span 3;
+  }
+
+  .tl-choices li {
+    grid-column: span 2;
+  }
+
+  .tl-choices li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 860px) {
+  .tl-people {
+    gap: 40px;
+  }
+
+  .tl-people .cs-to {
+    width: 40px;
+  }
+
+  .tl-jobs {
+    --kinds: 0px;
+  }
+
+  .tl-jobs > div {
+    display: block;
+  }
+
+  .tl-jobs h4 {
+    padding: 0 0 8px;
+  }
+
+  .tl-jobs li > span {
+    font-size: 16px;
+  }
+
+  .tl-tiers {
+    gap: 16px;
+  }
+
+  .tl-tiers li li {
+    padding: 12px 16px;
+    font-size: 17px;
+  }
+
+  .tl-feelings li {
+    grid-template-columns: 184px minmax(0, 1fr);
+  }
+
+  .tl-sheets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tl-prompters {
+    gap: 12px 16px;
+  }
+
+  .tl-options {
+    grid-template-columns: 100px 112px minmax(0, 1fr) 112px;
+    column-gap: 20px;
+  }
+
+  .tl-options li > div {
+    grid-template-columns: repeat(2, 52px);
+  }
+
+  .tl-options [data-chosen] > div {
+    gap: 8px;
+  }
+
+  .tl-guess ol {
+    grid-template-columns: 112px 160px minmax(0, 1fr);
+  }
+
+  .tl-guess li + li {
+    padding-left: 48px;
+  }
+
+  .tl-guess .cs-to {
+    width: 48px;
+    height: 112px;
+  }
+
+  .tl-guess li > .tl-guess-none {
+    width: 112px;
+    padding: 8px;
+  }
+
+  .tl-guess li:last-child {
+    height: 112px;
+  }
+
+  .tl-guess li:last-child p {
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .tl-product {
+    gap: 32px 16px;
+  }
+
+  .tl-choices li {
+    gap: 12px 8px;
+  }
+
+  .tl-choices .cs-pin {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+
+  .tl-choices h4 {
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  .tl-clicks li {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 4px 16px;
+  }
+
+  .tl-clicks .cs-dots {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+
+  .tl-split {
+    gap: 48px;
+  }
+
+  .tl-split .cs-to {
+    width: 48px;
+  }
+
+  .tl-split li {
+    padding: 16px 16px 20px;
+  }
+
+  .tl-split li p span {
+    padding: 4px 8px;
+  }
+
+  .tl-gaps > ul {
+    gap: 20px;
+  }
+
+  .tl-gaps dl {
+    gap: 8px;
+  }
+
+  .tl-gaps dd {
+    height: 80px;
+    font-size: 32px;
+  }
+
+  .tl-gaps dd .cs-sign {
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+  }
+
+  .tl-gaps [data-gap='size-built'] .cs-sign {
+    width: 48px;
+    height: 48px;
+  }
+
+  .tl-gaps > div {
+    gap: 16px 12px;
+  }
+
+  .tl-gaps > div h4 {
+    flex: 1;
+  }
+
+  .tl-gaps > div ul {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .tl-tries {
+    gap: 24px 12px;
+  }
+
+  .tl-tries h4 {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .tl-methods {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tl-guess li > .tl-guess-none {
+    grid-column: 1;
+    width: 96px;
+    padding: 4px;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .tl-options figcaption {
+    font-size: 14px;
+  }
+
+  .cs-ring > span {
+    left: calc(100% + 36px);
+    font-size: 14px;
+  }
+
+  .cs-ring > span::before {
+    right: calc(100% + 9px);
+    width: 24px;
+  }
+
+  .tl-unknowns {
+    gap: 12px;
+  }
+
+  .tl-unknowns li {
+    padding: 20px;
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+
+  .tl-screener {
+    grid-template-columns: minmax(0, 5fr) 24px minmax(0, 6fr) 24px minmax(0, 5fr);
+    gap: 12px;
+  }
+
+  .tl-screener h4 {
+    font-size: 17px;
+  }
+
+  .tl-screener .cs-dots i {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Nine people in one line. */
+  .tl-screener li .cs-dots {
+    gap: 4px;
+  }
+
+  .tl-screener li .cs-dots i {
+    width: 12px;
+    height: 12px;
+  }
+
+  .tl-screener > div:nth-of-type(2) li {
+    gap: 8px;
+    font-size: 16px;
+  }
+
+  .tl-income {
+    --names: 176px;
+
+    padding-top: 56px;
+  }
+
+  .tl-income > div {
+    inset: 48px 24px 24px calc(24px + var(--names));
+    font-size: 14px;
+  }
+
+  .tl-income h5 {
+    font-size: 17px;
+  }
+
+  .tl-income li span {
+    padding-left: 8px;
+    font-size: 16px;
+  }
+
+  .tl-forces li {
+    padding: 20px 40px 20px 20px;
+    clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%);
+  }
+
+  .tl-forces [data-way='back'] li {
+    padding: 20px 16px 20px 44px;
+    clip-path: polygon(28px 0, 100% 0, 100% 100%, 28px 100%, 0 50%);
+  }
+
+  .tl-forces h4 {
+    margin-bottom: 4px;
+    font-size: 20px;
+  }
+
+  .tl-forces li p {
+    font-size: 16px;
+  }
+
+  .tl-report li {
+    padding: 16px 20px 20px;
+  }
+
+  .tl-report strong {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .tl-report .tl-score {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .tl-report .tl-score .cs-dots i {
+    width: 18px;
+    height: 18px;
+  }
+
+  .tl-build li {
+    padding: 20px;
+  }
+}
+
+/* Any narrower and the three ring names run into each other. */
+@media (max-width: 640px) {
+  .tl-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .tl-options li {
+    display: block;
+  }
+
+  .tl-options li:not([data-chosen]) {
+    display: grid;
+    grid-row: auto;
+    grid-template-columns: 168px 1fr;
+    grid-template-rows: auto auto;
+    gap: 0 20px;
+    align-items: end;
+  }
+
+  .tl-options li:not([data-chosen]) > div {
+    grid-row: span 2;
+  }
+
+  .tl-options li:not([data-chosen]) .cs-small {
+    align-self: start;
+  }
+
+  .tl-options li > div {
+    grid-template-columns: repeat(2, 80px);
+    padding: 0;
+  }
+}
+
+/* Phones: one column. */
+@media (max-width: 560px) {
+  .tl-people {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .tl-people li {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 20px;
+    align-items: center;
+  }
+
+  .tl-people .cs-to {
+    display: none;
+  }
+
+  .tl-people h4 {
+    margin-top: 0;
+  }
+
+  .tl-screens,
+  .tl-unknowns,
+  .tl-tiers,
+  .tl-prompters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Beside its words, and the group we design for stays the largest. */
+  .tl-prompters {
+    gap: 24px;
+  }
+
+  .tl-prompters li {
+    grid-row: auto;
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 20px;
+    align-items: center;
+  }
+
+  .tl-prompters li:has(.cs-tag) {
+    grid-template-columns: minmax(0, 1fr) 166px;
+    gap: 16px;
+  }
+
+  .tl-unknowns li {
+    padding: 16px 20px;
+  }
+
+  .tl-screener {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .tl-screener h4 {
+    margin-bottom: 12px;
+  }
+
+  .tl-screener > .cs-to {
+    justify-items: start;
+  }
+
+  .tl-screener > div:nth-of-type(2) ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+  }
+
+  .tl-screener > div:nth-of-type(2) li + li {
+    margin-top: 0;
+  }
+
+  /* The names go above their bars, and the bars get the full width. */
+  .tl-income {
+    --names: 0px;
+  }
+
+  .tl-income > div {
+    inset-inline: 20px;
+  }
+
+  .tl-income li {
+    gap: 6px;
+    padding: 12px 0;
+  }
+
+  .tl-income li > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    align-items: baseline;
+    justify-self: start;
+    padding-right: 8px;
+    background: var(--cs-raised);
+  }
+
+  .tl-income li > div {
+    grid-column: 1 / -1;
+  }
+
+  .tl-income li span {
+    font-size: 14px;
+  }
+
+  .tl-led .cs-dots {
+    gap: 4px;
+  }
+
+  .tl-led .cs-dots i {
+    width: 18px;
+    height: 18px;
+  }
+
+  .tl-clicks .cs-dots {
+    gap: 5px;
+  }
+
+  .tl-clicks .cs-dots i {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tl-stickies {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tl-jobs {
+    --tip: 8px;
+  }
+
+  .tl-jobs > p,
+  .tl-jobs li {
+    grid-template-columns: minmax(0, 1.12fr) repeat(2, minmax(0, 1fr));
+    gap: 2px;
+  }
+
+  .tl-jobs > p {
+    font-size: 15px;
+  }
+
+  .tl-jobs li > span {
+    padding: 8px 10px 8px 14px;
+    font-size: 15px;
+  }
+
+  .tl-jobs li > span:first-child {
+    padding-inline: 8px 4px;
+  }
+
+  .tl-forces ul {
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .tl-forces li {
+    padding: 16px 28px 16px 12px;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%);
+  }
+
+  .tl-forces [data-way='back'] li {
+    padding: 16px 8px 16px 28px;
+    clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 50%);
+  }
+
+  .tl-forces li p {
+    line-height: 22px;
+  }
+
+  .tl-forces li p + p {
+    margin-top: 6px;
+  }
+
+  .tl-tiers {
+    gap: 24px;
+  }
+
+  .tl-tiers ul {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 12px;
+  }
+
+  .tl-report {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .tl-report li {
+    grid-column: auto;
+    padding: 16px;
+  }
+
+  .tl-report li:nth-child(n + 7) {
+    grid-column: 1 / -1;
+  }
+
+  .tl-feelings li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+
+  .tl-feelings li .cs-small {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .tl-feelings .tl-track {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    align-self: auto;
+    margin-top: 6px;
+  }
+
+  .tl-feelings li p:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .tl-build {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .tl-build > p {
+    line-height: 24px;
+  }
+
+  .tl-build > p:first-child::before {
+    inset: 0 11px;
+  }
+
+  .tl-build > p:first-child::after {
+    right: 7px;
+  }
+
+  .tl-build li {
+    padding: 16px 12px;
+  }
+
+  .tl-build li p {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .tl-build li p + p {
+    margin-top: 6px;
+  }
+
+  .tl-guess ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .tl-guess li {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 8px 16px;
+    align-items: center;
+  }
+
+  .tl-guess li + li {
+    padding: 0;
+  }
+
+  .tl-guess li p {
+    margin: 0;
+  }
+
+  .tl-guess .cs-to {
+    position: static;
+    grid-column: 1;
+    width: 96px;
+    height: 24px;
+  }
+
+  .tl-guess li:last-child {
+    height: auto;
+  }
+
+  .tl-guess li:last-child p {
+    grid-column: 1 / -1;
+  }
+
+  .tl-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tl-product {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+
+  .tl-product figure {
+    grid-column: auto;
+  }
+
+  .tl-choices li:is(*, :nth-child(n + 4)) {
+    grid-column: 1 / -1;
+  }
+
+  .tl-split {
+    gap: 56px;
+  }
+
+  .tl-split .cs-to {
+    top: -44px;
+    right: auto;
+    bottom: auto;
+    left: 0;
+    width: 24px;
+    height: 32px;
+  }
+
+  .tl-redesigns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .tl-gaps > ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .tl-tries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

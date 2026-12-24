@@ -1,337 +1,191 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-
-import CaseNav from '../components/LineSidebar/CaseNav';
-import BackToTop from '../components/BackToTop';
-import Rich from '../components/Rich';
-import SuccessMetrics from '../components/SuccessMetrics';
-import UiKit from '../components/UiKit';
-import CaseProcess from '../components/CaseProcess';
-import LiveApp from '../components/finworld/LiveApp';
-import Prototype from '../components/prototype/Prototype';
-import { FINWORLD } from '../content/prototypes';
-import FilmIntro from '../components/finworld/FilmIntro';
-import { ScreenViewerProvider, useOpenScreen } from '../components/takshila/basics';
-import { DECISIONS, FEATURES, INTRO, ISSUES, KIT, METRICS, REFLECTION, TASK, TEST, USERS } from '../content/finworld';
+import poster from '../assets/finworld/walkthrough-poster.webp';
 import walkthrough from '../assets/finworld/walkthrough.mp4';
-import coreIssues from '../assets/finworld/core-issues.webp';
-import walkthroughPoster from '../assets/finworld/walkthrough-poster.webp';
-import './Takshila.css';
-import './Sylus.css';
-import './GrubNGrab.css';
-import './Finworld.css';
-import './CaseLight.css';
+import { Ends, Kit, Points, Quotes, Screens, Steps, Trial, Versions, Watch } from '../components/case/figures';
+import { pictures } from '../components/case/images';
+import { Beat, Button, CasePage, Chapter, Columns, Decisions, Feature, Sub } from '../components/case/parts';
+import { Process } from '../components/case/Process';
+import { Shot } from '../components/case/Shot';
+import { Film } from '../components/case/video';
+import { Solves } from '../components/finworld/figures';
+import FilmIntro from '../components/finworld/FilmIntro';
+import Prototype from '../components/prototype/Prototype';
+import { CHAPTERS, DECISIONS, DESIGN, HERO, ITERATIONS, KIT, PROBLEM, PROCESS, REFLECTION, TASK, TESTING, TRY } from '../content/finworld';
+import { FINWORLD } from '../content/prototypes';
 
-// Finworld case study page (/work/finworld). Same layout as Sylus and Grub'n Grab: black, one narrow
-// column of real text, the screens as a slideshow, and each tool told as a decision tied to one of
-// the three problems. (GrubNGrab.css brings the shared "Solves" line and theme cards.)
-const SHOTS = import.meta.glob('../assets/finworld/screens/*.webp', { eager: true, import: 'default' });
-const shot = key => SHOTS[`../assets/finworld/screens/${key}.webp`];
+const pic = pictures('finworld');
+const screen = id => pic(`screens/${id}`);
 
-const NAV = [
-  { label: 'Overview', selector: '#fw-overview' },
-  { label: 'Process', selector: '#fw-process' },
-  { label: 'Problem', selector: '#fw-problem' },
-  { label: 'One task', selector: '#fw-task' },
-  ...FEATURES.map(f => ({ label: f.title, selector: `#${f.id}` })),
-  { label: 'UI kit', selector: '#fw-kit' },
-  { label: 'Testing', selector: '#fw-test' },
-  { label: 'Success metrics', selector: '#fw-metrics' },
-  { label: 'Reflection', selector: '#fw-reflect' }
-];
+// Every box below is a part of a picture, [x, y, width, height] in its own pixels.
 
-const NAV_THEME = { accent: '#ffffff', text: '#8b90a3', marker: '#26304d', panel: '#000000' };
-
-const Screen = ({ img, alt }) => {
-  const open = useOpenScreen();
-  const src = shot(img);
-  return (
-    <a
-      className="sy-screen"
-      href={src}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-haspopup="dialog"
-      onClick={e => {
-        e.preventDefault();
-        open({ src, alt, label: alt });
-      }}
-    >
-      <img src={src} alt={alt} loading="lazy" />
-    </a>
-  );
+// How each part shows its screens: spans and boxes by screen, and a pin for every note. See Screens in
+// components/case/figures.jsx.
+const LAYOUT = {
+  task: {
+    boxes: {
+      upload: [371, 218, 900, 500],
+      preview: [412, 868, 560, 311],
+      map: [385, 400, 840, 467],
+      dashboard: [1284, 496, 520, 289]
+    },
+    marks: { dashboard: [1384, 668, 332, 62] }
+  },
+  importing: { spans: { map: 6 } },
+  first: {
+    pairs: 'all',
+    pins: [
+      { on: 'upload', at: [1655, 548], near: [1300, 530, 400, 290] },
+      { on: 'upload', at: [1130, 1225], near: [1100, 1090, 620, 180] },
+      { on: 'preview', at: [372, 1070], near: [412, 972, 560, 218] }
+    ]
+  },
+  dashboard: {
+    spans: { dashboard: 6 },
+    pins: [
+      { on: 'dashboard', at: [845, 205], near: [440, 160, 620, 340] },
+      { on: 'dashboard', at: [400, 360], near: [80, 180, 340, 340] }
+    ]
+  },
+  model: {
+    spans: { model: 6 },
+    pins: [
+      { on: 'model', at: [386, 215], near: [92, 110, 300, 300] },
+      { on: 'model', at: [836, 776], near: [420, 740, 480, 220] }
+    ]
+  },
+  nova: {
+    spans: { upload: 2, model: 2, dashboard: 2 },
+    boxes: { upload: [1285, 285, 400, 400], model: [1398, 866, 386, 386], dashboard: [1352, 508, 408, 408] }
+  }
 };
 
-// A feature's screens, stepping on their own while in view; tabs let people pick one.
-const SLIDE_MS = 3600;
-
-const Switcher = ({ screens }) => {
-  const [i, setI] = useState(0);
-  const [inView, setInView] = useState(false);
-  const [held, setHeld] = useState(false);
-  const ref = useRef(null);
-  const n = screens.length;
-
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.4 });
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (n < 2 || !inView || held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const id = setInterval(() => setI(k => (k + 1) % n), SLIDE_MS);
-    return () => clearInterval(id);
-  }, [n, inView, held]);
-
-  const s = screens[i];
-  return (
-    <figure ref={ref} className="sy-switch" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
-      <Screen img={s.img} alt={s.alt} key={s.img} />
-      {n > 1 && (
-        <div className="sy-tabs" role="tablist" aria-label="Screens" style={{ marginTop: 10 }}>
-          {screens.map((t, k) => (
-            <button key={t.img} type="button" role="tab" aria-selected={k === i} onClick={() => setI(k)}>
-              {t.label}
-            </button>
-          ))}
-        </div>
-      )}
-      <figcaption>{s.alt}</figcaption>
-    </figure>
-  );
+// The ring around what changed in each version.
+const DASHBOARD = {
+  marks: {
+    'iterations/dashboard-1': [309, 402, 392, 355],
+    'iterations/dashboard-2': [304, 139, 1062, 283],
+    'iterations/dashboard-3': [83, 85, 229, 901],
+    'screens/dashboard': [10, 96, 60, 760]
+  }
+};
+const HOME = {
+  marks: {
+    'iterations/home-1': [30, 104, 230, 284],
+    'iterations/home-2': [318, 170, 1074, 96],
+    'screens/home': [22, 214, 286, 880]
+  }
 };
 
-const Decision = ({ d, solves }) => (
-  <div className="sy-decision">
-    <p className="gg-solves">
-      <span>Solves · {solves.theme}</span>
-      {solves.problem}
-    </p>
-    <p className="sy-decision-label">Decision</p>
-    <p className="sy-decision-hook">{d.hook}</p>
-    <dl>
-      <div>
-        <dt>Before</dt>
-        <dd><Rich text={d.before} /></dd>
-      </div>
-      <div>
-        <dt>Decision</dt>
-        <dd><Rich text={d.decision} /></dd>
-      </div>
-      <div>
-        <dt>Result</dt>
-        <dd><Rich text={d.result} /></dd>
-      </div>
-    </dl>
-  </div>
+// One part of the design: its screens, the problem it solves and the decision behind it. See Feature.
+const Part = ({ data, layout, split, after }) => (
+  <Feature data={data} solves={<Solves problem={PROBLEM.items.find(p => p.id === data.solves)} />} split={split} after={after}>
+    <Screens items={data.screens} notes={data.notes} pic={screen} layout={layout} />
+  </Feature>
 );
 
-const Finworld = ({ live = 'inline' }) => {
-  useEffect(() => {
-    const previous = document.title;
-    document.title = 'Finworld - Himanshi';
-    return () => {
-      document.title = previous;
-    };
-  }, []);
+// Finworld case study (/work/finworld).
+const Finworld = () => {
+  const { live, film } = TRY;
+  const { users } = PROBLEM;
+  const { dashboard, home } = ITERATIONS;
+  const { importing } = DESIGN;
+  const { metrics } = TESTING;
 
   return (
-    <ScreenViewerProvider>
-      <FilmIntro background="#ffffff" flatBands />
-      <CaseNav sections={NAV} theme={NAV_THEME} />
-      <div className="sy gg fw">
-        <article className="sy-page">
-          <header id="fw-overview">
-            <p className="sy-crumb">
-              <Link to="/#work">Work</Link> / Finworld
-            </p>
-            <h1>{INTRO.title}</h1>
-            <p className="sy-tags">
-              {INTRO.tags.map(t => (
-                <span key={t}>{t}</span>
-              ))}
-            </p>
-            <p className="sy-hook">{INTRO.hook}</p>
-            <dl className="sy-stats">
-              {INTRO.stats.map(st => (
-                <div key={st.label}>
-                  <dt>{st.value}</dt>
-                  <dd>{st.label}</dd>
-                </div>
-              ))}
-            </dl>
-            <figure className="sy-cover">
-              <Screen img="dashboard" alt="The Finworld dashboard: revenue, net profit and cash forecast, with Nova beside it" />
-            </figure>
-            <div className="sy-overview">
-              {INTRO.overview.map(o => (
-                <div key={o.label}>
-                  <h3>{o.label}</h3>
-                  <p>{o.text}</p>
-                </div>
-              ))}
-            </div>
-            {INTRO.paragraphs.map(p => (
-              <p key={p}><Rich text={p} /></p>
-            ))}
-            <section className="sy-glance" aria-label="Key decisions">
-              <h3>Key decisions</h3>
-              <div>
-                <p className="sy-glance-kind">Strategic</p>
-                <ul>
-                  {DECISIONS.strategic.map(d => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="sy-glance-kind">Micro</p>
-                <ul>
-                  {DECISIONS.micro.map(d => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-            <dl className="sy-facts">
-              {INTRO.facts.map(f => (
-                <div key={f.label}>
-                  <dt>{f.label}</dt>
-                  <dd>{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </header>
+    <CasePage
+      project="finworld"
+      hero={HERO}
+      chapters={CHAPTERS}
+      intro={<FilmIntro background="#ffffff" flatBands />}
+    >
+      <Chapter id="decisions" data={DECISIONS}>
+        <Decisions data={DECISIONS} />
+      </Chapter>
 
-          {/* Clickable prototype, right after the overview */}
-          <section id="fi-prototype" className="sy-feature">
-            <h2>Try the prototype</h2>
-            <p>Click through the real screens, the way a user would.</p>
-            <Prototype {...FINWORLD} device="laptop" title="Finworld prototype" />
-            <LiveApp variant={live} />
-          </section>
+      <Chapter id="try-it" data={TRY}>
+        <Beat data={TRY.first}>
+          <Prototype {...FINWORLD} device="laptop" title={TRY.title} />
+        </Beat>
 
-          <CaseProcess
-            id="fw-process"
-            title="How I went into it"
-            intro="A 55-hour solo sprint with no real users to test with. So the loops ran against my two users on paper, and the next one is planned with real analysts."
-            stages={[
-              { k: 'Problems', d: 'Three problems with financial models: clarity, learning, teamwork' },
-              { k: 'Users', d: 'Riya the Explorer and Aryan the Builder, with opposite needs' },
-              { k: 'One task', d: 'Will the company’s cash last 6 months? Start to end' },
-              { k: 'Design', d: 'Import, dashboard, model builder and Nova, the AI helper' },
-              { k: 'Test plan', d: '5 junior and 3 senior analysts, one task under 3 minutes' }
-            ]}
-            loops={[
-              { from: 'Design', to: 'Users', text: 'Every screen went back to Riya and Aryan: does a beginner see the answer, and does an expert keep control?' },
-              { from: 'Test plan', to: 'Problems', text: 'Next loop: check the three problems with 3 real analysts, then test import with real, messy files.' }
-            ]}
-          />
+        <Beat data={live}>
+          <Shot {...pic('live')} alt={live.alt} />
+          <Steps items={live.steps} />
+          <Button to={live.link.to}>{live.link.label}</Button>
+        </Beat>
 
-          <section id="fw-problem" className="sy-feature">
-            <h2>{ISSUES.title}</h2>
-            <figure className="fw-issues-img">
-              <img src={coreIssues} alt="3 core issues with current financial models: lack of clarity, poor collaboration and a steep learning curve" loading="lazy" />
-            </figure>
-            <ul className="gg-insights fw-issues">
-              {ISSUES.items.map(it => (
-                <li key={it.theme}>
-                  <p className="gg-theme">{it.theme}</p>
-                  <p><Rich text={it.text} /></p>
-                </li>
-              ))}
-            </ul>
+        <Beat data={film}>
+          <Film src={walkthrough} poster={poster} width={1440} height={1024} label={film.label} />
+        </Beat>
+      </Chapter>
 
-            <h3>{USERS.title}</h3>
-            <ul className="gg-insights">
-              {USERS.items.map(u => (
-                <li key={u.name}>
-                  <p className="gg-quote">{u.name}</p>
-                  <p className="fw-role">{u.role}</p>
-                  <p>{u.thinks}</p>
-                  <p>Needs: {u.needs}</p>
-                </li>
-              ))}
-            </ul>
+      <Chapter id="problem" data={PROBLEM}>
+        <Beat data={PROBLEM.first}>
+          <Points items={PROBLEM.items} />
+        </Beat>
 
-            <figure className="sy-video">
-              <video src={walkthrough} poster={walkthroughPoster} controls playsInline preload="metadata" aria-label="Narrated walkthrough of Finworld" />
-              <figcaption>A narrated walkthrough of the project.</figcaption>
-            </figure>
-          </section>
+        <Beat data={users}>
+          <Ends ends={users.ends} middle={users.middle} pairs={users.pairs} />
+        </Beat>
+      </Chapter>
 
-          <section id="fw-task" className="sy-feature">
-            <h2>{TASK.title}</h2>
-            <p className="fw-question">{TASK.question}</p>
-            <ol className="fw-steps">
-              {TASK.steps.map(s => (
-                <li key={s.label}>
-                  <span>{s.label}</span>
-                  {s.text}
-                </li>
-              ))}
-            </ol>
-          </section>
+      <Chapter id="one-task" data={TASK}>
+        <Quotes items={[TASK.question]} />
+        <Screens items={TASK.steps} pic={screen} layout={LAYOUT.task} steps />
+      </Chapter>
 
-          {FEATURES.map(f => (
-            <section key={f.id} id={f.id} className="sy-feature">
-              <h2>{f.title}</h2>
-              <p><Rich text={f.what} /></p>
-              <Switcher screens={f.screens} />
-              <Decision d={f.decision} solves={f.solves} />
-              {f.micro?.length > 0 && (
-                <>
-                  <h3>Smaller decisions</h3>
-                  <ul className="sy-micro">
-                    {f.micro.map(m => (
-                      <li key={m}>{m}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </section>
-          ))}
+      <Chapter id="process" data={PROCESS}>
+        <Process stages={PROCESS.stages} loops={PROCESS.loops} />
+      </Chapter>
 
-          <UiKit id="fw-kit" className="sy-feature" kit={KIT} />
+      <Chapter id="design" data={DESIGN}>
+        <Part
+          data={importing}
+          layout={LAYOUT.importing}
+          split
+          after={
+            <Sub heading={importing.first.heading}>
+              <Screens
+                items={importing.first.screens}
+                notes={importing.first.notes}
+                pic={screen}
+                layout={LAYOUT.first}
+                beside="2fr 1fr"
+              />
+            </Sub>
+          }
+        />
+        <Part data={DESIGN.dashboard} layout={LAYOUT.dashboard} split />
+        <Part data={DESIGN.model} layout={LAYOUT.model} split />
+        <Part data={DESIGN.nova} layout={LAYOUT.nova} />
+      </Chapter>
 
-          <section id="fw-test" className="sy-feature">
-            <h2>{TEST.title}</h2>
-            <p><Rich text={TEST.text} /></p>
-            <ul className="sy-micro">
-              {TEST.tasks.map(t => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </section>
+      <Chapter id="iterations" data={ITERATIONS}>
+        <Beat data={dashboard}>
+          <Versions items={dashboard.items} pic={pic} last={dashboard.last} {...DASHBOARD} />
+        </Beat>
 
-          <SuccessMetrics id="fw-metrics" className="sy-feature" intro={METRICS.intro} items={METRICS.items} />
+        <Beat data={home}>
+          <Versions items={home.items} pic={pic} last={home.last} {...HOME} />
+        </Beat>
+      </Chapter>
 
-          <section id="fw-reflect" className="sy-feature">
-            <h2>{REFLECTION.title}</h2>
-            <div className="sy-glance fw-reflect">
-              <div>
-                <p className="sy-glance-kind">What went well</p>
-                <ul>
-                  {REFLECTION.well.map(t => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="sy-glance-kind">What I’d do differently</p>
-                <ul>
-                  {REFLECTION.differently.map(t => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </section>
-          <BackToTop />
-        </article>
-      </div>
-    </ScreenViewerProvider>
+      <Chapter id="ui-kit" data={KIT}>
+        <Kit kit={KIT} pic={pic} density={1.25} />
+      </Chapter>
+
+      <Chapter id="testing" data={TESTING}>
+        <Beat data={TESTING.first}>
+          <Trial who={TESTING.who} goals={TESTING.goals} />
+        </Beat>
+
+        <Beat data={metrics}>
+          <Watch items={metrics.items} />
+        </Beat>
+      </Chapter>
+
+      <Chapter id="looking-back" data={REFLECTION}>
+        <Columns items={REFLECTION.columns} />
+      </Chapter>
+    </CasePage>
   );
 };
 
