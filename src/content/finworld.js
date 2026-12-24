@@ -3,6 +3,9 @@
 // problem it solves. Screens are keys into src/assets/finworld/screens.
 
 export const INTRO = {
+  title: 'Finworld, a financial modeling tool for beginners and experts',
+  tags: ['Design assignment', 'FinTech', 'Web app'],
+  hook: 'Turn a spreadsheet into answers, without writing a formula.',
   stats: [
     { value: '55 hrs', label: 'solo design sprint' },
     { value: '4 tools', label: 'dashboard, model, import, AI' },
@@ -17,6 +20,11 @@ export const INTRO = {
   paragraphs: [
     'Finworld helps analysts build financial models and read them as clear charts, **without getting lost in spreadsheet formulas**.',
     'It was a **55-hour design assignment** for a financial platform. I worked alone, with no real company data and no users to test with.'
+  ],
+  facts: [
+    { label: 'Role', value: 'Solo product designer' },
+    { label: 'Timeline', value: '55 hours' },
+    { label: 'Type', value: 'Design assignment' }
   ]
 };
 

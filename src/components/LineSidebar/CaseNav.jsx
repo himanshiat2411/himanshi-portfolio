@@ -14,19 +14,16 @@ const CaseNav = ({ sections, theme }) => {
   const pending = useRef(null);
   const navRef = useRef(null);
 
-  // Keep the menu above the footer: once the footer would reach it, push it up with the page. It waits
-  // while the light opening is beside it, because its headline and summary are there.
+  // Keep the menu above the footer: once the footer would reach it, push it up with the page.
   useEffect(() => {
     const nav = navRef.current;
     const footer = document.querySelector('footer');
-    const opening = document.querySelector('.cs-top');
     if (!nav || !footer) return undefined;
     const place = () => {
       const half = nav.offsetHeight / 2;
       const bottom = window.innerHeight / 2 + half;
       const limit = footer.getBoundingClientRect().top - 32;
       const lift = Math.min(0, limit - bottom);
-      if (opening) nav.toggleAttribute('data-waiting', opening.getBoundingClientRect().bottom > window.innerHeight / 2 - half + lift);
       nav.style.transform = `translateY(calc(-50% + ${lift}px))`;
     };
     place();

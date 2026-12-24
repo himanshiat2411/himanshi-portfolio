@@ -1,6 +1,17 @@
 // All copy for the Takshila case study (/work/takshila). Edit text here; layout lives in
 // src/pages/Takshila.jsx and src/components/takshila/.
 
+export const HERO = {
+  headline: 'Cut checkout from 10–12 clicks to 5–6,',
+  headlineEmphasis: 'and designed an AI that asks before it creates.',
+  intro:
+    'Takshila is an AI-powered jewelry marketplace: you **design your own piece with AI**, and a skilled artisan makes it by hand. I **led JTBD research**, redesigned the core screens for the US festive season, and defined the PRD, flows and IA for Project North Star, the next version of Takshila.',
+  meta: [
+    { label: 'My role', value: 'Product Design Intern' },
+    { label: 'Timeline', value: '6 Months' }
+  ]
+};
+
 export const CONTEXT = {
   label: 'Context',
   heading: 'A new kind of marketplace, with three kinds of people',

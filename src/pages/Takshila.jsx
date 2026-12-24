@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 import beforeCommunity from '../assets/takshila/before-community.webp';
 import beforeEdit from '../assets/takshila/before-edit.webp';
 import beforeOrders from '../assets/takshila/before-orders.webp';
 import beforeProfile from '../assets/takshila/before-profile.webp';
 import beforeTracking from '../assets/takshila/before-tracking.webp';
+import heroChain from '../assets/takshila/hero-chain.webp';
 import interviewAmanda from '../assets/takshila/interview-amanda.webp';
 import knowCommunity from '../assets/takshila/know-community.webp';
 import knowProfile from '../assets/takshila/know-profile.webp';
@@ -14,6 +16,7 @@ import interviewJessica from '../assets/takshila/interview-jessica.webp';
 import logoMask from '../assets/takshila/logo-mask.png';
 import screenCommunity from '../assets/takshila/screen-community.webp';
 import screenEditProduct from '../assets/takshila/screen-edit-product.webp';
+import screenMaterial from '../assets/takshila/screen-material.webp';
 import screenMyActivity from '../assets/takshila/screen-my-activity.webp';
 import screenOrderTracking from '../assets/takshila/screen-order-tracking.webp';
 import productPageNew from '../assets/takshila/product-page-new.webp';
@@ -25,7 +28,6 @@ import teamCall from '../assets/takshila/goodbye-call.webp';
 import userArtisan from '../assets/takshila/user-artisan.webp';
 import userCustomer from '../assets/takshila/user-customer.webp';
 import userDesigner from '../assets/takshila/user-designer.webp';
-import CaseOpening from '../components/case/CaseOpening';
 import CompetitorMap from '../components/CompetitorMap';
 import { CompetitorMethod, InterviewNotes, ProcessOverview, Recruiting, ResearchPlan, SecondaryResearch, Synthesis } from '../components/takshila/Research';
 import BackToTop from '../components/BackToTop';
@@ -41,7 +43,7 @@ import takshilaFilm from '../assets/takshila/film/intro.mp4';
 import takshilaFilmPortrait from '../assets/takshila/film/intro-portrait.mp4';
 import { ChoiceRow, CompareStack, DecisionBlock, InsightCard, PhaseCards } from '../components/takshila/cards';
 import { NodeStrip, RoundsStrip, VisualCheckpoint } from '../components/takshila/visuals';
-import { APPROACH, BUILD, CONTEXT, DECISIONS, FUN, IMPACT, KIT, METRICS, PHASE_1, PHASE_2, PHASE_3, REFLECTION, RESEARCH, WORK } from '../content/takshila';
+import { APPROACH, BUILD, CONTEXT, DECISIONS, FUN, HERO, IMPACT, KIT, METRICS, PHASE_1, PHASE_2, PHASE_3, REFLECTION, RESEARCH, WORK } from '../content/takshila';
 import '../components/takshila/takshila-parts.css';
 import './Takshila.css';
 
@@ -256,9 +258,37 @@ const Takshila = () => {
     <ScreenViewerProvider>
       <FilmIntro film={takshilaFilm} portrait={takshilaFilmPortrait} background="#1a0b0e" coverUntil={6.3} />
       <CaseNav sections={NAV} theme={NAV_THEME} />
-      <CaseOpening id="tk-overview" project="takshila" logo={{ src: logoMask, ratio: '346 / 64' }} />
       <div className="tk">
         <article className="tk-page" ref={pageRef}>
+          {/* Hero */}
+          <header id="tk-overview" className="tk-hero tk-band" data-band="blush">
+            <Link className="tk-back" to="/#work">
+              ← Back to work
+            </Link>
+            <div className="tk-logo" role="img" aria-label="Takshila" style={{ '--tk-logo': `url(${logoMask})` }} />
+            <h1 className="tk-title">
+              {HERO.headline} <strong>{HERO.headlineEmphasis}</strong>
+            </h1>
+            <p className="tk-lead"><Rich text={HERO.intro} /></p>
+            <dl className="tk-meta">
+              {HERO.meta.map(m => (
+                <div key={m.label}>
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+            {/* Hero banner: the chain photo under a dark veil, the logo, and screens rising from below. */}
+            <div className="tk-hero-banner" style={{ '--tk-hero-photo': `url(${heroChain})` }}>
+              <div className="tk-hero-logo" role="img" aria-label="Takshila" style={{ '--tk-logo': `url(${logoMask})` }} />
+              <div className="tk-hero-screens">
+                <img src={screenCommunity} alt="Takshila community screen" data-pos="side" />
+                <img src={screenProfileFeed} alt="Takshila profile and feed screen" data-pos="centre" />
+                <img src={screenMaterial} alt="Takshila material selection screen" data-pos="side" />
+              </div>
+            </div>
+          </header>
+
           {/* Context: what Takshila is and its users */}
           <section className="tk-section" id="tk-context">
             <h2>{CONTEXT.heading}</h2>

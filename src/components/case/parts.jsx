@@ -96,7 +96,7 @@ export const Brief = ({ items, pictures }) => (
 
 // What came of the project in the largest words on the page, then what it is, who did it and when,
 // one picture, and the whole story in four more, for someone who reads nothing else.
-export const Opening = ({ project, data, story, logo }) => (
+const Opening = ({ project, data, story, logo }) => (
   <header className="cs-hero">
     <h1>
       <span
@@ -129,8 +129,8 @@ export const Opening = ({ project, data, story, logo }) => (
       </dl>
     </div>
     <Scene id={project} alt={data.alt} />
-    {story && <Brief items={data.story} pictures={story} />}
-    {data.numbers && <Numbers items={data.numbers} />}
+    <Brief items={data.story} pictures={story} />
+    <Numbers items={data.numbers} />
   </header>
 );
 

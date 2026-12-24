@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 
-import CaseOpening from '../components/case/CaseOpening';
 import CaseNav from '../components/LineSidebar/CaseNav';
 import BackToTop from '../components/BackToTop';
 import Rich from '../components/Rich';
@@ -223,10 +223,19 @@ const Sylus = () => {
     <ScreenViewerProvider>
       <FilmIntro film={sylusFilm} portrait={sylusFilmPortrait} background="#000000" />
       <CaseNav sections={NAV} theme={NAV_THEME} />
-      <CaseOpening id="sy-overview" project="sylus-ai" />
       <div className="sy">
         <article className="sy-page">
-          <header className="sy-head">
+          <header id="sy-overview" className="sy-head">
+            <p className="sy-crumb">
+              <Link to="/#work">Work</Link> / Sylus AI
+            </p>
+            <h1>{INTRO.title}</h1>
+            <p className="sy-tags">
+              {INTRO.tags.map(t => (
+                <span key={t}>{t}</span>
+              ))}
+            </p>
+            <p className="sy-hook">{INTRO.hook}</p>
             <dl className="sy-stats">
               {INTRO.stats.map(st => (
                 <div key={st.label}>
@@ -246,7 +255,15 @@ const Sylus = () => {
                 </div>
               ))}
             </div>
-            <section className="sy-context sy-constraint" aria-label="Constraint">
+            <section className="sy-context" aria-label="Context">
+              <dl>
+                {INTRO.context.facts.map(f => (
+                  <div key={f.label}>
+                    <dt>{f.label}</dt>
+                    <dd>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
               <p>
                 <strong>Constraint:</strong> <Rich text={INTRO.context.constraint} />
               </p>

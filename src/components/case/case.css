@@ -282,7 +282,7 @@ body:has(.cs-page) .nav[data-open] {
 }
 
 /* The dark footer starts at a visible edge here, so it needs its own space above the words. */
-body:has(.cs-page:not(.cs-top)) .footer {
+body:has(.cs-page) .footer {
   padding-top: 88px;
 }
 
