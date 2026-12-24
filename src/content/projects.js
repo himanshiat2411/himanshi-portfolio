@@ -16,7 +16,7 @@ export const PROJECTS = [
     when: 'May 2026 – Dec 2026',
     did: 'Halved the clicks to check out, and designed an AI that asks first',
     minutes: 15,
-    color: '#541a2c',
+    color: '#3a060d',
     headline: 'Jewelry anyone can design, with AI'
   },
   {

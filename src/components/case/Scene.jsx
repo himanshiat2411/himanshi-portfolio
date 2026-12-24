@@ -12,7 +12,8 @@ import './Scene.css';
 //   zoom: this piece grows a little when the card is hovered, from this point.
 //   From Unsplash: the hands in Earnings Season Desk's (photo-1577097448019-f2c490de57b3) and the
 //   laptops in Finworld's (photo-1785245560617-d1ece651e966) and Sylus AI's (photo-1770048792336-e2ca27785b12).
-//   Sylus AI's 'thumb-cards' are the small cards in front of the laptop.
+//   Takshila's is a picture the owner supplied, widened to the left.
+//   'thumb-cards' go in front: the small cards in Sylus AI's, the logo in Takshila's.
 // Both:
 //   box: the part of the picture to show, [x, y, width, height] in its own pixels.
 //   lift: in front of the main screen. phone: a phone screen, with rounder corners. flush: square corners.
@@ -24,7 +25,10 @@ const SCENES = {
       { pic: 'product-page-new', box: [0, 0, 1440, 1240], at: [420, 0, 760], small: [220, 0, 560], flush: true },
       { pic: 'screen-ask-first', box: [227, 166, 640, 344], at: [56, 340, 480], small: [24, 250, 400], lift: true }
     ],
-    standing: [{ pic: 'product-page-new', box: [0, 0, 1440, 1240], at: [86, 176, 640], zoom: '50% 100%' }]
+    standing: [
+      { pic: 'thumb-device', at: [0, 0, 812], flush: true, zoom: '82% 43%' },
+      { pic: 'thumb-cards', at: [0, 0, 812], flush: true }
+    ]
   },
   finworld: {
     from: 'finworld',

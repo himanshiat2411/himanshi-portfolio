@@ -13,6 +13,8 @@ const files = import.meta.glob(
 
 const SIZES = {
   'takshila': {
+    'thumb-device': [1624, 1120],
+    'thumb-cards': [1624, 1120],
     'before-community': [1440, 666],
     'before-edit': [1440, 666],
     'before-orders': [1440, 666],
