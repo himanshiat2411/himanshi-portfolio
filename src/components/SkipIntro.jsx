@@ -1,6 +1,7 @@
 import './SkipIntro.css';
 
-// "Skip intro", at the bottom of the case study intros. `tone` is the backdrop it sits on.
+// "Skip intro" pill at the bottom of the case study intros. `tone` is the backdrop it sits on:
+// 'dark' gives a light pill, 'light' a dark one.
 const SkipIntro = ({ onSkip, tone = 'dark' }) => (
   <button
     type="button"
