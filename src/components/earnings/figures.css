@@ -1,5 +1,42 @@
 /* Figures only the Earnings Season Desk case study uses. Yellow is the highlighter: it marks what a
-   person has checked, and nothing else. */
+   person has checked, and the one answer each of these sections comes down to. */
+
+/* The result, the first decision, the one page, my app among the tools, and the new question. */
+[data-project='earnings-desk'].cs-page :is(
+  .cs-story li:last-child,
+  #decisions .cs-cards li:first-child > a,
+  .ed-places > div,
+  .ed-tools [data-ours] td:is(*, :last-child) > span,
+  .cs-asking li:last-child
+) {
+  --cs-accent: var(--cs-dark);
+
+  background: var(--cs-ring);
+  color: var(--cs-dark);
+}
+
+[data-project='earnings-desk'].cs-page :is(
+  .cs-story li:last-child,
+  #decisions .cs-cards li:first-child > a,
+  .ed-places > div
+) :is(p, h3, h4, .cs-small) {
+  color: var(--cs-dark);
+}
+
+[data-project='earnings-desk'].cs-page #decisions .cs-cards li:first-child > a:hover {
+  background: color-mix(in srgb, var(--cs-ink) 8%, var(--cs-ring));
+}
+
+/* The first thing to measure: a stroke of the highlighter behind the words. */
+[data-project='earnings-desk'] .cs-watch > div:first-child dl > div:first-child dt {
+  justify-self: start;
+  width: fit-content;
+  height: fit-content;
+  margin-left: -8px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--cs-ring);
+}
 
 /* The one yellow thing in the dark panel is the number somebody checked. */
 [data-project='earnings-desk'] .cs-beat[data-band] {
