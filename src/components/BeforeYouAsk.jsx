@@ -24,7 +24,9 @@ const QA = [
 const BeforeYouAsk = () => (
   <section className="bya" id="before-you-ask">
     <div className="container bya-inner">
-      <h2 className="section-heading">Before you ask</h2>
+      <h2 className="section-heading">
+        Before you <em>ask</em>
+      </h2>
       <ul>
         {QA.map(item => (
           <li key={item.q}>
