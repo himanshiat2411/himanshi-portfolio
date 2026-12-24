@@ -22,9 +22,8 @@ export const EMAIL_COMPOSE_URL =
   `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}` +
   `&su=${encodeURIComponent(EMAIL_SUBJECT)}&body=${encodeURIComponent(EMAIL_BODY)}`;
 
-// The same file on Google Drive: one address opens it, the other downloads it.
+// Opens on Google Drive.
 const RESUME = '1nclwuHgAKQR6ZR23vGrkVD9sNf6qe0C5';
 export const RESUME_URL = `https://drive.google.com/file/d/${RESUME}/view?usp=sharing`;
-export const RESUME_DOWNLOAD_URL = `https://drive.google.com/uc?export=download&id=${RESUME}`;
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/himanshi-meena-714543231/';
 export const BEHANCE_URL = 'https://www.behance.net/himanshimeena1';

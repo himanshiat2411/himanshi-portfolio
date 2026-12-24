@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import { EXPERIENCE } from '../content/experience';
-import { RESUME_DOWNLOAD_URL } from '../links';
+import { RESUME_URL } from '../links';
 import './Experience.css';
 
 // Where I've worked, in short: one line with a dot for each job, newest first. The dot of the job I
@@ -26,11 +26,8 @@ const Experience = () => (
           </li>
         ))}
       </ol>
-      <a className="main-button" href={RESUME_DOWNLOAD_URL}>
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-          <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
-        </svg>
-        Download resume
+      <a className="nav-resume" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+        Resume
       </a>
     </div>
   </section>

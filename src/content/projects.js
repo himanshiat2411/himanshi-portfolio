@@ -20,18 +20,6 @@ export const PROJECTS = [
     headline: 'Jewelry anyone can design, with AI'
   },
   {
-    id: 'sylus-ai',
-    to: '/work/sylus-ai',
-    name: 'Sylus AI',
-    what: 'AI marketing tool',
-    role: 'UI/UX Design Intern',
-    when: 'Mar 2026 – Apr 2026',
-    did: 'Designed all 30+ screens on my own, with a setup that starts from one link',
-    minutes: 6,
-    color: 'linear-gradient(160deg, #381546, #6a1f52 45%, #b84c45)',
-    headline: 'Paste your website, get a month of posts'
-  },
-  {
     id: 'finworld',
     to: '/work/finworld',
     name: 'Finworld',
@@ -66,5 +54,17 @@ export const PROJECTS = [
     minutes: 6,
     color: '#024a3f',
     headline: 'Campus thrift, built on what students said'
+  },
+  {
+    id: 'sylus-ai',
+    to: '/work/sylus-ai',
+    name: 'Sylus AI',
+    what: 'AI marketing tool',
+    role: 'UI/UX Design Intern',
+    when: 'Mar 2026 – Apr 2026',
+    did: 'Designed all 30+ screens on my own, with a setup that starts from one link',
+    minutes: 6,
+    color: 'linear-gradient(160deg, #381546, #6a1f52 45%, #b84c45)',
+    headline: 'Paste your website, get a month of posts'
   }
 ];
