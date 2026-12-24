@@ -5,7 +5,7 @@ import { RESUME_DOWNLOAD_URL } from '../links';
 import './Experience.css';
 
 // Where I've worked, in short: one line with a dot for each job, newest first. The dot of the job I
-// have today is filled. The About page tells each of them in full.
+// have today is filled.
 const Experience = () => (
   <section className="experience" id="experience">
     <div className="container">

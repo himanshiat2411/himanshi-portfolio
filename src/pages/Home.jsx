@@ -10,9 +10,9 @@ const Home = () => (
   <>
     <Hero />
     <Intro />
+    <Experience />
     <Process />
     <Work />
-    <Experience />
     <Books />
     <BeforeYouAsk />
   </>

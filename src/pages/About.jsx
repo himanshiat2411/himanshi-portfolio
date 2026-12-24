@@ -5,7 +5,6 @@ import photo from '../assets/about-photo.webp';
 import LinkedInPosts from '../components/LinkedInPosts/LinkedInPosts';
 import Journal from '../components/Journal/Journal';
 import Timeline from '../components/Timeline';
-import { EXPERIENCE } from '../content/experience';
 import './About.css';
 
 // The two prints beside the intro; the first starts in front. `focus` is the crop within the frame.
@@ -246,13 +245,6 @@ const About = () => {
           </div>
 
           <PhotoStack />
-        </div>
-      </section>
-
-      <section className="about-section about-history" id="experience">
-        <div className="container">
-          <h2 className="about-eyebrow">Experience</h2>
-          <Timeline items={EXPERIENCE} />
         </div>
       </section>
 

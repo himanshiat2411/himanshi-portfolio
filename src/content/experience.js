@@ -2,9 +2,9 @@ import dutientMark from '../assets/companies/dutient.webp';
 import sylusMark from '../assets/companies/sylus-ai.webp';
 import takshilaMark from '../assets/companies/takshila.webp';
 
-// Where I've worked, newest first. The home page shows the short version, the About page the full one.
-//   to: links the name to its case study. area: what I worked on, in a few words, and text: in one
-//   sentence. now: I work there today.
+// Where I've worked, newest first, for the home page.
+//   to: links the name to its case study. area: what I worked on, in a few words. text: the same in one
+//   sentence, not shown at the moment. now: I work there today.
 export const EXPERIENCE = [
   {
     name: 'Dutient',
