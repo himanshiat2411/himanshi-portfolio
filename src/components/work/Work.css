@@ -73,23 +73,6 @@
   line-height: 24px;
 }
 
-/* Pointing at a project, or reaching its button with the keyboard, brings its screens up and closer.
-   Of three phones the middle one comes up most. */
-@media (prefers-reduced-motion: no-preference) {
-  .work .cs-piece {
-    transform-origin: top;
-    transition: transform 0.7s var(--ease);
-  }
-
-  .work-row:is(:has(a:hover), :has(a:focus-visible)) .cs-piece {
-    transform: translateY(calc(-72 * var(--unit))) scale(1.08);
-  }
-
-  .work-row:is(:has(a:hover), :has(a:focus-visible)) .cs-piece[data-phone]:not(:nth-child(2)) {
-    transform: translateY(calc(-32 * var(--unit))) scale(1.04);
-  }
-}
-
 @media (max-width: 1100px) {
   .work-row {
     gap: 48px;

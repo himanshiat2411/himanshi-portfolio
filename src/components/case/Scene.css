@@ -34,6 +34,7 @@
 
 .cs-piece[data-flush] {
   border-radius: 0;
+  background: none;
 }
 
 .cs-piece[data-phone] {
@@ -77,4 +78,17 @@
   box-shadow:
     0 0 0 calc(5 * var(--unit)) #000000,
     0 0 0 calc(6 * var(--unit)) #3d3d3c;
+}
+
+/* Pointing at a project, or reaching its button with the keyboard, zooms the device in a little. The
+   background, the title and the card stay still, and the device stays inside the card. */
+@media (prefers-reduced-motion: no-preference) {
+  .cs-piece[data-zoom] {
+    transition: transform 0.6s var(--ease);
+  }
+
+  .work-row:is(:has(a:hover), :has(a:focus-visible)) .cs-piece[data-zoom],
+  .cs-more a:is(:hover, :focus-visible) .cs-piece[data-zoom] {
+    transform: scale(1.05);
+  }
 }

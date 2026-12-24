@@ -7,7 +7,9 @@ import './Scene.css';
 //   at: [left, top, width] on a stage of 1080 × 620. small: the same on the 600 × 480 stage of narrow
 //   windows.
 // standing: the project on the home page, with its screens standing on the bottom edge of the card.
-//   at: [left, top, width] on a stage of 812 × 560. 'thumb' is one finished picture that fills the card.
+//   at: [left, top, width] on a stage of 812 × 560. 'thumb-back' and 'thumb-device' both fill
+//   the card: the background, and the device in front of it with nothing around it.
+//   zoom: this piece grows a little when the card is hovered, from this point.
 //   The hands in Earnings Season Desk's are a photo from Unsplash (photo-1577097448019-f2c490de57b3).
 // Both:
 //   box: the part of the picture to show, [x, y, width, height] in its own pixels.
@@ -20,7 +22,7 @@ const SCENES = {
       { pic: 'product-page-new', box: [0, 0, 1440, 1240], at: [420, 0, 760], small: [220, 0, 560], flush: true },
       { pic: 'screen-ask-first', box: [227, 166, 640, 344], at: [56, 340, 480], small: [24, 250, 400], lift: true }
     ],
-    standing: [{ pic: 'product-page-new', box: [0, 0, 1440, 1240], at: [86, 176, 640] }]
+    standing: [{ pic: 'product-page-new', box: [0, 0, 1440, 1240], at: [86, 176, 640], zoom: '50% 100%' }]
   },
   finworld: {
     from: 'finworld',
@@ -28,7 +30,7 @@ const SCENES = {
       { pic: 'screens/dashboard', box: [400, 88, 1400, 1192], at: [300, 56, 840], small: [150, 40, 620] },
       { pic: 'screens/preview', box: [440, 430, 780, 480], at: [40, 290, 460], small: [24, 230, 360], lift: true }
     ],
-    standing: [{ pic: 'screens/dashboard', at: [86, 176, 640] }]
+    standing: [{ pic: 'screens/dashboard', at: [86, 176, 640], zoom: '50% 100%' }]
   },
   'earnings-desk': {
     from: 'earnings-desk',
@@ -36,7 +38,10 @@ const SCENES = {
       { pic: 'board', box: [320, 64, 1680, 1186], at: [220, 56, 900], small: [110, 40, 720] },
       { pic: 'numbers', box: [396, 738, 876, 436], at: [40, 300, 560], small: [24, 220, 460], lift: true }
     ],
-    standing: [{ pic: 'thumb', at: [0, 0, 812], flush: true }]
+    standing: [
+      { pic: 'thumb-back', at: [0, 0, 812], flush: true },
+      { pic: 'thumb-device', at: [0, 0, 812], flush: true, zoom: '50% 65%' }
+    ]
   },
   'sylus-ai': {
     from: 'sylus',
@@ -45,7 +50,7 @@ const SCENES = {
       { pic: 'brand-vibe', box: [190, 262, 984, 532], at: [40, 280, 540], small: [24, 230, 420], lift: true },
       { pic: 'post-preview', box: [584, 256, 480, 720], at: [760, 150, 280], small: [400, 110, 180], lift: true }
     ],
-    standing: [{ pic: 'post-preview', at: [86, 176, 640] }]
+    standing: [{ pic: 'post-preview', at: [86, 176, 640], zoom: '50% 100%' }]
   },
   'grub-n-grab': {
     from: 'grub-n-grab',
@@ -55,11 +60,14 @@ const SCENES = {
       { pic: 'screens/swaps', at: [704, 96, 264], small: [456, 40, 200], phone: true },
       { pic: 'screens/product', box: [64, 1372, 872, 270], at: [56, 400, 400], small: [152, 312, 376], lift: true }
     ],
-    standing: [{ pic: 'thumb', at: [0, 0, 812], flush: true }]
+    standing: [
+      { pic: 'thumb-back', at: [0, 0, 812], flush: true },
+      { pic: 'thumb-device', at: [0, 0, 812], flush: true, zoom: '50% 45%' }
+    ]
   }
 };
 
-const Piece = ({ pic, box, at, small = at, lift, phone, flush, lazy }) => {
+const Piece = ({ pic, box, at, small = at, lift, phone, flush, zoom, lazy }) => {
   const part = box || [0, 0, pic.width, pic.height];
   return (
     <span
@@ -71,11 +79,13 @@ const Piece = ({ pic, box, at, small = at, lift, phone, flush, lazy }) => {
         '--small-x': small[0],
         '--small-y': small[1],
         '--small-w': small[2],
-        aspectRatio: `${part[2]} / ${part[3]}`
+        aspectRatio: `${part[2]} / ${part[3]}`,
+        transformOrigin: zoom
       }}
       data-lift={lift ? '' : undefined}
       data-phone={phone ? '' : undefined}
       data-flush={flush ? '' : undefined}
+      data-zoom={zoom ? '' : undefined}
     >
       <img src={pic.src} alt="" loading={lazy ? 'lazy' : undefined} style={cropped(pic, part)} />
     </span>
