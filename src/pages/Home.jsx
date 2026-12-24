@@ -1,16 +1,18 @@
 import BeforeYouAsk from '../components/BeforeYouAsk';
 import Books from '../components/Books';
+import Experience from '../components/Experience';
 import Hero from '../components/Hero';
 import Intro from '../components/Intro';
 import Process from '../components/Process';
-import SelectedWork from '../components/SelectedWork';
+import Work from '../components/work/Work';
 
 const Home = () => (
   <>
     <Hero />
     <Intro />
     <Process />
-    <SelectedWork />
+    <Work />
+    <Experience />
     <Books />
     <BeforeYouAsk />
   </>

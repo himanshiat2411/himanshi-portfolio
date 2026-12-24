@@ -1,0 +1,153 @@
+/* The projects on the home page. Each card has the main colour of its product, the rest stays quiet. */
+.work {
+  padding: 144px 0;
+}
+
+/* A link to this section stops with the heading right under the nav, and the first project in view. */
+#work {
+  scroll-margin-top: -32px;
+}
+
+.work .section-heading {
+  text-align: center;
+}
+
+.work :is(h3, p) {
+  margin: 0;
+}
+
+.work-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 72px;
+  align-items: center;
+  margin-top: 80px;
+}
+
+.work h2 + .work-row {
+  margin-top: 72px;
+}
+
+.work-picture {
+  display: block;
+}
+
+.work-row p {
+  color: var(--soft);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+/* The dates stay in one piece. */
+.work-row p span {
+  white-space: nowrap;
+}
+
+.work-row .work-what {
+  color: var(--text);
+}
+
+.work-row h3 {
+  margin-top: 32px;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 52px;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.work-row .work-did {
+  margin-top: 16px;
+  font-size: 20px;
+  text-wrap: pretty;
+}
+
+.work-row .main-button {
+  margin-top: 32px;
+}
+
+.work-row .work-time {
+  margin-top: 20px;
+  color: var(--dim);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Pointing at a project, or reaching its button with the keyboard, brings its screens up and closer.
+   Of three phones the middle one comes up most. */
+@media (prefers-reduced-motion: no-preference) {
+  .work .cs-piece {
+    transform-origin: top;
+    transition: transform 0.7s var(--ease);
+  }
+
+  .work-row:is(:has(a:hover), :has(a:focus-visible)) .cs-piece {
+    transform: translateY(calc(-72 * var(--unit))) scale(1.08);
+  }
+
+  .work-row:is(:has(a:hover), :has(a:focus-visible)) .cs-piece[data-phone]:not(:nth-child(2)) {
+    transform: translateY(calc(-32 * var(--unit))) scale(1.04);
+  }
+}
+
+@media (max-width: 1100px) {
+  .work-row {
+    gap: 48px;
+  }
+
+  .work-row p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .work-row h3 {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .work-row .work-did {
+    line-height: 28px;
+  }
+}
+
+/* No room side by side: the words go under the picture. */
+@media (max-width: 860px) {
+  .work {
+    padding: 96px 0;
+  }
+
+  #work {
+    scroll-margin-top: 8px;
+  }
+
+  .work-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 72px;
+  }
+
+  .work h2 + .work-row {
+    margin-top: 48px;
+  }
+
+  .work-row h3 {
+    margin-top: 20px;
+  }
+
+  .work-row .main-button {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .work-row h3 {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .work-row .work-did {
+    margin-top: 12px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+}

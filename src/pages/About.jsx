@@ -2,12 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 
 import photoDoorway from '../assets/about-photo-doorway.webp';
 import photo from '../assets/about-photo.webp';
-import dutientMark from '../assets/companies/dutient.webp';
-import sylusMark from '../assets/companies/sylus-ai.webp';
-import takshilaMark from '../assets/companies/takshila.webp';
 import LinkedInPosts from '../components/LinkedInPosts/LinkedInPosts';
 import Journal from '../components/Journal/Journal';
 import Timeline from '../components/Timeline';
+import { EXPERIENCE } from '../content/experience';
 import './About.css';
 
 // The two prints beside the intro; the first starts in front. `focus` is the crop within the frame.
@@ -114,33 +112,7 @@ const PhotoStack = () => {
   );
 };
 
-// Newest first. `to` links the name to its case study.
-const EXPERIENCE = [
-  {
-    name: 'Dutient',
-    mark: dutientMark,
-    role: 'UX/UI and Front-End Designer Intern',
-    text: 'Designed core features from the first problem to developer handoff, and built the shared parts of the design system.',
-    dates: 'Nov 2026 – Present'
-  },
-  {
-    name: 'Takshila',
-    to: '/work/takshila',
-    mark: takshilaMark,
-    role: 'Product Design Intern',
-    text: 'Led customer interviews, audited the store from home to checkout, and designed an AI that asks before it creates.',
-    dates: 'May 2026 – Dec 2026'
-  },
-  {
-    name: 'Sylus AI',
-    to: '/work/sylus-ai',
-    mark: sylusMark,
-    role: 'UI/UX Design Intern',
-    text: 'The only designer on an AI marketing tool, from first idea to a clickable prototype of 30+ screens.',
-    dates: 'Mar 2026 – Apr 2026'
-  }
-];
-
+// Newest first.
 const EDUCATION = [
   { name: 'M.Des, Interaction Design', role: 'Delhi Technological University (DTU)', dates: 'Graduating 2027' },
   { name: 'B.Tech, Chemical Engineering', role: 'National Institute of Technology (NIT) Agartala', dates: '2025' }

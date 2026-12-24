@@ -1,0 +1,45 @@
+/* The screens on a project's card. See Screens.jsx for where each one stands. Corners are parts of the
+   stage's width, so the picture looks the same at every size. --stage: the colour behind it. */
+.cs-scene {
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 812 / 560;
+  border-radius: 20px;
+  background: var(--stage);
+}
+
+.cs-scene > div {
+  --unit: calc(100cqw / 812);
+
+  position: relative;
+  height: 100%;
+}
+
+.cs-piece {
+  position: absolute;
+  top: calc(var(--y) * var(--unit));
+  left: calc(var(--x) * var(--unit));
+  overflow: hidden;
+  width: calc(var(--w) * var(--unit));
+  border-radius: calc(12 * var(--unit));
+  background: #ffffff;
+}
+
+.cs-piece[data-phone] {
+  border-radius: calc(28 * var(--unit));
+  box-shadow:
+    0 0 0 calc(5 * var(--unit)) #000000,
+    0 0 0 calc(6 * var(--unit)) #3d3d3c;
+}
+
+.cs-piece img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 720px) {
+  .cs-scene {
+    border-radius: 16px;
+  }
+}

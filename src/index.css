@@ -16,6 +16,8 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --font-num: var(--font-mono);
 
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
   font-family: var(--font-sans);
   color: var(--text);
   background: var(--bg);
@@ -57,6 +59,59 @@ a {
 .container {
   width: min(1200px, 100% - 32px);
   margin-inline: auto;
+}
+
+/* The heading that opens a section of the home page. */
+.section-heading {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* The one word of a heading that carries the colour. */
+.section-heading em {
+  color: var(--accent);
+  font-family: inherit;
+  font-style: normal;
+  letter-spacing: inherit;
+}
+
+@media (max-width: 720px) {
+  .section-heading {
+    font-size: 36px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* The main action of a section: filled, with one icon in front of its words. */
+.main-button {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  height: 48px;
+  padding: 0 20px 0 16px;
+  border-radius: 10px;
+  background: #ededeb;
+  color: var(--bg);
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--ease);
+}
+
+.main-button:hover {
+  background: #ffffff;
+}
+
+.main-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Scroll fade-in (see ScrollFade.jsx) */

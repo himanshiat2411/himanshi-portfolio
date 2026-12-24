@@ -1,0 +1,177 @@
+.experience {
+  padding: 0 0 144px;
+  text-align: center;
+}
+
+.experience :is(p, h3) {
+  margin: 0;
+}
+
+.experience-over {
+  color: var(--dim);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.experience .section-heading {
+  margin-top: 12px;
+}
+
+/* One line joins the jobs, from the first dot to the last. */
+.experience ol {
+  --dot: 14px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 32px;
+  margin: 88px 0 64px;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+
+.experience li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--dot) / 2 - 1px);
+  right: -32px;
+  left: var(--dot);
+  height: 2px;
+  background: #333333;
+  transform-origin: left;
+  transition: transform 0.8s var(--ease);
+}
+
+.experience li:nth-child(2)::after {
+  transition-delay: 0.3s;
+}
+
+/* The line is drawn as the jobs fade in, see ScrollFade. */
+.experience ol.fade:not(.fade-in) li::after {
+  transform: scale(0, 1);
+}
+
+/* The rows are shared, so the dates stay level when a job title takes two lines. */
+.experience li {
+  position: relative;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  padding-top: 44px;
+}
+
+.experience li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--dot);
+  height: var(--dot);
+  border: 2px solid var(--dim);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.experience li[data-now]::before {
+  border-color: var(--text);
+  background: var(--text);
+}
+
+.experience h3 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+}
+
+/* The hairline keeps dark logos readable on the dark page. */
+.experience h3 img {
+  border-radius: 50%;
+  outline: 1px solid rgba(255, 255, 255, 0.14);
+  outline-offset: -1px;
+}
+
+.experience h3 a {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.36);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s var(--ease);
+}
+
+.experience h3 a:hover {
+  text-decoration-color: currentColor;
+}
+
+.experience li p {
+  color: var(--soft);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.experience li .experience-area {
+  margin-top: 20px;
+  color: var(--text);
+}
+
+.experience li .experience-dates {
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* On narrow windows the line turns and runs down the left side. */
+@media (max-width: 860px) {
+  .experience {
+    padding-bottom: 96px;
+  }
+
+  .experience ol {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 48px;
+    width: fit-content;
+    margin: 56px auto 48px;
+  }
+
+  .experience li:not(:last-child)::after {
+    top: calc(13px + var(--dot));
+    right: auto;
+    bottom: -61px;
+    left: calc(var(--dot) / 2 - 1px);
+    width: 2px;
+    height: auto;
+    transform-origin: top;
+  }
+
+  .experience ol.fade:not(.fade-in) li::after {
+    transform: scale(1, 0);
+  }
+
+  .experience li {
+    display: block;
+    padding: 0 0 0 38px;
+  }
+
+  .experience li::before {
+    top: 13px;
+  }
+
+  .experience li .experience-area {
+    margin-top: 12px;
+  }
+
+  .experience li .experience-dates {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .experience-over,
+  .experience li p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

@@ -1,4 +1,3 @@
-import RevealText from './RevealText';
 import './BeforeYouAsk.css';
 
 // "Before you ask": the questions people usually ask me, answered up front. Every answer is drawn
@@ -10,11 +9,11 @@ const QA = [
   },
   {
     q: 'Chemical engineering to design?',
-    a: 'Engineering taught me to think in systems and data, and I still design that way. My design journey started as Vice President of the Fine Arts Club, where I got into graphic design and then UI/UX.'
+    a: 'Engineering taught me to think in systems and data, and I still design that way. I started designing as Vice President of the Fine Arts Club, where I got into graphic design and then UI/UX.'
   },
   {
     q: 'Have you worked on a real product?',
-    a: 'Six months at Takshila, an AI jewellery marketplace: 15 JTBD interviews, 11 flows audited and 2 PRDs for the next version.'
+    a: 'May to December 2026 at Takshila, an AI jewelry marketplace: 15 JTBD interviews, 11 flows audited and 2 PRDs for the next version.'
   },
   {
     q: 'Who should not hire you?',
@@ -25,20 +24,15 @@ const QA = [
 const BeforeYouAsk = () => (
   <section className="bya" id="before-you-ask">
     <div className="container bya-inner">
-      <h2 className="bya-title">
-        <RevealText text="Before" />
-        <RevealText text="you" delay={0.1} />
-        <RevealText text="ask…" delay={0.2} />
-      </h2>
-      <ol className="bya-list">
-        {QA.map((item, i) => (
+      <h2 className="section-heading">Before you ask</h2>
+      <ul>
+        {QA.map(item => (
           <li key={item.q}>
-            <span className="bya-n">0{i + 1}</span>
-            <RevealText as="h3" text={item.q} />
-            <RevealText as="p" text={item.a} delay={0.15} step={0.012} />
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
           </li>
         ))}
-      </ol>
+      </ul>
     </div>
   </section>
 );
