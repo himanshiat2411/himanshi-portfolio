@@ -8,6 +8,7 @@ import Preloader from './components/Preloader';
 import ScrollFade from './components/ScrollFade';
 import ScrollManager from './components/ScrollManager';
 import About from './pages/About';
+import EarningsDesk from './pages/EarningsDesk';
 import Feedback from './pages/Feedback';
 import Finworld from './pages/Finworld';
 import GrubNGrab from './pages/GrubNGrab';
@@ -44,6 +45,7 @@ const App = () => {
           <Route path="/about" element={<About />} />
           <Route path="/work/takshila" element={<Takshila />} />
           <Route path="/work/finworld" element={<Finworld />} />
+          <Route path="/work/earnings-season-desk" element={<EarningsDesk />} />
           <Route path="/work/grub-n-grab" element={<GrubNGrab />} />
           <Route path="/work/sylus-ai" element={<Sylus />} />
           <Route path="/work/if-i-were-a-flower" element={<Flower />} />

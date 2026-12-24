@@ -1,0 +1,80 @@
+/* A project in one picture. See Scene.jsx for where every piece sits. Corners and shadows are parts of
+   the stage's width, so the picture looks the same at every size. --stage: the colour behind it. */
+.cs-scene {
+  --stage-w: 1080;
+  --stage-h: 620;
+
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: var(--stage-w) / var(--stage-h);
+  border-radius: 20px;
+  background: var(--stage, var(--cs-tint));
+}
+
+.cs-scene > div {
+  --unit: calc(100cqw / var(--stage-w));
+
+  position: relative;
+  height: 100%;
+}
+
+.cs-piece {
+  --x: var(--wide-x);
+  --y: var(--wide-y);
+  --w: var(--wide-w);
+
+  position: absolute;
+  top: calc(var(--y) * var(--unit));
+  left: calc(var(--x) * var(--unit));
+  overflow: hidden;
+  width: calc(var(--w) * var(--unit));
+  border-radius: calc(12 * var(--unit));
+  background: #ffffff;
+}
+
+.cs-piece[data-flush] {
+  border-radius: 0;
+}
+
+.cs-piece[data-phone] {
+  border-radius: calc(28 * var(--unit));
+}
+
+.cs-piece[data-lift] {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 calc(24 * var(--unit)) calc(48 * var(--unit)) calc(-12 * var(--unit)) rgba(0, 0, 0, 0.32);
+}
+
+.cs-scene .cs-piece img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+@media (max-width: 720px) {
+  .cs-scene {
+    --stage-w: 600;
+    --stage-h: 480;
+
+    border-radius: 16px;
+  }
+
+  .cs-piece {
+    --x: var(--small-x);
+    --y: var(--small-y);
+    --w: var(--small-w);
+  }
+}
+
+/* On the home page the screens stand on the bottom edge of their card, phones in a thin black frame. */
+.cs-scene[data-standing] {
+  --stage-w: 812;
+  --stage-h: 560;
+}
+
+.cs-scene[data-standing] .cs-piece[data-phone] {
+  box-shadow:
+    0 0 0 calc(5 * var(--unit)) #000000,
+    0 0 0 calc(6 * var(--unit)) #3d3d3c;
+}

@@ -1,6 +1,6 @@
 /* A picture that opens full size. The page around it sets the colours (--cs-raised, --cs-line, --cs-mid,
    --cs-dark, --cs-on-dark) and the ease. */
-.cs-shot {
+.shot {
   position: relative;
   display: block;
   width: 100%;
@@ -12,7 +12,7 @@
   cursor: zoom-in;
 }
 
-.cs-shot::after {
+.shot::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -21,18 +21,18 @@
   transition: border-color 0.15s var(--cs-ease);
 }
 
-.cs-shot:hover::after {
+.shot:hover::after {
   border-color: var(--cs-mid);
 }
 
-.cs-shot img {
+.shot img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top;
 }
 
-.cs-shot svg {
+.shot svg {
   position: absolute;
   right: 12px;
   bottom: 12px;
@@ -48,13 +48,13 @@
 }
 
 @media (max-width: 720px) {
-  .cs-shot {
+  .shot {
     border-radius: 12px;
   }
 }
 
 /* The full-size picture */
-.cs-viewer {
+.shot-viewer {
   width: 100vw;
   max-width: none;
   height: 100dvh;
@@ -67,19 +67,19 @@
   font-family: var(--font-sans);
 }
 
-.cs-viewer[open] {
+.shot-viewer[open] {
   display: flex;
   flex-direction: column;
-  animation: cs-viewer 0.2s var(--cs-ease);
+  animation: shot-viewer 0.2s var(--cs-ease);
 }
 
-@keyframes cs-viewer {
+@keyframes shot-viewer {
   from {
     opacity: 0;
   }
 }
 
-.cs-viewer-bar {
+.shot-viewer-bar {
   display: flex;
   flex: none;
   gap: 8px;
@@ -87,7 +87,7 @@
   padding: 12px 16px;
 }
 
-.cs-viewer-bar button {
+.shot-viewer-bar button {
   min-height: 44px;
   padding: 0 20px;
   border: 0;
@@ -99,11 +99,11 @@
   transition: background-color 0.15s var(--cs-ease);
 }
 
-.cs-viewer-bar button:hover {
+.shot-viewer-bar button:hover {
   background: color-mix(in srgb, var(--cs-on-dark) 24%, transparent);
 }
 
-.cs-viewer-stage {
+.shot-viewer-stage {
   display: flex;
   flex: 1;
   min-height: 0;
@@ -111,7 +111,7 @@
   overflow: auto;
 }
 
-.cs-viewer-stage img {
+.shot-viewer-stage img {
   flex: none;
   max-width: 100%;
   height: auto;
@@ -119,16 +119,16 @@
   border-radius: 8px;
 }
 
-.cs-viewer-stage img[data-wide] {
+.shot-viewer-stage img[data-wide] {
   width: auto;
   max-height: 100%;
 }
 
-.cs-viewer-stage img[data-zoom] {
+.shot-viewer-stage img[data-zoom] {
   cursor: zoom-in;
 }
 
-.cs-viewer-stage[data-actual] img {
+.shot-viewer-stage[data-actual] img {
   width: auto;
   max-width: none;
   max-height: none;
@@ -136,9 +136,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cs-shot::after,
-  .cs-viewer[open],
-  .cs-viewer-bar button {
+  .shot::after,
+  .shot-viewer[open],
+  .shot-viewer-bar button {
     transition: none;
     animation: none;
   }

@@ -1,0 +1,1331 @@
+/* Figures only the Earnings Season Desk case study uses. Yellow is the highlighter: it marks what a
+   person has checked, and nothing else. */
+
+/* The one yellow thing in the dark panel is the number somebody checked. */
+[data-project='earnings-desk'] .cs-beat[data-band] {
+  --cs-accent: var(--cs-on-dark);
+}
+
+[data-project='earnings-desk'] .cs-drawing {
+  stroke-width: 1.6;
+}
+
+/* ---------- Five places, one page ---------- */
+.ed-places {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(48px, 2fr) minmax(0, 5fr);
+}
+
+/* Equal rows, so each line on the drawing starts at the middle of its place. */
+.ed-places ul {
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+
+.ed-places li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 12px 24px;
+  border: 1px solid var(--cs-line);
+  border-top-width: 0;
+  background: var(--cs-raised);
+}
+
+.ed-places li:first-child {
+  border-top-width: 1px;
+  border-radius: 16px 16px 0 0;
+}
+
+.ed-places li:last-child {
+  border-radius: 0 0 16px 16px;
+}
+
+.ed-places svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ed-places path {
+  fill: none;
+  stroke: var(--cs-mid);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.ed-places > div {
+  align-self: center;
+  padding: 32px;
+  border-radius: 16px;
+  background: var(--cs-dark);
+  color: color-mix(in srgb, var(--cs-on-dark) 80%, var(--cs-dark));
+}
+
+.ed-places h4 {
+  color: var(--cs-on-dark);
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.ed-places h4 + p {
+  margin-top: 8px;
+}
+
+/* ---------- Rings of people ---------- */
+
+/* The drawing is as tall as the four rows beside it, so each line ends at the middle of its row. */
+.ed-rings {
+  display: grid;
+  grid-template-columns: 520px minmax(0, 1fr);
+  align-items: center;
+}
+
+.ed-rings svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.ed-rings svg > circle:nth-child(1),
+.ed-rings li:nth-child(1)::before {
+  fill: var(--cs-tint);
+  background: var(--cs-tint);
+}
+
+.ed-rings svg > circle:nth-child(2),
+.ed-rings li:nth-child(2)::before {
+  fill: var(--cs-fill);
+  background: var(--cs-fill);
+}
+
+.ed-rings svg > circle:nth-child(3),
+.ed-rings li:nth-child(3)::before {
+  fill: var(--cs-mid);
+  background: var(--cs-mid);
+}
+
+.ed-rings svg > circle:nth-child(4),
+.ed-rings li:nth-child(4)::before {
+  fill: var(--cs-dark);
+  background: var(--cs-dark);
+}
+
+.ed-rings g path {
+  stroke: var(--cs-ink);
+  stroke-width: 1.5;
+}
+
+/* On the dark circle the line starts in white. */
+.ed-rings g circle {
+  fill: var(--cs-ink);
+}
+
+.ed-rings g:last-child path {
+  stroke: url(#none) var(--cs-ink);
+}
+
+.ed-rings g:last-child circle {
+  fill: var(--cs-raised);
+}
+
+.ed-rings ul {
+  display: grid;
+  grid-template-rows: repeat(4, 100px);
+}
+
+.ed-rings li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding-left: 16px;
+}
+
+.ed-rings li > p {
+  color: var(--cs-ink);
+}
+
+/* ---------- Four tools ---------- */
+.ed-tools,
+.ed-gets {
+  width: 100%;
+  border-spacing: 8px;
+  margin: -8px;
+  width: calc(100% + 16px);
+  table-layout: fixed;
+  line-height: 24px;
+}
+
+.ed-tools tr > :first-child {
+  width: 148px;
+}
+
+.ed-tools :is(th, td),
+.ed-gets :is(th, td) {
+  padding: 0;
+  text-align: left;
+}
+
+.ed-tools tbody th,
+.ed-gets tbody th {
+  color: var(--cs-ink);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.cs-page .ed-tools thead th,
+.cs-page .ed-gets thead th {
+  padding-left: 20px;
+  font-weight: 400;
+}
+
+.ed-tools tbody tr {
+  height: 64px;
+}
+
+.ed-tools td {
+  height: inherit;
+}
+
+.ed-tools td > span {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 64px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: var(--cs-tint);
+  color: var(--cs-ink);
+}
+
+/* The hole each tool leaves. */
+.ed-tools td:last-child > span {
+  border: 2px dashed var(--cs-mid);
+  background: none;
+}
+
+.ed-tools [data-ours] td:is(*, :last-child) > span {
+  border: 0;
+  background: var(--cs-dark);
+  color: var(--cs-on-dark);
+}
+
+/* ---------- Answers out of ten ---------- */
+.ed-scores dl {
+  display: grid;
+  gap: 32px;
+}
+
+.ed-scores dl > div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.cs-page .ed-scores dt {
+  color: var(--cs-ink);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.ed-scores dd {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  color: var(--cs-ink);
+  white-space: nowrap;
+}
+
+.ed-scores .cs-dots {
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+
+.ed-scores .cs-dots i {
+  width: 40px;
+  height: 40px;
+}
+
+.ed-scores > p {
+  margin-top: 32px;
+}
+
+/* ---------- The case in three facts ---------- */
+.ed-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px;
+}
+
+.ed-facts strong {
+  display: block;
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ed-facts strong + p {
+  color: var(--cs-ink);
+}
+
+.ed-facts dl,
+.ed-away {
+  margin-top: 24px;
+}
+
+.ed-facts dl > div {
+  display: grid;
+  grid-template-columns: auto auto;
+  row-gap: 4px;
+  justify-content: space-between;
+}
+
+.ed-facts dl > div + div {
+  margin-top: 12px;
+}
+
+.ed-facts dd {
+  color: var(--cs-ink);
+  font-size: 16px;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-facts i {
+  grid-column: 1 / -1;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--cs-fill);
+}
+
+.ed-facts dl > div:last-child i {
+  background: var(--cs-accent);
+}
+
+.ed-away {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  color: var(--cs-ink);
+}
+
+.ed-away svg {
+  flex: none;
+  fill: none;
+  stroke: var(--cs-mid);
+  stroke-width: 2;
+}
+
+.ed-away circle {
+  stroke-dasharray: 5 5;
+}
+
+/* ---------- The morning ---------- */
+
+/* Three moments on one line, at the distance they really had. */
+.ed-clock {
+  display: grid;
+  grid-template-columns: var(--used) auto auto;
+  row-gap: 12px;
+  color: var(--cs-soft);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.ed-clock p:nth-child(3) {
+  justify-self: end;
+  text-align: right;
+}
+
+.ed-clock time {
+  display: block;
+  color: var(--cs-ink);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-clock > div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: var(--used) minmax(0, 1fr);
+  align-items: center;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--cs-tint);
+  color: var(--cs-ink);
+}
+
+.ed-clock i {
+  height: 100%;
+  border-radius: 8px 0 0 8px;
+  background: var(--cs-accent);
+}
+
+.ed-clock span {
+  padding: 0 16px;
+}
+
+/* Who has it, one after the other. */
+.ed-morning > ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--cs-line);
+}
+
+.ed-morning > ol ol {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.ed-morning > ol ol li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  padding: 4px 8px;
+  margin: 0 -8px;
+  border-radius: 8px;
+  color: var(--cs-ink);
+  line-height: 28px;
+}
+
+.ed-morning > ol time {
+  color: var(--cs-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-morning [data-checked],
+.ed-morning [data-checked] time {
+  background: var(--cs-ring);
+  color: var(--cs-dark);
+}
+
+/* ---------- What the priority is made of ---------- */
+.ed-score > div {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.cs-page .ed-score dt {
+  color: var(--cs-ink);
+  font-size: 18px;
+}
+
+.ed-score dd {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-right: 48px;
+  color: var(--cs-ink);
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-score i {
+  flex: none;
+  width: var(--size);
+  height: 24px;
+  margin-left: var(--from);
+  border-radius: 4px;
+  background: var(--cs-mid);
+}
+
+.ed-score [data-total] {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cs-line);
+}
+
+.cs-page .ed-score [data-total] :is(dt, dd) {
+  font-weight: 500;
+}
+
+.ed-score [data-total] i {
+  background: var(--cs-accent);
+}
+
+/* ---------- The margin, before and after the check ---------- */
+.ed-margin {
+  position: relative;
+}
+
+/* The forecast is one line through both rows. */
+.ed-margin > p {
+  height: 40px;
+  margin-left: 272px;
+  color: var(--cs-soft);
+  font-size: 16px;
+}
+
+.ed-margin > p > span {
+  display: block;
+  width: max-content;
+  margin-left: var(--forecast);
+  transform: translateX(-50%);
+}
+
+.ed-margin dl > div {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.cs-page .ed-margin dt {
+  color: var(--cs-ink);
+  font-size: 18px;
+}
+
+.ed-margin dt span {
+  display: block;
+  color: var(--cs-soft);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-margin dd {
+  position: relative;
+  height: 96px;
+}
+
+/* From the number up to the forecast. */
+.ed-margin dd::before {
+  content: '';
+  position: absolute;
+  top: 47px;
+  right: calc(100% - var(--forecast));
+  left: var(--value);
+  height: 2px;
+  background: var(--cs-mid);
+}
+
+.ed-margin dd::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--forecast);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--cs-soft);
+}
+
+.ed-margin dd strong {
+  position: absolute;
+  top: 20px;
+  left: var(--value);
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--cs-tint);
+  color: var(--cs-ink);
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+}
+
+.ed-margin [data-checked] dd strong {
+  background: var(--cs-ring);
+  color: var(--cs-dark);
+}
+
+.ed-margin dd > span {
+  position: absolute;
+  top: 32px;
+  left: calc(var(--forecast) + 20px);
+  color: var(--cs-ink);
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+/* ---------- Keys ---------- */
+.ed-keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 2fr)) minmax(0, 3fr);
+  gap: 24px;
+  color: var(--cs-ink);
+}
+
+.ed-keys kbd {
+  display: grid;
+  place-items: center;
+  height: 160px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: var(--cs-raised);
+  box-shadow: inset 0 0 0 1px var(--cs-line), inset 0 -8px 0 var(--cs-tint);
+  color: var(--cs-ink);
+  font: 500 64px/1 var(--font-sans);
+  letter-spacing: -0.03em;
+}
+
+.ed-keys [data-checked] kbd {
+  background: var(--cs-ring);
+  box-shadow: inset 0 0 0 1px var(--cs-line), inset 0 -8px 0 color-mix(in srgb, var(--cs-ink) 14%, var(--cs-ring));
+}
+
+/* The one that isn't there. */
+.ed-keys [data-missing] kbd {
+  box-sizing: border-box;
+  border: 2px dashed var(--cs-mid);
+  background: none;
+  box-shadow: none;
+  color: var(--cs-soft);
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+
+.ed-keys del {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- What the review changed ---------- */
+
+/* Small pieces of the wireframes, drawn at a size that can be read. */
+.ed-chip {
+  padding: 0 12px;
+  border: 1px solid var(--cs-mid);
+  border-radius: 14px;
+  color: var(--cs-ink);
+  font-size: 15px;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+.ed-press {
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--cs-dark);
+  color: var(--cs-on-dark);
+  font-size: 15px;
+  line-height: 36px;
+  white-space: nowrap;
+}
+
+.ed-press[data-look='off'] {
+  background: var(--cs-tint);
+  color: var(--cs-soft);
+}
+
+.ed-press[data-look='quiet'] {
+  border: 1px solid var(--cs-ink);
+  background: none;
+  color: var(--cs-ink);
+  line-height: 34px;
+}
+
+.ed-fixes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+.ed-fixes li > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ed-fixes li > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 144px;
+  padding: 16px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: var(--cs-tint);
+  color: var(--cs-ink);
+  text-align: center;
+}
+
+.ed-fixes li > div > div:nth-child(2) {
+  background: var(--cs-raised);
+  box-shadow: inset 0 0 0 1px var(--cs-line);
+}
+
+.ed-fixes .cs-sign {
+  position: absolute;
+  top: calc(50% - 16px);
+  left: calc(50% - 16px);
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--cs-bg);
+  color: var(--cs-ink);
+}
+
+.ed-column {
+  display: grid;
+  width: 88px;
+  font-size: 20px;
+  line-height: 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-column[data-way='start'] {
+  text-align: left;
+}
+
+.ed-column[data-way='end'] {
+  text-align: right;
+}
+
+/* The two greys of the wireframes. */
+.ed-grey {
+  color: #a1a1aa;
+  font-size: 18px;
+}
+
+.ed-grey[data-fixed] {
+  color: #63636c;
+}
+
+/* The steps that say what is left to do. */
+.ed-next {
+  display: grid;
+  gap: 4px;
+  color: var(--cs-soft);
+  font-size: 15px;
+  line-height: 28px;
+  text-align: left;
+  counter-reset: step;
+}
+
+.ed-next li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
+  counter-increment: step;
+}
+
+.ed-next li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--cs-mid);
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.ed-next li[data-now] {
+  color: var(--cs-ink);
+  font-weight: 500;
+}
+
+.ed-next li[data-now]::before {
+  border-color: var(--cs-dark);
+  background: var(--cs-dark);
+  color: var(--cs-on-dark);
+}
+
+.ed-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, 56px);
+  gap: 8px;
+}
+
+.ed-blocks i {
+  height: 32px;
+  box-sizing: border-box;
+  border: 1px solid var(--cs-mid);
+  border-radius: 8px;
+}
+
+.ed-blocks i[data-on] {
+  border-color: var(--cs-dark);
+  background: var(--cs-dark);
+}
+
+/* ---------- A morning that goes wrong ---------- */
+.ed-states {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+
+.ed-states li {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 12px;
+}
+
+.ed-states li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 168px;
+  padding: 24px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: var(--cs-raised);
+  box-shadow: inset 0 0 0 1px var(--cs-line);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.ed-states .ed-title {
+  color: var(--cs-ink);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.ed-states .ed-press {
+  margin-top: 8px;
+}
+
+.ed-progress {
+  width: 100%;
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 4px;
+  background: var(--cs-tint);
+}
+
+.ed-progress i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--cs-accent);
+}
+
+.ed-saved {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--cs-dark);
+  color: var(--cs-on-dark);
+}
+
+.ed-saved span {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- What each person gets ---------- */
+.ed-gets {
+  border-collapse: collapse;
+  margin: 0;
+  width: 100%;
+}
+
+.ed-gets tr > :first-child {
+  width: 148px;
+}
+
+.ed-gets td + td,
+.cs-page .ed-gets thead th:last-child {
+  width: 56%;
+}
+
+.ed-gets tbody tr {
+  border-top: 1px solid var(--cs-line);
+}
+
+.ed-gets thead :is(th, td) {
+  padding-bottom: 12px;
+}
+
+.ed-gets tbody :is(th, td) {
+  padding: 16px 24px 16px 0;
+}
+
+.cs-page .ed-gets thead th {
+  padding-left: 0;
+}
+
+.ed-gets td:last-child {
+  position: relative;
+  padding-left: 40px;
+  color: var(--cs-ink);
+  font-weight: 500;
+}
+
+.cs-page .ed-gets thead th:last-child {
+  padding-left: 40px;
+}
+
+.ed-gets .cs-sign {
+  position: absolute;
+  top: calc(50% - 8px);
+  left: 0;
+}
+
+/* ---------- Smaller windows ---------- */
+@media (max-width: 1100px) {
+  .ed-rings {
+    grid-template-columns: 416px minmax(0, 1fr);
+  }
+
+  .ed-rings ul {
+    grid-template-rows: repeat(4, 80px);
+  }
+
+  .ed-rings li {
+    gap: 16px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .ed-margin > p {
+    margin-left: 200px;
+  }
+
+  .ed-margin dl > div {
+    grid-template-columns: 168px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  /* No room for the lines, so each row carries the shade of its ring. */
+  .ed-rings {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .ed-rings svg {
+    width: 260px;
+  }
+
+  .ed-rings g {
+    display: none;
+  }
+
+  .ed-rings ul {
+    grid-template-rows: none;
+    gap: 16px;
+  }
+
+  .ed-rings li {
+    position: relative;
+    display: block;
+    padding-left: 32px;
+    font-size: 17px;
+  }
+
+  .ed-rings li::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--cs-line);
+  }
+
+  .ed-margin > p {
+    margin-left: 0;
+  }
+
+  .ed-margin dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .ed-margin dl > div + div {
+    margin-top: 24px;
+  }
+
+  .ed-scores .cs-dots i {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ed-scores .cs-dots {
+    gap: 8px;
+  }
+
+  .ed-scores dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .ed-facts {
+    gap: 32px;
+  }
+
+  .ed-facts strong {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .ed-states {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ed-keys {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .ed-keys [data-missing] {
+    grid-column: 1 / -1;
+  }
+
+  .ed-keys kbd {
+    height: 120px;
+    border-radius: 12px;
+    font-size: 48px;
+  }
+
+  .ed-keys [data-missing] kbd {
+    height: 72px;
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  /* What a place holds goes under its name. */
+  .ed-places li {
+    display: grid;
+    align-content: center;
+    justify-content: start;
+    padding: 8px 16px;
+  }
+
+  .ed-places > div {
+    padding: 24px;
+  }
+
+  .ed-places h4 {
+    font-size: 20px;
+  }
+
+  .ed-tools tr > :first-child,
+  .ed-gets tr > :first-child {
+    width: 104px;
+  }
+
+  .ed-tools tbody th,
+  .ed-gets tbody th {
+    font-size: 17px;
+    letter-spacing: 0;
+  }
+
+  .ed-tools td > span {
+    gap: 8px;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .cs-page .ed-tools thead th {
+    padding-left: 12px;
+  }
+
+  .ed-facts {
+    gap: 24px;
+  }
+
+  .ed-facts strong {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .ed-facts dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ed-away {
+    gap: 12px;
+  }
+
+  .ed-away svg {
+    width: 44px;
+  }
+
+  .ed-morning > ol {
+    gap: 24px;
+    margin-top: 32px;
+    padding-top: 24px;
+  }
+
+  .ed-morning > ol ol li {
+    display: block;
+    line-height: 24px;
+  }
+
+  .ed-morning > ol time {
+    display: block;
+    font-size: 16px;
+  }
+
+  .ed-score > div {
+    grid-template-columns: 184px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .cs-page .ed-score dt {
+    font-size: 17px;
+  }
+
+  .ed-margin dd strong {
+    font-size: 20px;
+    line-height: 32px;
+  }
+
+  .ed-margin dd::before {
+    top: 43px;
+  }
+
+  /* No room beside the line, so the gap goes under the number. */
+  .ed-margin dd > span {
+    top: 68px;
+    right: calc(100% - var(--forecast) + 12px);
+    left: auto;
+    font-size: 16px;
+  }
+
+  .ed-fixes {
+    gap: 32px 16px;
+  }
+
+  .ed-fixes li > div > div {
+    min-height: 136px;
+    padding: 12px 8px;
+  }
+
+  .ed-chip,
+  .ed-press {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+
+  .ed-next {
+    font-size: 14px;
+  }
+
+  /* Two of these share a row, so there is no room for the numbers. */
+  .ed-next li::before {
+    content: none;
+  }
+}
+
+/* Phones: one column. */
+@media (max-width: 560px) {
+  .ed-places {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ed-places svg {
+    display: none;
+  }
+
+  .ed-places li {
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 20px;
+  }
+
+  .ed-places > div {
+    position: relative;
+    justify-self: stretch;
+    margin-top: 32px;
+    padding: 24px 20px;
+  }
+
+  .ed-places > div::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 2px;
+    height: 32px;
+    background: var(--cs-mid);
+  }
+
+  .ed-rings {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .ed-rings svg {
+    width: 280px;
+    margin-left: -4px;
+  }
+
+  /* Each tool is its name over what it has and what it lacks. */
+  .ed-tools :is(table, tbody, tr, th, td),
+  .ed-tools {
+    display: block;
+    width: auto;
+    margin: 0;
+  }
+
+  .ed-tools thead {
+    display: none;
+  }
+
+  .ed-tools tr > :first-child {
+    width: auto;
+  }
+
+  .ed-tools tbody tr {
+    height: auto;
+  }
+
+  .ed-tools tbody tr + tr {
+    margin-top: 20px;
+  }
+
+  .ed-tools td {
+    margin-top: 4px;
+  }
+
+  .ed-tools td > span {
+    min-height: 0;
+    padding: 8px 12px;
+  }
+
+  .ed-scores .cs-dots i {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ed-scores .cs-dots {
+    gap: 6px;
+  }
+
+  .ed-scores dd {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .ed-facts,
+  .ed-morning > ol,
+  .ed-fixes,
+  .ed-states {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ed-facts strong {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .ed-facts dl > div {
+    grid-template-columns: auto auto;
+  }
+
+  .ed-next li::before {
+    content: counter(step);
+  }
+
+  .ed-clock {
+    font-size: 15px;
+  }
+
+  .ed-clock time {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .ed-clock span {
+    padding: 0 12px;
+  }
+
+  .ed-morning > ol ol li {
+    display: grid;
+    line-height: 28px;
+  }
+
+  .ed-score > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .ed-states {
+    gap: 24px;
+  }
+
+  .ed-states li > div {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .ed-keys kbd {
+    height: 88px;
+    font-size: 36px;
+  }
+
+  .ed-keys {
+    gap: 20px 12px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .ed-gets :is(table, thead, tbody, tr, th, td),
+  .ed-gets {
+    display: block;
+    width: auto;
+  }
+
+  .ed-gets thead {
+    display: none;
+  }
+
+  .ed-gets tbody tr {
+    padding: 16px 0;
+  }
+
+  .ed-gets tbody tr:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .ed-gets tbody tr:last-child {
+    padding-bottom: 0;
+  }
+
+  .ed-gets tr > :first-child,
+  .ed-gets td + td {
+    width: auto;
+  }
+
+  .ed-gets tbody :is(th, td) {
+    padding: 0;
+  }
+
+  .ed-gets tbody td:last-child {
+    margin-top: 4px;
+    padding-left: 28px;
+  }
+}

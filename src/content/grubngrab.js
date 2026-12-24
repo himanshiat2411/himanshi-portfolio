@@ -3,9 +3,6 @@
 // Result). Screens are keys into src/assets/grub-n-grab/screens.
 
 export const INTRO = {
-  title: 'Grub’n Grab, a campus app to buy, sell and swap with verified students',
-  tags: ['Academic project', 'Mobile app', 'C2C marketplace'],
-  hook: 'Buy, sell or swap, only with students you can trust.',
   stats: [
     { value: '10', label: 'students and graduates interviewed' },
     { value: '4', label: 'apps and groups compared' },
@@ -20,11 +17,6 @@ export const INTRO = {
   paragraphs: [
     'Grub’n Grab is a mobile marketplace for one college campus. Students **buy, sell or swap** books, clothes and everyday items with each other.',
     'I did the research, the flows, the design system and the final screens on my own, as a 16-week academic project.'
-  ],
-  facts: [
-    { label: 'Role', value: 'Sole designer and researcher' },
-    { label: 'Duration', value: '16 weeks' },
-    { label: 'Type', value: 'Academic project' }
   ]
 };
 

@@ -4,9 +4,6 @@
 // (src/assets/sylus/video, with a -portrait cut for phones).
 
 export const INTRO = {
-  title: 'Designing Sylus AI, a marketing CRM that learns your brand',
-  tags: ['Sylus AI', 'B2B SaaS', 'AI CRM'],
-  hook: 'Sylus learns, writes and plans.',
   stats: [
     { value: '1 link', label: 'to set up a whole brand' },
     { value: '3 answers', label: 'to plan a month of posts' },
@@ -25,19 +22,9 @@ export const INTRO = {
   ],
   // Shown right under the Problem / Solution / Result strip.
   context: {
-    facts: [
-      { label: 'Role', value: 'Sole product designer' },
-      { label: 'Timeline', value: '1.5 months' },
-      { label: 'Team', value: 'Founder + developers' }
-    ],
     constraint:
       'The founder needed the product ready fast, so there was no time for user research. I designed **30+ screens end to end** and made decisions using proven UX principles, competitor patterns and regular founder reviews.'
-  },
-  facts: [
-    { label: 'Role', value: 'Sole product designer' },
-    { label: 'Scope', value: 'Onboarding, Individual, Agency' },
-    { label: 'Output', value: 'Clickable prototype' }
-  ]
+  }
 };
 
 // The headline decisions, listed near the top so a skim shows them before the detail.

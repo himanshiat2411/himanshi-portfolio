@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 
+import CaseOpening from '../components/case/CaseOpening';
 import CaseNav from '../components/LineSidebar/CaseNav';
 import BackToTop from '../components/BackToTop';
 import Rich from '../components/Rich';
@@ -147,19 +147,10 @@ const GrubNGrab = () => {
     <ScreenViewerProvider>
       <VideoIntro src={introFilm} background="#000000" label="Grub’n Grab intro animation" />
       <CaseNav sections={NAV} theme={NAV_THEME} />
+      <CaseOpening id="gg-overview" project="grub-n-grab" />
       <div className="sy gg">
         <article className="sy-page">
-          <header id="gg-overview">
-            <p className="sy-crumb">
-              <Link to="/#work">Work</Link> / Grub’n Grab
-            </p>
-            <h1>{INTRO.title}</h1>
-            <p className="sy-tags">
-              {INTRO.tags.map(t => (
-                <span key={t}>{t}</span>
-              ))}
-            </p>
-            <p className="sy-hook">{INTRO.hook}</p>
+          <header>
             <dl className="sy-stats">
               {INTRO.stats.map(st => (
                 <div key={st.label}>
@@ -201,14 +192,6 @@ const GrubNGrab = () => {
                 </ul>
               </div>
             </section>
-            <dl className="sy-facts">
-              {INTRO.facts.map(f => (
-                <div key={f.label}>
-                  <dt>{f.label}</dt>
-                  <dd>{f.value}</dd>
-                </div>
-              ))}
-            </dl>
           </header>
 
           {/* Clickable prototype, right after the overview */}

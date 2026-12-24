@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 
+import CaseOpening from '../components/case/CaseOpening';
 import CaseNav from '../components/LineSidebar/CaseNav';
 import BackToTop from '../components/BackToTop';
 import Rich from '../components/Rich';
@@ -140,19 +140,10 @@ const Finworld = ({ live = 'inline' }) => {
     <ScreenViewerProvider>
       <FilmIntro background="#ffffff" flatBands />
       <CaseNav sections={NAV} theme={NAV_THEME} />
+      <CaseOpening id="fw-overview" project="finworld" />
       <div className="sy gg fw">
         <article className="sy-page">
-          <header id="fw-overview">
-            <p className="sy-crumb">
-              <Link to="/#work">Work</Link> / Finworld
-            </p>
-            <h1>{INTRO.title}</h1>
-            <p className="sy-tags">
-              {INTRO.tags.map(t => (
-                <span key={t}>{t}</span>
-              ))}
-            </p>
-            <p className="sy-hook">{INTRO.hook}</p>
+          <header>
             <dl className="sy-stats">
               {INTRO.stats.map(st => (
                 <div key={st.label}>
@@ -194,14 +185,6 @@ const Finworld = ({ live = 'inline' }) => {
                 </ul>
               </div>
             </section>
-            <dl className="sy-facts">
-              {INTRO.facts.map(f => (
-                <div key={f.label}>
-                  <dt>{f.label}</dt>
-                  <dd>{f.value}</dd>
-                </div>
-              ))}
-            </dl>
           </header>
 
           {/* Clickable prototype, right after the overview */}

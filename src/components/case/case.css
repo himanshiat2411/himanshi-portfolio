@@ -1,0 +1,2128 @@
+/* The layout every case study shares: a calm page that repeats one rhythm, a name, one line and one
+   picture. Chapters are the largest step, beats the next, details the smallest, so the names and lines
+   alone tell the story. The drawn figures are in figures.css.
+
+   Each project only brings its own colours. They are set on the page and on <body>, so the site bar
+   and the full-size pictures around the page match it too.
+     bg, raised, tint, fill, mid   paper, from the page itself to its strongest shade
+     accent                        links, the current step, the most important mark
+     ring                          only rings and lines around a point worth looking at
+     trace                         the drawn loops, when the ring is too pale for the paper
+     ink, text, soft               headings, reading text, labels
+     dark, on-dark                 the one dark panel, numbered pins and the picture viewer */
+
+/* Takshila: cream paper, plum ink, gold. */
+:is([data-project='takshila'], body:has([data-project='takshila'])) {
+  --cs-bg: #f5efe7;
+  --cs-raised: #fbf8f3;
+  --cs-tint: #ede0d6;
+  --cs-fill: #d3bfc0;
+  --cs-mid: #a38190;
+  --cs-accent: #6d3b54;
+  --cs-ring: #c09435;
+  --cs-ink: #2b1016;
+  --cs-text: #4b363b;
+  --cs-soft: #665055;
+  --cs-dark: #2b1016;
+  --cs-on-dark: #f5efe7;
+}
+
+/* Finworld: ledger paper and blue ink. */
+:is([data-project='finworld'], body:has([data-project='finworld'])) {
+  --cs-bg: #f3f5fa;
+  --cs-raised: #ffffff;
+  --cs-tint: #e4eaf6;
+  --cs-fill: #c2d2f3;
+  --cs-mid: #7f92bb;
+  --cs-accent: #1c55d9;
+  --cs-ring: #2266ff;
+  --cs-ink: #1d2134;
+  --cs-text: #41475c;
+  --cs-soft: #596077;
+  --cs-dark: #13182b;
+  --cs-on-dark: #f3f5fa;
+}
+
+/* Earnings Season Desk: newsprint grey, black, and the yellow of a highlighter. */
+:is([data-project='earnings-desk'], body:has([data-project='earnings-desk'])) {
+  --cs-bg: #f3f3ef;
+  --cs-raised: #ffffff;
+  --cs-tint: #e6e6df;
+  --cs-fill: #cfcfc6;
+  --cs-mid: #8c8c84;
+  --cs-accent: #0d0d0d;
+  --cs-ring: #ecf13b;
+  --cs-trace: #0d0d0d;
+  --cs-ink: #0d0d0d;
+  --cs-text: #3e3e3a;
+  --cs-soft: #5d5d57;
+  --cs-dark: #0d0d0d;
+  --cs-on-dark: #f3f3ef;
+}
+
+/* Grub'n Grab: campus green on second-hand paper. */
+:is([data-project='grub-n-grab'], body:has([data-project='grub-n-grab'])) {
+  --cs-bg: #f4f6ec;
+  --cs-raised: #ffffff;
+  --cs-tint: #e4ebcf;
+  --cs-fill: #c8d7a5;
+  --cs-mid: #7d9a7c;
+  --cs-accent: #024a3f;
+  --cs-ring: #a8bf3c;
+  --cs-ink: #0b2a24;
+  --cs-text: #35504a;
+  --cs-soft: #506760;
+  --cs-dark: #023a32;
+  --cs-on-dark: #f4f6ec;
+}
+
+/* Sylus AI: a studio wall, with the product's own violet. */
+:is([data-project='sylus-ai'], body:has([data-project='sylus-ai'])) {
+  --cs-bg: #f7f3f7;
+  --cs-raised: #ffffff;
+  --cs-tint: #ede2ee;
+  --cs-fill: #dcc2e0;
+  --cs-mid: #a07aa8;
+  --cs-accent: #8d0a86;
+  --cs-ring: #c56ed4;
+  --cs-ink: #241a26;
+  --cs-text: #4a4050;
+  --cs-soft: #64596a;
+  --cs-dark: #2a1033;
+  --cs-on-dark: #f7f3f7;
+}
+
+:is(.cs-page, body:has(.cs-page)) {
+  --cs-line: color-mix(in srgb, var(--cs-ink) 14%, transparent);
+  --cs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-page {
+  padding: 104px max(24px, calc((100% - 1080px) / 2)) 96px;
+  overflow-x: clip;
+  background: var(--cs-bg);
+  color: var(--cs-text);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* ---------- Text ---------- */
+:where(.cs-page) :where(h1, h2, h3, h4, h5, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.cs-page) :where(ul, ol) {
+  list-style: none;
+}
+
+:where(.cs-page) :where(h2, h3, h4, h5) {
+  color: var(--cs-ink);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+:where(.cs-page) h2 {
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+:where(.cs-page) h3 {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+:where(.cs-page) h4 {
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+:where(.cs-page) h5 {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+:where(.cs-page) :where(p, li, dd, td) {
+  text-wrap: pretty;
+}
+
+:where(.cs-page) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* A part of a picture. --ratio: the shape of that part. */
+.cs-crop {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--ratio, 4 / 3);
+  border-radius: 16px;
+  background: var(--cs-raised);
+}
+
+.cs-crop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--cs-line);
+  border-radius: inherit;
+}
+
+.cs-crop img {
+  position: absolute;
+  max-width: none;
+}
+
+.cs-page :is(strong, b) {
+  padding: 0;
+  background: none;
+  color: var(--cs-ink);
+  font-weight: 500;
+}
+
+.cs-page .cs-small,
+.cs-page :is(dt, figcaption, thead) {
+  color: var(--cs-soft);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.cs-page :is(p, li) > a {
+  color: var(--cs-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.cs-page :is(p, li) > a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.cs-button {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: var(--cs-ink);
+  color: var(--cs-bg);
+  font-weight: 500;
+  line-height: 24px;
+  text-decoration: none;
+  transition: background-color 0.15s var(--cs-ease);
+}
+
+.cs-button:hover {
+  background: color-mix(in srgb, var(--cs-ink) 84%, var(--cs-bg));
+}
+
+/* The second of two buttons. */
+.cs-button[data-quiet] {
+  background: color-mix(in srgb, var(--cs-ink) 8%, transparent);
+  color: var(--cs-ink);
+}
+
+.cs-button[data-quiet]:hover {
+  background: color-mix(in srgb, var(--cs-ink) 14%, transparent);
+}
+
+.cs-page :is(a, button, [data-wide] > div):focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 4px;
+}
+
+/* Only for screen readers. */
+.cs-unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A chapter takes the focus when the reader jumps to it, which needs no ring around it. */
+.cs-page :is(section, div, li):focus {
+  outline: none;
+}
+
+/* Waiting to come in, see reveal.js. On paper everything is there. */
+@media screen {
+  .cs-page [data-wait]:not(.cs-beat) {
+    opacity: 0;
+  }
+
+  .cs-page .cs-beat[data-wait]::before {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- The site bar and footer, around a case study ---------- */
+
+/* It scrolls away here, because the chapter bar is the one that stays. */
+body:has(.cs-page) .nav {
+  --text: var(--cs-ink);
+  --bg: var(--cs-bg);
+  --line: var(--cs-line);
+  --border-strong: color-mix(in srgb, var(--cs-ink) 28%, transparent);
+  --accent: var(--cs-accent);
+
+  position: absolute;
+  background: none;
+  color: var(--text);
+}
+
+body:has(.cs-page) .nav[data-open] {
+  background: var(--bg);
+}
+
+/* The dark footer starts at a visible edge here, so it needs its own space above the words. */
+body:has(.cs-page:not(.cs-top)) .footer {
+  padding-top: 88px;
+}
+
+/* ---------- Opening ---------- */
+.cs-hero h1 {
+  color: var(--cs-ink);
+  font-weight: 500;
+}
+
+/* The project's name is small, because what came of it matters more. */
+.cs-name,
+.cs-headline {
+  display: block;
+}
+
+.cs-name {
+  margin-bottom: 24px;
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+
+.cs-logo {
+  display: block;
+  height: 24px;
+  margin-bottom: 28px;
+  aspect-ratio: var(--ratio);
+  background: var(--cs-ink);
+  font-size: 0;
+  -webkit-mask: var(--logo) left center / contain no-repeat;
+  mask: var(--logo) left center / contain no-repeat;
+}
+
+.cs-headline {
+  max-width: 1000px;
+  font-size: 56px;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.cs-hero-words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: 32px 80px;
+  align-items: start;
+  margin-top: 40px;
+}
+
+.cs-summary {
+  max-width: 600px;
+}
+
+.cs-summary p + p {
+  margin-top: 16px;
+}
+
+.cs-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* The first fact lines up with the first line of the summary. */
+.cs-facts {
+  margin-top: -12px;
+}
+
+.cs-facts > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--cs-line);
+}
+
+.cs-facts > div:last-child {
+  border-bottom: 1px solid var(--cs-line);
+}
+
+.cs-facts dd {
+  color: var(--cs-ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.cs-hero > .cs-scene {
+  margin-top: 56px;
+}
+
+/* The story in four pictures, with the numbers under them. */
+.cs-brief,
+.cs-hero > .cs-numbers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+
+.cs-hero > .cs-brief {
+  margin-top: 56px;
+}
+
+.cs-brief .cs-small {
+  margin-top: 16px;
+}
+
+.cs-brief .cs-small + p {
+  margin-top: 4px;
+  color: var(--cs-ink);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.cs-hero > .cs-numbers {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--cs-line);
+}
+
+.cs-hero > .cs-numbers strong {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cs-hero > .cs-numbers span {
+  margin-top: 4px;
+  color: var(--cs-soft);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ---------- Chapter bar ---------- */
+.cs-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin-top: 56px;
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+  border-bottom: 1px solid var(--cs-line);
+  background: var(--cs-bg);
+}
+
+.cs-bar ul {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.cs-bar ul::-webkit-scrollbar {
+  display: none;
+}
+
+/* The longest case studies still fit on one line. */
+.cs-bar ul:has(> li:nth-child(9)) {
+  gap: 16px;
+}
+
+.cs-bar ul:has(> li:nth-child(9)) a {
+  gap: 6px;
+}
+
+.cs-bar li > a {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 16px 0;
+  color: var(--cs-soft);
+  font-size: 16px;
+  line-height: 24px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s var(--cs-ease);
+}
+
+.cs-bar li > a:hover {
+  color: var(--cs-ink);
+}
+
+.cs-bar li > a[aria-current] {
+  color: var(--cs-ink);
+}
+
+/* A chapter's number, on a disc while it is being read, and a tick once it has been. */
+.cs-bar-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 0.15s var(--cs-ease),
+    color 0.15s var(--cs-ease);
+}
+
+.cs-bar a[aria-current] .cs-bar-mark {
+  background: var(--cs-accent);
+  color: var(--cs-bg);
+}
+
+.cs-bar-mark svg {
+  fill: none;
+  stroke: var(--cs-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: cs-tick 0.4s var(--cs-ease);
+}
+
+@keyframes cs-tick {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.cs-bar a[aria-current] svg {
+  stroke: currentColor;
+}
+
+/* The line under a chapter fills up as it is read. */
+.cs-bar li > a::before,
+.cs-bar li > a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+}
+
+.cs-bar a[aria-current]::before {
+  background: var(--cs-fill);
+}
+
+.cs-bar li > a::after {
+  background: var(--cs-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.cs-bar a[aria-current]::after {
+  transform: scaleX(var(--read, 0));
+}
+
+.cs-bar a[data-read]::after {
+  transform: none;
+}
+
+.cs-bar li > a:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Reached with the keyboard, a control stops clear of this bar and of the buttons floating at the bottom. */
+.cs-chapter :where(a, button) {
+  scroll-margin-block: 80px;
+}
+
+/* ---------- Chapters and beats ---------- */
+
+/* A chapter opens on a full-width band with its name, so there is no doubt where one ends and the next
+   begins. Its beats follow, each with its own name under a line. */
+.cs-chapter {
+  margin-top: 120px;
+}
+
+/* Right under the chapter bar, which is 57px high. */
+.cs-page :is(.cs-chapter, .cs-beat) {
+  scroll-margin-top: 57px;
+}
+
+.cs-bar + .cs-chapter {
+  margin-top: 0;
+}
+
+.cs-opener {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  gap: 40px 96px;
+  align-items: start;
+  margin-inline: calc(50% - 50vw);
+  padding: 72px calc(50vw - 50%);
+  background: var(--cs-tint);
+}
+
+/* No list beside it. */
+.cs-opener > :only-child {
+  grid-column: 1 / -1;
+}
+
+.cs-opener h2 {
+  margin-top: 8px;
+}
+
+.cs-opener p:not(.cs-small) {
+  max-width: 600px;
+  margin-top: 16px;
+  text-wrap: balance;
+}
+
+.cs-page .cs-lead {
+  color: var(--cs-ink);
+  text-wrap: balance;
+}
+
+.cs-opener .cs-lead:not(.cs-small) {
+  margin-top: 24px;
+  font-size: 24px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+/* What's inside a chapter, in order. */
+.cs-inside {
+  padding: 20px 24px 8px;
+  border-radius: 16px;
+  background: var(--cs-raised);
+}
+
+.cs-inside ol {
+  margin-top: 12px;
+  counter-reset: beat;
+}
+
+.cs-inside li {
+  border-top: 1px solid var(--cs-line);
+  counter-increment: beat;
+}
+
+.cs-page .cs-inside a {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  padding: 8px 0;
+  color: var(--cs-ink);
+  font-weight: 500;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.cs-inside a::before {
+  content: counter(beat);
+  color: var(--cs-soft);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-page .cs-inside a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.cs-chapter > :not(.cs-opener) {
+  margin-top: 64px;
+}
+
+.cs-chapter > .cs-beat {
+  position: relative;
+  margin-top: 96px;
+  padding-top: 33px;
+}
+
+/* The line a beat starts at. It draws itself from the left. */
+.cs-beat::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--cs-line);
+  transform-origin: left;
+  transition: transform 0.9s var(--cs-ease);
+}
+
+/* The first beat has the band above it instead, and the dark panel its own edge. */
+.cs-opener + .cs-beat::before,
+.cs-beat[data-band]::before {
+  content: none;
+}
+
+.cs-opener + .cs-beat:not([data-band]) {
+  margin-top: 32px;
+}
+
+/* The name of a beat, and which one it is. */
+.cs-words > div {
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.cs-words > div p {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-words > p {
+  max-width: 700px;
+  margin-top: 16px;
+}
+
+/* The one line to take away. */
+.cs-words > .cs-lead {
+  max-width: 800px;
+  margin-top: 8px;
+  font-size: 24px;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+:is(.cs-beat, .cs-feature) > * + * {
+  margin-top: 40px;
+}
+
+.cs-chapter .cs-sub {
+  margin-top: 56px;
+}
+
+.cs-sub > h3 {
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.cs-sub > * + * {
+  margin-top: 24px;
+}
+
+.cs-sub > h4 + p {
+  max-width: 700px;
+  margin-top: 8px;
+}
+
+/* Which problem from earlier a part is for, with the same drawing. */
+.cs-words > .cs-solves {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 24px;
+  color: var(--cs-soft);
+  font-size: 16px;
+}
+
+.cs-solves > svg {
+  flex: none;
+  width: 56px;
+}
+
+.cs-solves strong {
+  color: var(--cs-ink);
+  font-weight: 500;
+}
+
+.cs-beat > .cs-caption {
+  margin-top: 16px;
+  color: var(--cs-soft);
+  font-size: 16px;
+}
+
+/* What the pictures leave out, behind one quiet row. */
+.cs-detail {
+  border-block: 1px solid var(--cs-line);
+}
+
+.cs-detail summary {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  color: var(--cs-soft);
+  font-size: 16px;
+  line-height: 24px;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.15s var(--cs-ease);
+}
+
+.cs-detail summary::-webkit-details-marker {
+  display: none;
+}
+
+.cs-detail:is(:hover, [open]) summary {
+  color: var(--cs-ink);
+}
+
+.cs-detail summary svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 0.2s var(--cs-ease);
+}
+
+.cs-detail[open] summary svg {
+  rotate: 180deg;
+}
+
+.cs-detail > div {
+  padding: 8px 0 32px;
+}
+
+.cs-detail[open] > div {
+  animation: cs-open 0.3s var(--cs-ease);
+}
+
+@keyframes cs-open {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+.cs-detail p {
+  max-width: 700px;
+}
+
+.cs-detail p + p {
+  margin-top: 16px;
+}
+
+.cs-detail p + dl {
+  margin-top: 32px;
+}
+
+.cs-detail dl > div {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 700px);
+  gap: 4px 32px;
+  padding: 16px 0;
+  border-top: 1px solid var(--cs-line);
+}
+
+.cs-page .cs-detail dt {
+  color: var(--cs-ink);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* The one dark panel, for the decision the project is about. */
+.cs-beat[data-band] {
+  --cs-bg: var(--cs-dark);
+  --cs-raised: color-mix(in srgb, var(--cs-on-dark) 8%, var(--cs-dark));
+  --cs-tint: color-mix(in srgb, var(--cs-on-dark) 12%, var(--cs-dark));
+  --cs-ink: var(--cs-on-dark);
+  --cs-text: color-mix(in srgb, var(--cs-on-dark) 86%, var(--cs-dark));
+  --cs-soft: color-mix(in srgb, var(--cs-on-dark) 72%, var(--cs-dark));
+  --cs-line: color-mix(in srgb, var(--cs-on-dark) 20%, transparent);
+  --cs-accent: color-mix(in srgb, var(--cs-ring) 72%, var(--cs-on-dark));
+  --cs-fill: color-mix(in srgb, var(--cs-on-dark) 28%, var(--cs-dark));
+  --cs-on-accent: var(--cs-dark);
+
+  margin-inline: calc(50% - 50vw);
+  padding: 88px calc(50vw - 50%);
+  background: var(--cs-bg);
+  color: var(--cs-text);
+}
+
+/* ---------- Pictures ---------- */
+.cs-shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: var(--cs-raised);
+  cursor: zoom-in;
+}
+
+/* A hairline drawn over the picture, so white screens keep an edge on the cream page. */
+.cs-shot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--cs-line);
+  border-radius: inherit;
+  transition: border-color 0.15s var(--cs-ease);
+}
+
+.cs-shot:hover::after {
+  border-color: var(--cs-mid);
+}
+
+.cs-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.cs-shot img[data-part] {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+.cs-shot svg {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--cs-dark);
+  fill: none;
+  stroke: var(--cs-on-dark);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Screen recordings and films. */
+.cs-clip,
+.cs-film video {
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--cs-raised);
+}
+
+.cs-clip {
+  position: relative;
+  box-shadow: 0 0 0 1px var(--cs-line);
+}
+
+:is(.cs-clip, .cs-film) video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cs-film video {
+  height: auto;
+}
+
+.cs-film figcaption {
+  margin-top: 16px;
+}
+
+.cs-clip button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--cs-dark);
+  color: var(--cs-on-dark);
+  font: 500 16px/1.5 var(--font-sans);
+  cursor: pointer;
+}
+
+.cs-clip button svg {
+  fill: currentColor;
+}
+
+.cs-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cs-three img {
+  width: 100%;
+  aspect-ratio: 44 / 41;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.cs-three h4 {
+  margin-top: 16px;
+}
+
+.cs-three .cs-shot img {
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.cs-three .cs-shot + p {
+  margin-top: 12px;
+}
+
+/* Pictures of different shapes, side by side at one height. */
+.cs-fit {
+  display: flex;
+  gap: 24px;
+}
+
+.cs-fit > * {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+}
+
+.cs-fit > img {
+  border-radius: 16px;
+}
+
+.cs-fit figcaption {
+  margin-top: 12px;
+}
+
+.cs-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.cs-pair figcaption {
+  margin-bottom: 12px;
+}
+
+.cs-pair .cs-shot + figcaption {
+  margin: 12px 0 0;
+}
+
+/* Phone screens in a row. */
+.cs-phones {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+.cs-phones .cs-shot {
+  border-radius: 24px;
+}
+
+.cs-phones h4 {
+  margin-top: 12px;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+/* A row of six, so pictures can take a third, a half or all of it. */
+.cs-gallery {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 48px 24px;
+}
+
+.cs-gallery > li {
+  grid-column: span var(--span, 3);
+}
+
+.cs-gallery h4 {
+  margin-top: 16px;
+}
+
+.cs-gallery .cs-pinned + p {
+  margin-top: 12px;
+  color: var(--cs-soft);
+  font-size: 16px;
+}
+
+/* ---------- Numbers ---------- */
+
+.cs-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 40px;
+}
+
+.cs-numbers[data-count='4'] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cs-numbers strong {
+  display: block;
+  color: var(--cs-ink);
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cs-numbers span {
+  display: block;
+  margin-top: 12px;
+  color: var(--cs-ink);
+}
+
+.cs-numbers .cs-small {
+  margin-top: 4px;
+}
+
+/* What went well beside what I'd change, each a few words. */
+.cs-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cs-columns > div {
+  padding: 32px;
+  border-radius: 16px;
+  background: var(--cs-raised);
+}
+
+.cs-columns ul {
+  margin-top: 20px;
+}
+
+.cs-columns li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  color: var(--cs-ink);
+}
+
+.cs-columns li + li {
+  margin-top: 12px;
+}
+
+.cs-columns .cs-sign {
+  color: var(--cs-accent);
+  transform: translateY(2px);
+}
+
+/* ---------- Explaining a decision ---------- */
+.cs-decision {
+  container-type: inline-size;
+}
+
+/* What there was, and what there is now, joined by an arrow. */
+.cs-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cs-switch > div {
+  padding: 24px 40px 28px 32px;
+  border-radius: 16px;
+  background: var(--cs-tint);
+}
+
+.cs-switch > div + div {
+  position: relative;
+  padding: 24px 32px 28px 40px;
+  background: var(--cs-accent);
+}
+
+.cs-switch dd {
+  margin-top: 4px;
+  color: var(--cs-ink);
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.cs-page .cs-switch > div + div :is(dt, dd) {
+  color: var(--cs-on-accent, var(--cs-bg));
+}
+
+.cs-switch .cs-sign {
+  position: absolute;
+  top: calc(50% - 20px);
+  left: -24px;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--cs-bg);
+  color: var(--cs-ink);
+}
+
+/* What it gives, what it costs, and the rule it follows. */
+.cs-weigh {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 8px;
+}
+
+.cs-weigh:has(> :nth-child(3)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.cs-weigh > div:not(:last-child) {
+  padding-right: 24px;
+}
+
+.cs-switch + .cs-weigh {
+  margin-top: 24px;
+}
+
+.cs-weigh > div {
+  position: relative;
+  padding-left: 48px;
+}
+
+.cs-weigh .cs-sign {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--cs-tint);
+  color: var(--cs-accent);
+}
+
+.cs-weigh dt {
+  line-height: 32px;
+}
+
+.cs-weigh dd {
+  color: var(--cs-ink);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+/* ---------- Cards ---------- */
+
+/* One large card with two beside it, or rows of equal ones. The picture runs to the edges of its card. */
+.cs-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cs-page .cs-cards a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--cs-raised);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s var(--cs-ease);
+}
+
+.cs-page .cs-cards a:hover {
+  background: var(--cs-tint);
+}
+
+/* Its edge. Many screens have the colour of the page. */
+.cs-cards a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--cs-line);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.cs-cards .cs-crop {
+  flex: none;
+  border-radius: 0;
+}
+
+.cs-cards .cs-crop::after {
+  border-width: 0 0 1px;
+}
+
+.cs-cards a > div {
+  padding: 20px 24px 24px;
+}
+
+.cs-cards h4 {
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.cs-cards h4 + p {
+  margin-top: 4px;
+}
+
+.cs-cards[data-count='4'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Five are two large ones above three smaller ones. */
+.cs-cards[data-count='5'] {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.cs-cards[data-count='5'] > li {
+  grid-column: span 2;
+}
+
+.cs-cards[data-count='5'] > li:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+@media (min-width: 901px) {
+  .cs-cards[data-count='3'] > li:first-child {
+    grid-row: span 2;
+    grid-column: span 2;
+  }
+
+  .cs-cards[data-count='3'] > li:first-child h4 {
+    font-size: 24px;
+    letter-spacing: -0.01em;
+  }
+
+  .cs-cards[data-count='3'] > li:first-child a > div {
+    padding: 24px 32px 32px;
+  }
+}
+
+/* The smaller decisions, in one row under the cards. */
+.cs-links {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.cs-links li {
+  padding: 16px 0;
+  border-top: 1px solid var(--cs-line);
+}
+
+/* ---------- The end ---------- */
+.cs-more {
+  margin-top: 96px;
+  padding-top: 88px;
+  border-top: 1px solid var(--cs-line);
+}
+
+.cs-more h2 {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cs-more > header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.cs-more > header a {
+  color: var(--cs-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.cs-more > header a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.cs-more ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 24px;
+  margin-top: 40px;
+}
+
+.cs-more li > a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cs-more h3 {
+  margin-top: 16px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.cs-more a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cs-page .back-to-top button:hover {
+  border-color: var(--cs-ink);
+  background: var(--cs-ink);
+  color: var(--cs-bg);
+  opacity: 1;
+}
+
+/* ---------- Full-size pictures ---------- */
+.cs-viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--cs-dark);
+  color: var(--cs-on-dark);
+  font-family: var(--font-sans);
+}
+
+.cs-viewer[open] {
+  display: flex;
+  flex-direction: column;
+  animation: cs-viewer 0.2s var(--cs-ease);
+}
+
+@keyframes cs-viewer {
+  from {
+    opacity: 0;
+  }
+}
+
+.cs-viewer-bar {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 12px 16px;
+}
+
+.cs-viewer-bar button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--cs-on-dark) 14%, transparent);
+  color: inherit;
+  font: 500 16px/1.5 var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s var(--cs-ease);
+}
+
+.cs-viewer-bar button:hover {
+  background: color-mix(in srgb, var(--cs-on-dark) 24%, transparent);
+}
+
+.cs-viewer-stage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 0 16px 16px;
+  overflow: auto;
+}
+
+.cs-viewer-stage img {
+  flex: none;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+  border-radius: 8px;
+}
+
+/* Wide boards fit the window whole; tall pages fit its width and scroll. */
+.cs-viewer-stage img[data-wide] {
+  width: auto;
+  max-height: 100%;
+}
+
+.cs-viewer-stage img[data-zoom] {
+  cursor: zoom-in;
+}
+
+.cs-viewer-stage[data-actual] img {
+  width: auto;
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+/* ---------- Wide windows ---------- */
+@media (min-width: 901px) {
+  /* A part of the product is seen in one go: its screen, the decision beside it, and the notes under both. */
+  .cs-feature[data-split] {
+    display: grid;
+    grid-template-columns: var(--split, minmax(0, 2fr) minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  .cs-feature[data-split] > .cs-beside {
+    display: contents;
+  }
+
+  .cs-feature[data-split] > *,
+  .cs-feature[data-split] > .cs-beside > * {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .cs-feature[data-split] > :first-child {
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+
+  .cs-feature[data-split] > .cs-decision {
+    grid-area: 1 / 2;
+  }
+
+  /* Phone screens are tall, so their notes go under the decision instead. */
+  .cs-feature[data-split]:has(> .cs-beside) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .cs-feature[data-split] > .cs-beside > :first-child {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  .cs-feature[data-split] > .cs-beside > .cs-notes {
+    grid-area: 2 / 2;
+    align-content: start;
+    padding-top: 24px;
+    border-top: 1px solid var(--cs-line);
+  }
+
+  /* A decision with three things to weigh is taller than its screen, so the notes stay under the screen. */
+  .cs-feature[data-split]:has(> .cs-decision > .cs-weigh > :nth-child(3)) > .cs-notes {
+    grid-column: 1;
+  }
+
+  .cs-feature[data-split]:has(> .cs-notes) > .cs-decision:has(> .cs-weigh > :nth-child(3)) {
+    grid-row: 1 / span 2;
+  }
+
+  .cs-feature[data-under] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 40px 24px;
+  }
+
+  .cs-feature[data-under] > * {
+    margin-top: 0;
+  }
+
+  .cs-feature[data-under] > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .cs-feature[data-under] > .cs-notes {
+    align-content: start;
+  }
+
+  .cs-shot[data-wide] {
+    aspect-ratio: var(--wide) !important;
+  }
+
+  .cs-feature[data-split] > .cs-sub {
+    margin-top: 24px;
+  }
+
+  .cs-words:has(> .cs-solves) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 48px;
+  }
+
+  .cs-words:has(> .cs-solves) > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .cs-words > .cs-solves {
+    grid-area: 2 / 2;
+    align-self: center;
+    margin-top: 8px;
+  }
+}
+
+/* ---------- Smaller windows ---------- */
+
+@media (max-width: 1100px) {
+  /* The links that don't fit run off the edge of the screen, which shows there are more. */
+  .cs-bar ul {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: calc(50vw - 50%);
+    scroll-padding-inline: calc(50vw - 50%);
+  }
+
+  .cs-opener {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 304px);
+    column-gap: 48px;
+  }
+
+  .cs-numbers {
+    column-gap: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .cs-headline,
+  :where(.cs-page) h2 {
+    font-size: 44px;
+    letter-spacing: -0.03em;
+  }
+
+  /* In one column the picture comes before the facts, so the first screen isn’t only words. */
+  .cs-hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cs-hero-words {
+    display: contents;
+  }
+
+  .cs-summary {
+    max-width: 720px;
+    margin-top: 40px;
+  }
+
+  .cs-hero > .cs-scene {
+    order: 1;
+    margin-top: 40px;
+  }
+
+  .cs-facts {
+    order: 2;
+    margin-top: 32px;
+  }
+
+  .cs-hero > :is(.cs-brief, .cs-numbers) {
+    order: 3;
+  }
+
+  .cs-brief,
+  .cs-hero > .cs-numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-numbers[data-count='4'] {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cs-numbers strong {
+    font-size: 40px;
+  }
+
+  .cs-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-cards[data-count='3'] > li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .cs-cards[data-count='3'] > li:first-child .cs-crop {
+    --ratio: 4 / 3 !important;
+  }
+
+  .cs-cards[data-count='5'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-cards[data-count='5'] > li:is(*, :nth-child(-n + 2)) {
+    grid-column: auto;
+  }
+
+  /* The last of five has a row to itself, so its picture goes beside its words. */
+  .cs-cards[data-count='5'] > li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .cs-page .cs-cards[data-count='5'] > li:last-child a {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .cs-cards[data-count='5'] > li:last-child .cs-crop {
+    width: 50%;
+  }
+
+  .cs-cards[data-count='5'] > li:last-child .cs-crop::after {
+    border-width: 0 1px 0 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .cs-page {
+    padding-top: 104px;
+    padding-bottom: 72px;
+    font-size: 17px;
+  }
+
+  :where(.cs-page) h2 {
+    font-size: 36px;
+  }
+
+  :where(.cs-page) h3,
+  .cs-more h2 {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  :where(.cs-page) h4,
+  .cs-sub > h3 {
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+
+  .cs-name {
+    margin-bottom: 16px;
+  }
+
+  .cs-logo {
+    margin-bottom: 20px;
+  }
+
+  .cs-headline {
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .cs-summary {
+    margin-top: 24px;
+  }
+
+  /* Two buttons fit side by side on most phones. */
+  .cs-button {
+    padding-inline: 16px;
+    font-size: 16px;
+  }
+
+  .cs-actions {
+    margin-top: 24px;
+  }
+
+  .cs-facts > div {
+    padding: 8px 0;
+  }
+
+  .cs-hero > .cs-scene {
+    margin-top: 32px;
+  }
+
+  .cs-facts {
+    margin-top: 24px;
+  }
+
+  .cs-hero > .cs-brief {
+    margin-top: 32px;
+  }
+
+  .cs-brief,
+  .cs-hero > .cs-numbers {
+    gap: 24px 16px;
+  }
+
+  .cs-brief .cs-small {
+    margin-top: 12px;
+  }
+
+  .cs-columns {
+    gap: 16px;
+  }
+
+  .cs-columns > div {
+    padding: 24px;
+  }
+
+  .cs-switch > div {
+    padding: 20px 32px 20px 20px;
+  }
+
+  .cs-switch > div + div {
+    padding: 20px 20px 20px 32px;
+  }
+
+  .cs-switch dd {
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+
+  .cs-weigh:has(> :nth-child(3)) {
+    column-gap: 16px;
+  }
+
+  .cs-weigh > div:not(:last-child) {
+    padding-right: 0;
+  }
+
+  .cs-weigh > div {
+    padding-left: 36px;
+  }
+
+  .cs-weigh .cs-sign {
+    width: 24px;
+    height: 24px;
+    padding: 5px;
+  }
+
+  .cs-weigh dt {
+    line-height: 24px;
+  }
+
+  .cs-weigh dd {
+    font-size: 16px;
+  }
+
+  .cs-detail dl > div {
+    grid-template-columns: 168px minmax(0, 1fr);
+    column-gap: 24px;
+  }
+
+  .cs-page .cs-detail dt {
+    font-size: 17px;
+  }
+
+  .cs-cards {
+    gap: 16px;
+  }
+
+  .cs-cards a > div {
+    padding: 16px 20px 20px;
+  }
+
+  .cs-cards h4 {
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+
+  .cs-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-gallery {
+    gap: 32px 16px;
+  }
+
+  /* Thirds are too small here, so a longer row of screens goes two by two. */
+  .cs-gallery:has(> :nth-child(4)) > li {
+    grid-column: span 3;
+  }
+
+  .cs-gallery:has(> :nth-child(4)) > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .cs-phones {
+    gap: 32px 16px;
+  }
+
+  .cs-phones:has(> :nth-child(4)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cs-bar {
+    margin-top: 40px;
+  }
+
+  .cs-bar ul {
+    margin-inline: -24px;
+    padding-inline: 24px;
+  }
+
+  .cs-more {
+    margin-top: 72px;
+    padding-top: 56px;
+  }
+
+  .cs-chapter {
+    margin-top: 88px;
+  }
+
+  .cs-opener {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 48px;
+  }
+
+  .cs-opener p:not(.cs-small) {
+    margin-top: 12px;
+  }
+
+  .cs-opener .cs-lead:not(.cs-small) {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+
+  /* The list gets two columns, read down the first and then the second. */
+  .cs-inside ol {
+    display: grid;
+    grid-template-rows: repeat(var(--half), auto);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    column-gap: 24px;
+  }
+
+  .cs-chapter > :not(.cs-opener) {
+    margin-top: 48px;
+  }
+
+  .cs-chapter > .cs-beat {
+    margin-top: 72px;
+    padding-top: 25px;
+  }
+
+  .cs-opener + .cs-beat:not([data-band]) {
+    margin-top: 24px;
+  }
+
+  .cs-words > p {
+    margin-top: 12px;
+  }
+
+  .cs-words > .cs-lead {
+    margin-top: 4px;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  :is(.cs-beat, .cs-feature) > * + * {
+    margin-top: 28px;
+  }
+
+  .cs-chapter .cs-sub {
+    margin-top: 40px;
+  }
+
+  .cs-beat[data-band] {
+    padding-block: 56px;
+  }
+
+  .cs-three {
+    gap: 12px;
+  }
+
+  .cs-three img {
+    border-radius: 12px;
+  }
+
+  .cs-three h4 {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+
+  .cs-fit {
+    gap: 12px;
+  }
+
+  .cs-pair {
+    gap: 12px;
+  }
+
+  /* App screens with small print need the full width. */
+  .cs-pair[data-stack='early'] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .cs-shot {
+    border-radius: 12px;
+  }
+
+  .cs-numbers,
+  .cs-numbers[data-count='4'] {
+    gap: 32px 24px;
+  }
+
+  .cs-numbers strong {
+    font-size: 32px;
+  }
+
+  .cs-hero > .cs-numbers strong {
+    font-size: 24px;
+  }
+}
+
+/* Phones: one column. */
+@media (max-width: 560px) {
+  .cs-inside ol {
+    display: block;
+  }
+
+  .cs-brief,
+  .cs-columns,
+  .cs-detail dl > div,
+  .cs-cards:is(*, [data-count]),
+  .cs-links,
+  .cs-gallery,
+  .cs-more ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-numbers[data-count='3'] {
+    gap: 12px;
+  }
+
+  .cs-cards[data-count='3'] > li:first-child .cs-crop {
+    --ratio: 6 / 5 !important;
+  }
+
+  .cs-page .cs-cards[data-count='5'] > li:last-child a {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cs-cards[data-count='5'] > li:last-child .cs-crop {
+    width: auto;
+  }
+
+  .cs-cards[data-count='5'] > li:last-child .cs-crop::after {
+    border-width: 0 0 1px;
+  }
+
+  .cs-solves > svg {
+    width: 48px;
+  }
+
+  /* A picture and its words side by side, so the whole story fits one screen. */
+  .cs-brief li {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 16px;
+    align-items: center;
+  }
+
+  .cs-brief .cs-small {
+    margin-top: 0;
+  }
+
+  .cs-gallery:is(*, :has(> :nth-child(4))) > li {
+    grid-column: auto;
+  }
+
+  .cs-phones:is(*, :has(> :nth-child(4))) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-phones:has(> :only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Supporting screens stay in pairs, under the ones that matter most. */
+  .cs-gallery[data-pairs] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-gallery[data-pairs='thirds'] > li:not([style*='--span: 2']) {
+    grid-column: 1 / -1;
+  }
+
+  .cs-gallery[data-pairs] > li[style*='--span: 2']:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  /* Three phones fit a row, and five take two. */
+  .cs-phones:is(:has(> :nth-child(3):last-child), :has(> :nth-child(5))) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+
+  .cs-fit:has(figure) {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .cs-pair[data-stack] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+/* Between a phone and a wide window, no row of screens ends in a hole. */
+@media (min-width: 561px) and (max-width: 900px) {
+  .cs-gallery[data-across] > li {
+    grid-column: span 3;
+  }
+
+  .cs-gallery[data-across]:has(> :nth-child(5)) > li:nth-child(n + 3) {
+    grid-column: span 2;
+  }
+
+  .cs-feature[data-under]:has(> .cs-phones > :nth-child(5)) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+
+  .cs-feature[data-under]:has(> .cs-phones > :nth-child(5)) > .cs-phones {
+    display: contents;
+  }
+
+  .cs-feature[data-under]:has(> .cs-phones > :nth-child(5)) > .cs-notes {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    margin-top: 0;
+    padding-left: 16px;
+  }
+
+  .cs-feature[data-under]:has(> .cs-phones > :nth-child(5)) > .cs-decision {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+}
+
+/* A decision beside its screen, or on a phone: one under the other, with the arrow pointing down. */
+@container (max-width: 512px) {
+  .cs-switch,
+  .cs-weigh:is(*, :has(> :nth-child(3))) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-switch > div,
+  .cs-switch > div + div {
+    padding: 20px;
+  }
+
+  .cs-switch > div + div {
+    padding-top: 28px;
+  }
+
+  .cs-switch .cs-sign {
+    top: -24px;
+    left: calc(50% - 20px);
+    rotate: 90deg;
+  }
+
+  .cs-weigh > div:not(:last-child) {
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-bar ul {
+    scroll-behavior: auto;
+  }
+
+  .cs-page *,
+  .cs-viewer[open] {
+    transition: none;
+    animation: none;
+  }
+}

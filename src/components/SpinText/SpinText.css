@@ -1,0 +1,49 @@
+.spin {
+  position: relative;
+  display: inline-flex;
+  gap: 0.28em;
+  line-height: 24px;
+}
+
+/* The words themselves, for screen readers, search and copying. */
+.spin-words {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.spin-word {
+  display: inline-flex;
+}
+
+/* A window as wide as its own letter, one line high. */
+.spin-letter {
+  position: relative;
+  height: 24px;
+  overflow: clip;
+  overflow-clip-margin: 1px;
+}
+
+.spin-letter::before {
+  content: attr(data-letter);
+  visibility: hidden;
+}
+
+.spin-reel {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 2em;
+  margin-left: -1em;
+}
+
+.spin-reel > span::before {
+  content: attr(data-letter);
+  display: block;
+  height: 24px;
+}

@@ -41,8 +41,8 @@ const Viewer = ({ shot, onClose }) => {
   };
 
   return (
-    <dialog ref={dialogRef} className="cs-viewer" aria-label={shot.alt} onClose={onClose}>
-      <div className="cs-viewer-bar">
+    <dialog ref={dialogRef} className="shot-viewer" aria-label={shot.alt} onClose={onClose}>
+      <div className="shot-viewer-bar">
         {canZoom && (
           <button type="button" onClick={toggle}>
             {actual ? 'Fit to screen' : 'Show actual size'}
@@ -55,7 +55,7 @@ const Viewer = ({ shot, onClose }) => {
       {/* Clicking beside the picture closes it. */}
       <div
         ref={stageRef}
-        className="cs-viewer-stage"
+        className="shot-viewer-stage"
         data-actual={actual ? '' : undefined}
         onClick={e => e.target === e.currentTarget && dialogRef.current.close()}
       >
@@ -89,7 +89,7 @@ export const Shot = ({ src, width, height, alt, dense }) => {
   return (
     <button
       type="button"
-      className="cs-shot"
+      className="shot"
       style={{ aspectRatio: `${width} / ${height}` }}
       aria-label={`Enlarge: ${alt}`}
       aria-haspopup="dialog"

@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 
 import { PROJECTS } from '../../content/projects';
-import Screens from './Screens';
+import Scene from '../case/Scene';
+import SpinText from '../SpinText/SpinText';
 import './Work.css';
 
 // The projects on the home page, one to a row: its screens on a card, and beside them the same lines in
@@ -9,7 +10,7 @@ import './Work.css';
 const Project = ({ project: p }) => (
   <article className="work-row">
     <Link className="work-picture" to={p.to} style={{ '--stage': p.color }} tabIndex={-1} aria-hidden="true">
-      <Screens id={p.id} />
+      <Scene id={p.id} standing />
     </Link>
     <div>
       <p className="work-what">{p.what}</p>
@@ -22,7 +23,7 @@ const Project = ({ project: p }) => (
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
           <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
         </svg>
-        Read case study
+        <SpinText>Read case study</SpinText>
       </Link>
       <p className="work-time">{p.minutes} min read</p>
     </div>

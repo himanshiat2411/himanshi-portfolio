@@ -1,4 +1,5 @@
-// Every project, in the order the home page shows them.
+// Every project, in the order the home page shows them. The home page and "More projects" at the end of
+// the Earnings Season Desk case study read this list.
 //   what: what it is, in a few words.
 //   role and when: the job title and dates of an internship, or the kind of project and how long I had.
 //   did: what I did there, in one line. The case study tells it in full.
@@ -15,7 +16,8 @@ export const PROJECTS = [
     when: 'May 2026 – Dec 2026',
     did: 'Halved the clicks to check out, and designed an AI that asks first',
     minutes: 15,
-    color: '#541a2c'
+    color: '#541a2c',
+    headline: 'Jewelry anyone can design, with AI'
   },
   {
     id: 'sylus-ai',
@@ -26,7 +28,8 @@ export const PROJECTS = [
     when: 'Mar 2026 – Apr 2026',
     did: 'Designed all 30+ screens on my own, with a setup that starts from one link',
     minutes: 6,
-    color: 'linear-gradient(160deg, #381546, #6a1f52 45%, #b84c45)'
+    color: 'linear-gradient(160deg, #381546, #6a1f52 45%, #b84c45)',
+    headline: 'Paste your website, get a month of posts'
   },
   {
     id: 'finworld',
@@ -37,7 +40,20 @@ export const PROJECTS = [
     when: '55-hour design sprint, 2026',
     did: 'Turned a spreadsheet into one dashboard for beginners and experts',
     minutes: 6,
-    color: '#1a49c4'
+    color: '#1a49c4',
+    headline: 'Financial models anyone can read'
+  },
+  {
+    id: 'earnings-desk',
+    to: '/work/earnings-season-desk',
+    name: 'Earnings Season Desk',
+    what: 'Investment research app',
+    role: 'Solo designer',
+    when: '48-hour design exercise, 2026',
+    did: 'Put the source beside every number the AI reads, so people can check it',
+    minutes: 11,
+    color: '#33332f',
+    headline: 'Every AI number checked before the market opens'
   },
   {
     id: 'grub-n-grab',
@@ -48,6 +64,7 @@ export const PROJECTS = [
     when: '16-week college project',
     did: 'Interviewed 10 people, then designed an app only verified students can join',
     minutes: 6,
-    color: '#024a3f'
+    color: '#024a3f',
+    headline: 'Campus thrift, built on what students said'
   }
 ];
