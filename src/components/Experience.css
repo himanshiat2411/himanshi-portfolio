@@ -37,18 +37,17 @@
   right: calc(-50% - 32px + var(--dot) / 2);
   left: calc(50% + var(--dot) / 2);
   height: 2px;
-  background: #333333;
-  transform-origin: left;
-  transition: transform 0.8s var(--ease);
+  background: linear-gradient(var(--text), var(--text)) no-repeat 0 0 / var(--fill, 100%) 100% #333333;
+  transition: background-size 0.25s ease-out;
 }
 
-.experience li:nth-child(2)::after {
-  transition-delay: 0.3s;
+/* A job the line hasn't reached yet, see Experience.jsx. */
+.experience li > * {
+  transition: opacity 0.4s var(--ease);
 }
 
-/* The line is drawn as the jobs fade in, see ScrollFade. */
-.experience ol.fade:not(.fade-in) li::after {
-  transform: scale(0, 1);
+.experience li[data-off] > * {
+  opacity: 0.4;
 }
 
 /* The rows are shared, so the dates stay level when a job title takes two lines. */
@@ -67,14 +66,19 @@
   left: calc(50% - var(--dot) / 2);
   width: var(--dot);
   height: var(--dot);
-  border: 2px solid var(--dim);
+  border: 2px solid var(--text);
   border-radius: 50%;
   background: var(--bg);
+  transition: border-color 0.4s var(--ease), background-color 0.4s var(--ease);
 }
 
 .experience li[data-now]::before {
-  border-color: var(--text);
   background: var(--text);
+}
+
+.experience li[data-off]::before {
+  border-color: var(--dim);
+  background: var(--bg);
 }
 
 .experience h3 {
@@ -145,11 +149,7 @@
     left: calc(var(--dot) / 2 - 1px);
     width: 2px;
     height: auto;
-    transform-origin: top;
-  }
-
-  .experience ol.fade:not(.fade-in) li::after {
-    transform: scale(1, 0);
+    background-size: 100% var(--fill, 100%);
   }
 
   .experience li {
