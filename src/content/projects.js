@@ -28,7 +28,7 @@ export const PROJECTS = [
     when: '55-hour design sprint, 2026',
     did: 'Turned a spreadsheet into one dashboard for beginners and experts',
     minutes: 6,
-    color: '#1a49c4',
+    color: '#09090b',
     headline: 'Financial models anyone can read'
   },
   {
@@ -64,7 +64,7 @@ export const PROJECTS = [
     when: 'Mar 2026 – Apr 2026',
     did: 'Designed all 30+ screens on my own, with a setup that starts from one link',
     minutes: 6,
-    color: 'linear-gradient(160deg, #381546, #6a1f52 45%, #b84c45)',
+    color: '#f0d9ec',
     headline: 'Paste your website, get a month of posts'
   }
 ];

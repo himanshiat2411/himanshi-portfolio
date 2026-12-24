@@ -94,6 +94,8 @@ const SIZES = {
     'user-designer': [440, 410]
   },
   'finworld': {
+    'thumb-back': [1624, 1120],
+    'thumb-device': [1624, 1120],
     'iterations/dashboard-1': [1440, 1024],
     'iterations/dashboard-2': [1440, 1024],
     'iterations/dashboard-3': [1440, 1024],
@@ -181,6 +183,9 @@ const SIZES = {
     'thumb-device': [1624, 1120]
   },
   'sylus': {
+    'thumb-back': [1624, 1120],
+    'thumb-device': [1624, 1120],
+    'thumb-cards': [1624, 1120],
     'add-client': [1363, 838],
     'agency-onboarding': [1363, 838],
     'agency-overview': [1440, 1209],

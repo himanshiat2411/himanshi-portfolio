@@ -10,7 +10,9 @@ import './Scene.css';
 //   at: [left, top, width] on a stage of 812 × 560. 'thumb-back' and 'thumb-device' both fill
 //   the card: the background, and the device in front of it with nothing around it.
 //   zoom: this piece grows a little when the card is hovered, from this point.
-//   The hands in Earnings Season Desk's are a photo from Unsplash (photo-1577097448019-f2c490de57b3).
+//   From Unsplash: the hands in Earnings Season Desk's (photo-1577097448019-f2c490de57b3) and the
+//   laptops in Finworld's (photo-1785245560617-d1ece651e966) and Sylus AI's (photo-1770048792336-e2ca27785b12).
+//   Sylus AI's 'thumb-cards' are the small cards in front of the laptop.
 // Both:
 //   box: the part of the picture to show, [x, y, width, height] in its own pixels.
 //   lift: in front of the main screen. phone: a phone screen, with rounder corners. flush: square corners.
@@ -30,7 +32,10 @@ const SCENES = {
       { pic: 'screens/dashboard', box: [400, 88, 1400, 1192], at: [300, 56, 840], small: [150, 40, 620] },
       { pic: 'screens/preview', box: [440, 430, 780, 480], at: [40, 290, 460], small: [24, 230, 360], lift: true }
     ],
-    standing: [{ pic: 'screens/dashboard', at: [86, 176, 640], zoom: '50% 100%' }]
+    standing: [
+      { pic: 'thumb-back', at: [0, 0, 812], flush: true },
+      { pic: 'thumb-device', at: [0, 0, 812], flush: true, zoom: '55% 62%' }
+    ]
   },
   'earnings-desk': {
     from: 'earnings-desk',
@@ -50,7 +55,11 @@ const SCENES = {
       { pic: 'brand-vibe', box: [190, 262, 984, 532], at: [40, 280, 540], small: [24, 230, 420], lift: true },
       { pic: 'post-preview', box: [584, 256, 480, 720], at: [760, 150, 280], small: [400, 110, 180], lift: true }
     ],
-    standing: [{ pic: 'post-preview', at: [86, 176, 640], zoom: '50% 100%' }]
+    standing: [
+      { pic: 'thumb-back', at: [0, 0, 812], flush: true },
+      { pic: 'thumb-device', at: [0, 0, 812], flush: true, zoom: '50% 92%' },
+      { pic: 'thumb-cards', at: [0, 0, 812], flush: true }
+    ]
   },
   'grub-n-grab': {
     from: 'grub-n-grab',
