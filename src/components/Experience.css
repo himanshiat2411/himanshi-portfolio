@@ -7,14 +7,17 @@
   margin: 0;
 }
 
+/* The same small label as the one over the projects. */
 .experience-over {
   color: var(--dim);
-  font-size: 18px;
-  line-height: 28px;
+  font: 400 12px/1.5 var(--font-mono);
+  letter-spacing: 3px;
+  text-indent: 3px;
+  text-transform: uppercase;
 }
 
 .experience .section-heading {
-  margin-top: 12px;
+  margin-top: 20px;
 }
 
 /* One line joins the jobs, from the first dot to the last. */
@@ -176,7 +179,6 @@
 }
 
 @media (max-width: 560px) {
-  .experience-over,
   .experience li p {
     font-size: 16px;
     line-height: 24px;
