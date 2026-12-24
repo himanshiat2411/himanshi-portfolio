@@ -40,7 +40,7 @@ export const PROJECTS = [
     when: '48-hour design exercise, 2026',
     did: 'Put the source beside every number the AI reads, so people can check it',
     minutes: 11,
-    color: '#33332f',
+    color: '#141414',
     headline: 'Every AI number checked before the market opens'
   },
   {

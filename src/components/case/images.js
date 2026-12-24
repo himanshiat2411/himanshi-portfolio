@@ -132,7 +132,8 @@ const SIZES = {
     'version-1': [1600, 1000],
     'version-2': [1600, 1000],
     'version-3': [1600, 1000],
-    'views': [2000, 1250]
+    'views': [2000, 1250],
+    'thumb': [1624, 1120]
   },
   'grub-n-grab': {
     'iterations/empty': [780, 1688],
@@ -174,7 +175,8 @@ const SIZES = {
     'screens/upload-2': [813, 1758],
     'screens/upload': [813, 1758],
     'screens/verify': [813, 1758],
-    'screens/welcome': [813, 1758]
+    'screens/welcome': [813, 1758],
+    'thumb': [1624, 1120]
   },
   'sylus': {
     'add-client': [1363, 838],

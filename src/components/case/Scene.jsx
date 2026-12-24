@@ -7,7 +7,8 @@ import './Scene.css';
 //   at: [left, top, width] on a stage of 1080 × 620. small: the same on the 600 × 480 stage of narrow
 //   windows.
 // standing: the project on the home page, with its screens standing on the bottom edge of the card.
-//   at: [left, top, width] on a stage of 812 × 560.
+//   at: [left, top, width] on a stage of 812 × 560. 'thumb' is one finished picture that fills the card.
+//   The hands in Earnings Season Desk's are a photo from Unsplash (photo-1577097448019-f2c490de57b3).
 // Both:
 //   box: the part of the picture to show, [x, y, width, height] in its own pixels.
 //   lift: in front of the main screen. phone: a phone screen, with rounder corners. flush: square corners.
@@ -35,7 +36,7 @@ const SCENES = {
       { pic: 'board', box: [320, 64, 1680, 1186], at: [220, 56, 900], small: [110, 40, 720] },
       { pic: 'numbers', box: [396, 738, 876, 436], at: [40, 300, 560], small: [24, 220, 460], lift: true }
     ],
-    standing: [{ pic: 'numbers', box: [360, 84, 1640, 1166], at: [86, 176, 640] }]
+    standing: [{ pic: 'thumb', at: [0, 0, 812], flush: true }]
   },
   'sylus-ai': {
     from: 'sylus',
@@ -54,11 +55,7 @@ const SCENES = {
       { pic: 'screens/swaps', at: [704, 96, 264], small: [456, 40, 200], phone: true },
       { pic: 'screens/product', box: [64, 1372, 872, 270], at: [56, 400, 400], small: [152, 312, 376], lift: true }
     ],
-    standing: [
-      { pic: 'screens/home', at: [62, 216, 212], phone: true },
-      { pic: 'screens/product', box: [0, 0, 1000, 2164], at: [300, 176, 212], phone: true },
-      { pic: 'screens/swaps', at: [538, 216, 212], phone: true }
-    ]
+    standing: [{ pic: 'thumb', at: [0, 0, 812], flush: true }]
   }
 };
 
