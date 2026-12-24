@@ -33,6 +33,7 @@ const Project = ({ project: p }) => (
 const Work = () => (
   <section className="work" id="work">
     <div className="container">
+      <p className="work-over">Work</p>
       <h2 className="section-heading">
         Projects I’ve <em>designed</em>
       </h2>

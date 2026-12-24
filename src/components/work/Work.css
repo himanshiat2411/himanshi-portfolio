@@ -12,6 +12,17 @@
   text-align: center;
 }
 
+/* The small label over the heading, like the one over how I design. */
+.work .work-over {
+  margin-bottom: 20px;
+  color: var(--dim);
+  font: 400 12px/1.5 var(--font-mono);
+  letter-spacing: 3px;
+  text-indent: 3px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
 .work :is(h3, p) {
   margin: 0;
 }
