@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { Link } from 'react-router-dom';
 
+import ProcessCards from './ProcessCards';
 import './Process.css';
 
 // Node positions in the 1200 × 440 drawing.
@@ -113,6 +114,7 @@ const Process = () => {
             </g>
           </svg>
         </div>
+        <ProcessCards />
 
         <Link className="process-more" to="/how-i-design">
           Know more about it →

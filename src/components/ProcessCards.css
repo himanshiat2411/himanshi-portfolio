@@ -1,0 +1,123 @@
+/* How I design as five cards to swipe, only on phones. Wider screens keep the drawing. */
+.pc {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .process .process-drawing,
+  .process .process-draw {
+    display: none;
+  }
+
+  .pc {
+    display: block;
+    margin: 32px calc(50% - 50vw);
+  }
+
+  /* The next card always shows at the side, so it is clear there is more. */
+  .pc-row {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    padding: 0 16px;
+    overflow-x: auto;
+    list-style: none;
+    outline: none;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 16px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .pc-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pc-row li {
+    flex: 0 0 min(80vw, 340px);
+    box-sizing: border-box;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #141414;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .pc-row:focus-visible li {
+    border-color: var(--text);
+  }
+
+  .pc-row svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 24px;
+    overflow: visible;
+    fill: none;
+    stroke: #4a4a4a;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pc-row .pc-way,
+  .pc-row .pc-tip {
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+
+  .pc-row h3 {
+    margin: 0;
+    color: var(--text);
+    font: 500 20px/28px var(--font-sans);
+  }
+
+  .pc-row p {
+    min-height: 48px;
+    margin: 4px 0 0;
+    color: var(--soft);
+    font: 400 16px/24px var(--font-sans);
+  }
+
+  .pc-dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .pc-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: #4a4a4a;
+    transition: background-color 0.2s;
+  }
+
+  .pc-dots i[data-on] {
+    background: var(--text);
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .pc-row path.pc-way,
+  .pc-row .pc-way path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.45, 0.05, 0.35, 1) 0.15s;
+  }
+
+  .pc-row .pc-tip {
+    opacity: 0;
+    transition: opacity 0.2s 1.6s;
+  }
+
+  .pc-row [data-drawn] path.pc-way,
+  .pc-row [data-drawn] .pc-way path {
+    stroke-dashoffset: 0;
+  }
+
+  .pc-row [data-drawn] .pc-tip {
+    opacity: 1;
+  }
+}
