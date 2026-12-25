@@ -15,7 +15,7 @@ const TAP = 8;
 
 // leaves: what is on each page, the cover first. at: the page on top. onPage: the page on top changed.
 // render: draws a page.
-const PhoneBook = ({ leaves, at, onPage, editing, onEditing, onDeselect, onReset, render, tray, ghost }) => {
+const PhoneBook = ({ leaves, at, onPage, editing, onEditing, onDeselect, onReset, render, picked, tray, ghost }) => {
   const track = useRef(null);
   const sheets = useRef([]);
   const start = useRef(null);
@@ -113,7 +113,7 @@ const PhoneBook = ({ leaves, at, onPage, editing, onEditing, onDeselect, onReset
   const turn = by => goTo((move.current.to ?? at) + by);
 
   const down = e => {
-    if (editing) onDeselect();
+    if (editing || picked) onDeselect();
     else if (e.isPrimary) start.current = { x: e.clientX, y: e.clientY };
   };
   const up = e => {

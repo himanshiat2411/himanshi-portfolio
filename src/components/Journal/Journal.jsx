@@ -83,7 +83,7 @@ const Item = ({ item, page, lifted, onSelect, onMove, onDrop, children }) => {
   const st = item.kind === 'sticker' ? STICKERS[item.type] : null;
   return (
     <div
-      className={`jr-item jr-item--${item.kind}${item.tall ? ' is-tall' : ''}${lifted ? ' is-lifted' : ''}`}
+      className={`jr-item jr-item--${item.kind}${item.tall ? ' is-tall' : ''}${item.added ? ' is-added' : ''}${lifted ? ' is-lifted' : ''}`}
       style={{
         left: `${item.x}%`,
         top: `${item.y}%`,
@@ -197,7 +197,7 @@ const Journal = ({ photos, pages }) => {
   };
   const add = (page, type, x, y) => {
     const id = `s${uid++}`;
-    setItems(all => ({ ...all, [page]: [...(all[page] || []), { id, kind: 'sticker', type, x: clamp(x), y: clamp(y), rot: Math.round(Math.random() * 24 - 12), size: 1 }] }));
+    setItems(all => ({ ...all, [page]: [...(all[page] || []), { id, kind: 'sticker', type, x: clamp(x), y: clamp(y), rot: Math.round(Math.random() * 24 - 12), size: 1, added: true }] }));
     setSelected({ page: String(page), id });
   };
   const reset = () => {
@@ -248,6 +248,9 @@ const Journal = ({ photos, pages }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ghost?.type, ghost?.sx]);
 
+  // On a phone, a sticker that is tapped gets a small remove button.
+  const picked = selected && (items[selected.page] || []).find(s => s.id === selected.id && s.kind === 'sticker');
+
   const itemLayer = page => (
     <div className="jr-items">
       {(items[page] || []).map(it => {
@@ -269,6 +272,22 @@ const Journal = ({ photos, pages }) => {
           </Item>
         );
       })}
+      {phone && picked && selected.page === String(page) && !lifted && (
+        <div className="jrp-pick" style={{ left: `${picked.x}%`, top: `${picked.y}%`, '--w': STICKERS[picked.type].w, aspectRatio: STICKERS[picked.type].ar }}>
+          <button
+            type="button"
+            className={`${picked.x > 74 ? 'is-left' : ''}${picked.y < 14 ? ' is-low' : ''}`}
+            aria-label={`Remove ${STICKERS[picked.type].label}`}
+            onPointerDown={e => e.stopPropagation()}
+            onPointerUp={e => e.stopPropagation()}
+            onClick={removeSelected}
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      )}
     </div>
   );
 
@@ -342,7 +361,7 @@ const Journal = ({ photos, pages }) => {
   const sel = selected && (items[selected.page] || []).find(s => s.id === selected.id);
   const selLabel = sel ? (sel.kind === 'photo' ? 'Photo' : STICKERS[sel.type].label) : null;
 
-  // On a phone: the sticker tray, the tools for what is picked, and the book itself.
+  // On a phone: the sticker tray and the book itself.
   const trayGrid = (
     <div className="jr-tray-grid">
       {STICKER_KEYS.map(k => (
@@ -350,25 +369,6 @@ const Journal = ({ photos, pages }) => {
           <span style={{ aspectRatio: STICKERS[k].ar }}>{STICKERS[k].svg}</span>
         </button>
       ))}
-    </div>
-  );
-  const tools = (
-    <div className="jr-tools-row">
-      <button type="button" disabled={!sel} onClick={() => edit(s => ({ ...s, rot: s.rot - 15 }))}>
-        Rotate left
-      </button>
-      <button type="button" disabled={!sel} onClick={() => edit(s => ({ ...s, rot: s.rot + 15 }))}>
-        Rotate right
-      </button>
-      <button type="button" disabled={!sel} onClick={() => edit(s => ({ ...s, size: Math.max(0.5, s.size - 0.15) }))}>
-        Smaller
-      </button>
-      <button type="button" disabled={!sel} onClick={() => edit(s => ({ ...s, size: Math.min(2, s.size + 0.15) }))}>
-        Bigger
-      </button>
-      <button type="button" disabled={!sel || sel.kind === 'photo'} onClick={removeSelected}>
-        Remove
-      </button>
     </div>
   );
   const ghostSticker = ghost && (
@@ -398,7 +398,8 @@ const Journal = ({ photos, pages }) => {
           reset();
         }}
         render={content => renderSide(content, 'right')}
-        tray={sel ? tools : trayGrid}
+        picked={!!picked}
+        tray={trayGrid}
         ghost={ghostSticker}
       />
     );

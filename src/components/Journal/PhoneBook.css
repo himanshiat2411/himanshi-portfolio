@@ -102,9 +102,58 @@
   background: #1c1c1c;
 }
 
-/* Out of the way of a finger until the stickers are out. */
-.jrp-book:not(.is-editing) .jr-item {
+/* Out of the way of a finger until the stickers are out. The ones a visitor added can always be tapped. */
+.jrp-book:not(.is-editing) .jr-item:not(.is-added) {
   pointer-events: none;
+}
+
+.jrp-book:not(.is-editing) .jr-item.is-added {
+  touch-action: pan-y;
+}
+
+/* The remove button on the corner of the sticker that is picked. */
+.jrp-pick {
+  position: absolute;
+  z-index: 5;
+  width: calc(var(--jr-w) * 0.2 * var(--w));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.jrp-pick button {
+  position: absolute;
+  top: -26px;
+  right: -26px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+  place-items: center;
+}
+
+.jrp-pick button.is-left {
+  right: auto;
+  left: -26px;
+}
+
+.jrp-pick button.is-low {
+  top: auto;
+  bottom: -26px;
+}
+
+.jrp-pick svg {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 7px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #141414;
 }
 
 /* As large as the page allows, whatever the shape of the phone. */
@@ -233,20 +282,6 @@
   max-width: 100%;
 }
 
-.jrp-tray .jr-tools-row {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.jrp-tray .jr-tools-row button {
-  grid-column: span 2;
-  min-height: 52px;
-  padding: 0 4px;
-  border-radius: 8px;
-  font: 500 14px/20px var(--font-sans);
-}
-
 /* A phone that shows desktop sites draws everything small, so what is touched is made larger. */
 @media (min-width: 761px) and (max-aspect-ratio: 6 / 10) {
   .jr.jr--phone {
@@ -255,7 +290,8 @@
   }
 
   .jrp-bar,
-  .jrp-tray {
+  .jrp-tray,
+  .jrp-pick button {
     zoom: 2.2;
   }
 
