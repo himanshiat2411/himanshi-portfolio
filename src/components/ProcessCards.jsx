@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import './ProcessCards.css';
 
-// How I design, on a phone: five cards to swipe, in place of the wide drawing. Everything grey is the mess of
+// How I design, in five cards: side by side on a laptop, swiped on a phone. Everything grey is the mess of
 // the work, and the one green line is the way through it. The drawings are 280 x 200.
 const KNOT = 'M224,98C201,105 108,147 86,139C64,131 70,60 91,51C113,41 214,62 215,80C217,99 120,164 98,163C76,163 62,93 83,76C104,59 219,53 226,63C232,72 147,137 123,132C100,127 66,41 83,33C100,25 213,66 224,82C235,99 168,133 147,133C127,132 92,91 98,81C105,70 174,59 186,70C197,82 192,150 169,150C145,151 38,88 45,73C52,58 192,47 211,62C229,77 179,158 157,163C135,167 63,104 78,88C92,72 230,52 242,65C253,78 175,160 148,166C120,171 76,115 79,99C81,83 150,60 164,69C177,77 175,147 159,150C144,153 61,103 71,87C80,70 196,44 216,51C235,57 214,118 188,125C163,132 64,101 64,90C63,80 162,54 187,61C213,68 234,126 215,133C197,139 89,115 76,102C63,89 118,42 137,52C155,61 197,147 189,159C181,171 99,142 90,126C80,111 116,65 131,65C147,66 191,119 181,129C171,139 83,140 72,124C61,108 91,37 117,35C143,33 231,94 228,112C224,130 113,150 94,141C76,132 96,58 117,58C138,58 227,126 220,143C213,159 94,173 75,159C56,144 81,61 105,55C130,50 222,107 221,126C220,146 117,184 98,173C78,163 102,82 103,64';
 const RING = 'M168,56C170,56 177,54 182,55C186,56 191,58 194,61C197,64 200,68 201,72C202,76 202,81 201,85C200,89 197,94 194,96C190,99 185,102 181,102C176,103 170,103 166,101C161,100 157,97 154,93C151,90 149,85 148,80C147,76 148,71 150,66C153,62 156,58 161,56C165,53 171,52 176,51C181,51 189,54 191,55';
@@ -119,8 +119,8 @@ const ProcessCards = () => {
   return (
     <div className="pc">
       <ol ref={row} className="pc-row" onScroll={onScroll} tabIndex={0} aria-label="How I design, in five steps">
-        {CARDS.map(({ title, line, art }) => (
-          <li key={title}>
+        {CARDS.map(({ title, line, art }, i) => (
+          <li key={title} style={{ '--i': i }}>
             <svg viewBox="0 0 280 200" aria-hidden="true">
               {art}
             </svg>
