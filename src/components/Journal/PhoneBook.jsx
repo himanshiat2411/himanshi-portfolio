@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import Press from './Press';
 import './PhoneBook.css';
 
 // The journal on a phone: one page at a time, in its own place on the page. The book stays still while the page
@@ -162,19 +163,18 @@ const PhoneBook = ({ leaves, at, onPage, editing, onEditing, onDeselect, onReset
           <div className="jrp-bar">
             {at > 0 && (
               <>
-                <button type="button" aria-pressed={editing} onClick={() => onEditing(!editing)}>
+                <Press aria-pressed={editing} onPress={() => onEditing(!editing)}>
                   {editing ? 'Done' : 'Stickers'}
-                </button>
+                </Press>
                 <span aria-label={`Page ${at} of ${last}`}>{`${at}/${last}`}</span>
-                <button
-                  type="button"
-                  onClick={() => {
+                <Press
+                  onPress={() => {
                     onReset();
                     goTo(0);
                   }}
                 >
                   Reset
-                </button>
+                </Press>
               </>
             )}
           </div>

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import './Journal.css';
 import { STICKERS, STICKER_KEYS } from './stickers';
 import PhoneBook from './PhoneBook';
+import Press from './Press';
 
 // A scrapbook journal for the About page photos. It starts as a closed black notebook; click or
 // drag to open, then click or drag a page to turn it. Visitors can drop stickers from the tray
@@ -274,18 +275,15 @@ const Journal = ({ photos, pages }) => {
       })}
       {phone && picked && selected.page === String(page) && !lifted && (
         <div className="jrp-pick" style={{ left: `${picked.x}%`, top: `${picked.y}%`, '--w': STICKERS[picked.type].w, aspectRatio: STICKERS[picked.type].ar }}>
-          <button
-            type="button"
+          <Press
             className={`${picked.x > 74 ? 'is-left' : ''}${picked.y < 14 ? ' is-low' : ''}`}
             aria-label={`Remove ${STICKERS[picked.type].label}`}
-            onPointerDown={e => e.stopPropagation()}
-            onPointerUp={e => e.stopPropagation()}
-            onClick={removeSelected}
+            onPress={removeSelected}
           >
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
-          </button>
+          </Press>
         </div>
       )}
     </div>
