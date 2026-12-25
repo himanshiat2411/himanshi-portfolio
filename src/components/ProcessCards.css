@@ -107,31 +107,54 @@
   }
 }
 
+/* The grey drawing appears first, then the green line finds its way through it. Only the drawing has a
+   transition, so a card out of sight is wiped at once. */
 @media (prefers-reduced-motion: no-preference) {
-  .pc-row path.pc-way,
-  .pc-row .pc-way path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 1.6s cubic-bezier(0.45, 0.05, 0.35, 1) calc(0.15s + var(--wait, 0s));
+  .pc-row path[pathLength] {
+    stroke-dasharray: 1.01 2;
+    stroke-dashoffset: 1.02;
   }
 
   .pc-row .pc-tip {
     opacity: 0;
-    transition: opacity 0.2s calc(1.6s + var(--wait, 0s));
+  }
+
+  .pc-row [data-drawn] path[pathLength] {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.45, 0.05, 0.35, 1) var(--wait, 0s);
   }
 
   .pc-row [data-drawn] path.pc-way,
   .pc-row [data-drawn] .pc-way path {
-    stroke-dashoffset: 0;
+    transition-duration: 1.4s;
+    transition-delay: calc(var(--wait, 0s) + 0.8s);
   }
 
   .pc-row [data-drawn] .pc-tip {
     opacity: 1;
+    transition: opacity 0.2s calc(var(--wait, 0s) + 2.1s);
+  }
+
+  /* Drawn again under the pointer or a tap: the grey stays, only the green line runs. */
+  .pc-row [data-drawn][data-again] path[pathLength] {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+
+  .pc-row [data-drawn][data-again] path.pc-way,
+  .pc-row [data-drawn][data-again] .pc-way path {
+    transition-duration: 1.4s;
+    transition-delay: 0s;
+  }
+
+  .pc-row [data-drawn][data-again] .pc-tip {
+    transition-delay: 1.3s;
   }
 }
 
+/* On a laptop the cards draw one after the other. */
 @media (min-width: 1000px) {
   .pc-row li {
-    --wait: calc(var(--i) * 0.45s);
+    --wait: calc(var(--i) * 0.4s);
   }
 }

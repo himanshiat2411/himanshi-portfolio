@@ -30,7 +30,7 @@ const CARDS = [
     line: 'What hurts, and who feels it',
     art: (
       <>
-        <path d={KNOT} />
+        <path pathLength="1" d={KNOT} />
         <path className="pc-way" pathLength="1" d={RING} />
       </>
     )
@@ -56,9 +56,9 @@ const CARDS = [
     line: 'Every paper in one sheet',
     art: (
       <>
-        <path d="M8,8h270v184h-270zM8,31h270M53,8v184M98,8v184M143,8v184M188,8v184M233,8v184" />
+        <path pathLength="1" d="M8,8h270v184h-270zM8,31h270M53,8v184M98,8v184M143,8v184M188,8v184M233,8v184" />
         {COLUMNS.map((x, c) => (
-          <path key={x} d={`M${x + 6},20h22${c === 2 ? '' : cells(x, c).join('')}`} />
+          <path key={x} pathLength="1" d={`M${x + 6},20h22${c === 2 ? '' : cells(x, c).join('')}`} />
         ))}
         <g className="pc-way">
           <path pathLength="1" d="M98,8h45v184h-45z" />
@@ -74,7 +74,7 @@ const CARDS = [
     line: '3–\u20604 ideas with AI, then out to users',
     art: (
       <>
-        <path d={LOOP} />
+        <path pathLength="1" d={LOOP} />
         <path className="pc-way" pathLength="1" d={WAY} />
       </>
     )
@@ -84,7 +84,7 @@ const CARDS = [
     line: 'Evaluate, then loop again',
     art: (
       <>
-        <path d={ROUNDS} />
+        <path pathLength="1" d={ROUNDS} />
         <path className="pc-way" pathLength="1" d={AGAIN} />
         <path className="pc-tip" d="M-10,-8L0,0L-10,8" transform="translate(174 41) rotate(30)" />
       </>
@@ -92,20 +92,31 @@ const CARDS = [
   }
 ];
 
+// Draws a card's green line again, over the grey drawing that is already there.
+const redraw = ({ currentTarget: card }) => {
+  const busy = card.getAnimations({ subtree: true }).length > 0;
+  if (busy || !('drawn' in card.dataset)) return;
+  delete card.dataset.drawn;
+  card.dataset.again = '';
+  card.getBoundingClientRect(); // the browser has to see the empty state before it draws again
+  card.dataset.drawn = '';
+};
+
 const ProcessCards = () => {
   const row = useRef(null);
   const [at, setAt] = useState(0);
 
-  // Each green line draws itself once, when its card has been swiped into view.
+  // Each card draws itself when it comes into view, and is wiped once it is out of sight so it can draw again.
   useEffect(() => {
     const io = new IntersectionObserver(
       entries =>
-        entries.forEach(({ isIntersecting, target }) => {
-          if (!isIntersecting) return;
-          target.dataset.drawn = '';
-          io.unobserve(target);
+        entries.forEach(({ isIntersecting, intersectionRatio, target }) => {
+          if (!isIntersecting) {
+            delete target.dataset.drawn;
+            delete target.dataset.again;
+          } else if (intersectionRatio >= 0.5) target.dataset.drawn = '';
         }),
-      { threshold: 0.7 }
+      { threshold: [0, 0.5] }
     );
     [...row.current.children].forEach(card => io.observe(card));
     return () => io.disconnect();
@@ -120,7 +131,12 @@ const ProcessCards = () => {
     <div className="pc">
       <ol ref={row} className="pc-row" onScroll={onScroll} tabIndex={0} aria-label="How I design, in five steps">
         {CARDS.map(({ title, line, art }, i) => (
-          <li key={title} style={{ '--i': i }}>
+          <li
+            key={title}
+            style={{ '--i': i }}
+            onPointerEnter={e => e.pointerType === 'mouse' && redraw(e)}
+            onClick={redraw}
+          >
             <svg viewBox="0 0 280 200" aria-hidden="true">
               {art}
             </svg>
