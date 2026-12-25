@@ -264,13 +264,13 @@ const EarningsDesk = () => {
         </Beat>
       </Chapter>
 
+      <Chapter id="success-metrics" data={metrics}>
+        <Watch items={metrics.items} />
+      </Chapter>
+
       <Chapter id="outcome" data={OUTCOME}>
         <Beat data={OUTCOME.first}>
           <Gets needs={OUTCOME.needs} gets={OUTCOME.gets} items={OUTCOME.people} />
-        </Beat>
-
-        <Beat data={metrics}>
-          <Watch items={metrics.items} />
         </Beat>
 
         <Beat data={reflection}>

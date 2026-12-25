@@ -41,7 +41,7 @@ export const CHAPTERS = [
   { id: 'design', label: 'Design' },
   { id: 'iterations', label: 'Iterations' },
   { id: 'ui-kit', label: 'UI kit' },
-  { id: 'measuring', label: 'Measuring' },
+  { id: 'success-metrics', label: 'Success metrics' },
   { id: 'looking-back', label: 'Looking back' }
 ];
 

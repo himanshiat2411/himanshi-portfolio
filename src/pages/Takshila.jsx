@@ -388,13 +388,13 @@ const Takshila = () => {
         </Beat>
       </Chapter>
 
+      <Chapter id="success-metrics" data={metrics}>
+        <Watch items={metrics.items} />
+      </Chapter>
+
       <Chapter id="outcome" data={OUTCOME}>
         <Beat data={OUTCOME.first}>
           <Brief items={OUTCOME.results} pictures={RESULTS} />
-        </Beat>
-
-        <Beat data={metrics}>
-          <Watch items={metrics.items} />
         </Beat>
 
         <Beat data={reflection}>

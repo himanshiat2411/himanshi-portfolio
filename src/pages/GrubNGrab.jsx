@@ -186,10 +186,10 @@ const GrubNGrab = () => {
         <Beat data={TESTING.first}>
           <Trial who={TESTING.who} goals={TESTING.goals} />
         </Beat>
+      </Chapter>
 
-        <Beat data={metrics}>
-          <Watch items={metrics.items} />
-        </Beat>
+      <Chapter id="success-metrics" data={metrics}>
+        <Watch items={metrics.items} />
       </Chapter>
 
       <Chapter id="learned" data={LEARNED}>

@@ -44,6 +44,7 @@ export const CHAPTERS = [
   { id: 'festive-season', label: 'Festive season' },
   { id: 'redesign', label: 'Redesign' },
   { id: 'iterations', label: 'Iterations' },
+  { id: 'success-metrics', label: 'Success metrics' },
   { id: 'outcome', label: 'Outcome' }
 ];
 

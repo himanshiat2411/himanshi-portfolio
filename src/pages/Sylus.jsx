@@ -187,7 +187,7 @@ const Sylus = () => {
         <Kit kit={KIT} pic={pic} />
       </Chapter>
 
-      <Chapter id="measuring" data={MEASURE}>
+      <Chapter id="success-metrics" data={MEASURE}>
         <Watch items={MEASURE.items} />
       </Chapter>
 

@@ -45,6 +45,7 @@ export const CHAPTERS = [
   { id: 'one-morning', label: 'One morning' },
   { id: 'design', label: 'Design' },
   { id: 'iterations', label: 'Iterations' },
+  { id: 'success-metrics', label: 'Success metrics' },
   { id: 'outcome', label: 'Outcome' }
 ];
 

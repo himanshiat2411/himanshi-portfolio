@@ -46,6 +46,7 @@ export const CHAPTERS = [
   { id: 'iterations', label: 'Iterations' },
   { id: 'ui-kit', label: 'UI kit' },
   { id: 'testing', label: 'Testing' },
+  { id: 'success-metrics', label: 'Success metrics' },
   { id: 'looking-back', label: 'Looking back' }
 ];
 
