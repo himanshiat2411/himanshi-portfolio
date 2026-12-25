@@ -1,3 +1,5 @@
+import { useId, useState } from 'react';
+
 import './BeforeYouAsk.css';
 
 // "Before you ask": the questions people usually ask me, answered up front. Every answer is drawn
@@ -21,6 +23,28 @@ const QA = [
   }
 ];
 
+// A question that opens to its answer. Each one opens on its own, so nothing above it moves while you read.
+const Question = ({ q, a }) => {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <li data-open={open ? '' : undefined}>
+      <h3>
+        <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+          {q}
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path className="bya-upright" d="M12 5v14" />
+          </svg>
+        </button>
+      </h3>
+      <div className="bya-answer" id={id}>
+        <p>{a}</p>
+      </div>
+    </li>
+  );
+};
+
 const BeforeYouAsk = () => (
   <section className="bya" id="before-you-ask">
     <div className="container bya-inner">
@@ -29,10 +53,7 @@ const BeforeYouAsk = () => (
       </h2>
       <ul>
         {QA.map(item => (
-          <li key={item.q}>
-            <h3>{item.q}</h3>
-            <p>{item.a}</p>
-          </li>
+          <Question key={item.q} {...item} />
         ))}
       </ul>
     </div>

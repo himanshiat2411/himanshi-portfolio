@@ -20,9 +20,11 @@
   list-style: none;
 }
 
-.bya li + li {
-  margin-top: 40px;
-  padding-top: 40px;
+.bya li {
+  border-bottom: 1px solid var(--line);
+}
+
+.bya li:first-child {
   border-top: 1px solid var(--line);
 }
 
@@ -34,13 +36,83 @@
   letter-spacing: -0.01em;
 }
 
+.bya button {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 28px 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bya button:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.bya button svg {
+  flex: none;
+  color: var(--soft);
+  transition: color 0.2s;
+}
+
+.bya button:hover svg,
+.bya [data-open] svg {
+  color: var(--accent);
+}
+
+/* The plus turns into a minus. */
+.bya-upright {
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bya [data-open] .bya-upright {
+  transform: scaleY(0);
+}
+
+/* The answer drops down from under its question. */
+.bya-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s,
+    visibility 0.35s;
+}
+
+.bya [data-open] .bya-answer {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
 .bya p {
   max-width: 560px;
-  margin: 12px 0 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
   color: var(--soft);
   font-size: 18px;
   line-height: 28px;
   text-wrap: pretty;
+}
+
+/* Space under the answer that folds away with it. */
+.bya p::after {
+  content: '';
+  display: block;
+  height: 32px;
 }
 
 @media (max-width: 800px) {
@@ -57,13 +129,24 @@
     position: static;
   }
 
-  .bya li + li {
-    margin-top: 32px;
-    padding-top: 32px;
+  .bya button {
+    gap: 16px;
+    padding: 22px 0;
+  }
+
+  .bya p::after {
+    height: 24px;
   }
 
   .bya h3 {
     font-size: 22px;
     line-height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bya-answer,
+  .bya-upright {
+    transition: none;
   }
 }
