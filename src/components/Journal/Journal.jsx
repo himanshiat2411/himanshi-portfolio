@@ -276,7 +276,7 @@ const Journal = ({ photos, pages }) => {
     if (content === 'cover')
       return (
         <div className="jr-cover">
-          <span>{phone ? 'Scroll to open' : 'Drag or tap to open'}</span>
+          <span>{phone ? 'Click to open' : 'Drag or tap to open'}</span>
         </div>
       );
     if (content === 'backcover') return <div className="jr-cover jr-cover--back" />;

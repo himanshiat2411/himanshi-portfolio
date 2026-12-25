@@ -70,21 +70,47 @@ const PhoneBook = ({ leaves, at, onPage, editing, onEditing, onDeselect, onReset
     };
   }, [last, leaves.length]);
 
-  // One flick, one page: the scroll stops where each page lies flat. Only the journal's own stops are caught.
+  // One flick, one page: the scroll stops where each page lies flat. The stops are only on while a finger is
+  // scrolling. Left on during a tap, Safari pulls the page back to the stop it came from.
+  const move = useRef({ frame: 0, to: null });
+  const halt = () => {
+    cancelAnimationFrame(move.current.frame);
+    move.current = { frame: 0, to: null };
+  };
   useEffect(() => {
     const { style } = document.documentElement;
-    style.scrollSnapType = 'y proximity';
+    const finger = () => {
+      halt();
+      style.scrollSnapType = 'y proximity';
+    };
+    window.addEventListener('touchmove', finger, { passive: true });
+    window.addEventListener('wheel', halt, { passive: true });
     return () => {
+      halt();
+      window.removeEventListener('touchmove', finger);
+      window.removeEventListener('wheel', halt);
       style.scrollSnapType = '';
     };
   }, []);
 
+  // Taps move the page themselves, a small step on every frame. Tapping again on the way goes one page further.
   const goTo = page => {
     const to = Math.min(last, Math.max(0, page));
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const top = track.current.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + to * step() + 1, behavior: still ? 'instant' : 'smooth' });
+    halt();
+    document.documentElement.style.scrollSnapType = 'none';
+    const from = window.scrollY;
+    const end = Math.round(track.current.querySelectorAll('.jrp-stop')[to].getBoundingClientRect().top + from);
+    const time = still ? 0 : Math.min(1200, 500 + 100 * Math.abs(end - from) / step());
+    const began = performance.now();
+    const go = now => {
+      const k = time ? clamp((now - began) / time) : 1;
+      window.scrollTo({ top: from + (end - from) * smooth(k), behavior: 'instant' });
+      move.current = k < 1 ? { frame: requestAnimationFrame(go), to } : { frame: 0, to: null };
+    };
+    move.current = { frame: requestAnimationFrame(go), to };
   };
+  const turn = by => goTo((move.current.to ?? at) + by);
 
   const down = e => {
     if (editing) onDeselect();
@@ -96,10 +122,10 @@ const PhoneBook = ({ leaves, at, onPage, editing, onEditing, onDeselect, onReset
     if (!from) return;
     const dx = e.clientX - from.x;
     const dy = e.clientY - from.y;
-    if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy)) goTo(at + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy)) turn(dx < 0 ? 1 : -1);
     else if (Math.hypot(dx, dy) < TAP) {
       const { left, width } = e.currentTarget.getBoundingClientRect();
-      goTo(at + (e.clientX < left + width * 0.25 ? -1 : 1));
+      turn(e.clientX < left + width * 0.25 ? -1 : 1);
     }
   };
 
