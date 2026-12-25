@@ -1,0 +1,265 @@
+/* The journal on a phone, see PhoneBook.jsx. The book is as wide as the screen allows and stays under the nav. */
+.jr.jr--phone {
+  --jrp-nav: 92px;
+  --jrp-bar: 60px;
+  --jrp-side: 16px;
+  --jr-w: calc(100vw - 2 * var(--jrp-side));
+  --jr-h: min(calc(var(--jr-w) * 1.6), calc(100svh - var(--jrp-nav) - var(--jrp-bar) - 8px));
+  display: block;
+  padding: 0;
+}
+
+/* The scroll that turns the pages: a bit over half a screen for each. */
+.jrp-track {
+  height: calc(100svh + (var(--turns) + 0.35) * 56svh);
+  position: relative;
+  margin-inline: calc(50% - 50vw);
+}
+
+.jrp-stop {
+  position: absolute;
+  top: calc(var(--i) * 56svh);
+  width: 1px;
+  height: 100svh;
+  visibility: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.jrp-frame {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  height: 100svh;
+  padding: var(--jrp-nav) var(--jrp-side) 0;
+  overflow: clip;
+}
+
+.jrp-book {
+  position: relative;
+  height: var(--jr-h);
+  isolation: isolate;
+  touch-action: pan-y;
+}
+
+/* ---------- Pages ---------- */
+
+/* Folds flat towards the left edge, where a strip of the turned page stays in view. */
+.jrp-leaf {
+  --shade: 0;
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.jrp-leaf .jr-page {
+  border-radius: 0 4px 4px 0;
+  box-shadow: inset 24px 0 24px -20px rgba(0, 0, 0, 0.4);
+}
+
+.jrp-leaf .jr-cover {
+  inset: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.jrp-leaf .jr-cover span {
+  bottom: 32px;
+  left: 44px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* The light and shade that run over a page as it bends. */
+.jrp-leaf::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(40, 28, 20, 0.3),
+    rgba(40, 28, 20, 0.12) 40%,
+    rgba(255, 255, 255, 0.3) 62%,
+    rgba(40, 28, 20, 0.16) 80%,
+    rgba(40, 28, 20, 0.42)
+  );
+  opacity: var(--shade);
+  pointer-events: none;
+}
+
+/* The blank back of a page, and of the cover. */
+.jrp-leaf[data-back]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: #e6dfd0;
+}
+
+.jrp-leaf[data-leaf='cover'][data-back]::before {
+  background: #1c1c1c;
+}
+
+/* Out of the way of a finger until the stickers are out. */
+.jrp-book:not(.is-editing) .jr-item {
+  pointer-events: none;
+}
+
+/* As large as the page allows, whatever the shape of the phone. */
+.jrp-leaf .jr-item--photo {
+  width: calc(min(var(--jr-w) * 0.68, var(--jr-h) * 0.35) * var(--size));
+  margin-top: 0;
+}
+
+.jrp-leaf .jr-item--photo.is-tall {
+  width: calc(min(var(--jr-w) * 0.44, var(--jr-h) * 0.21) * var(--size));
+}
+
+/* And in the first spot it starts higher, so the second one leaves its words free. */
+.jrp-leaf .jr-item--photo.is-tall:first-child {
+  margin-top: calc(var(--jr-h) * -0.022);
+}
+
+/* A tall print in the second spot needs more room under the first one's words. */
+.jrp-leaf .jr-item--photo.is-tall:nth-child(2) {
+  margin-top: calc(var(--jr-h) * 0.045);
+}
+
+.jrp-leaf .jr-print figcaption {
+  font-size: max(13px, min(var(--jr-h) * 0.0245, var(--jr-w) * 0.046));
+}
+
+.jrp-leaf .jr-title {
+  top: calc(var(--jr-h) * 0.028);
+  right: 6%;
+  left: 6%;
+  overflow: visible;
+  font-size: max(20px, min(var(--jr-h) * 0.038, var(--jr-w) * 0.072));
+  white-space: normal;
+  transform: rotate(-1.5deg);
+}
+
+.jrp-leaf .jr-note p {
+  font-size: min(var(--jr-w) * 0.14, var(--jr-h) * 0.09);
+}
+
+.jrp-leaf .jr-note-sub {
+  display: block;
+  font-size: max(18px, var(--jr-w) * 0.056);
+}
+
+.jrp-leaf .jr-contact {
+  bottom: 18%;
+  display: flex;
+  font-size: max(18px, var(--jr-w) * 0.052);
+}
+
+.jrp-leaf .jr-contact button {
+  width: 44px;
+  height: 44px;
+}
+
+/* ---------- Under the book ---------- */
+.jrp-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  height: var(--jrp-bar);
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.jrp-bar > button:last-child {
+  justify-self: end;
+}
+
+[data-journal] .fb {
+  visibility: hidden;
+}
+
+.jrp-bar button {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: 500 16px/24px var(--font-sans);
+  cursor: pointer;
+}
+
+.jrp-bar button[aria-pressed='true'] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.jrp-tray {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  min-height: 136px;
+  padding: 12px;
+  background: #141414;
+}
+
+.jrp-tray .jr-tray-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  overflow: visible;
+  padding: 0;
+}
+
+.jrp-tray .jr-tray-item {
+  width: auto;
+  height: 52px;
+  box-sizing: border-box;
+  aspect-ratio: auto;
+}
+
+.jrp-tray .jr-tray-item span {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+
+.jrp-tray .jr-tools-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.jrp-tray .jr-tools-row button {
+  grid-column: span 2;
+  min-height: 52px;
+  padding: 0 4px;
+  border-radius: 8px;
+  font: 500 14px/20px var(--font-sans);
+}
+
+/* A phone that shows desktop sites draws everything small, so what is touched is made larger. */
+@media (min-width: 761px) and (max-aspect-ratio: 6 / 10) {
+  .jr.jr--phone {
+    --jrp-bar: 132px;
+    --jrp-side: 40px;
+  }
+
+  .jrp-bar,
+  .jrp-tray {
+    zoom: 2.2;
+  }
+
+  .jrp-bar {
+    height: 60px;
+  }
+}

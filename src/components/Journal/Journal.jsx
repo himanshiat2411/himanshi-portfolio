@@ -2,10 +2,25 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import './Journal.css';
 import { STICKERS, STICKER_KEYS } from './stickers';
+import PhoneBook from './PhoneBook';
 
 // A scrapbook journal for the About page photos. It starts as a closed black notebook; click or
 // drag to open, then click or drag a page to turn it. Visitors can drop stickers from the tray
 // onto any page and move them around. Nothing is saved: a reload brings back the default book.
+// Phones get the same book one page at a time, see PhoneBook. A phone set to show desktop sites says it is wide,
+// so a finger on an upright screen counts as well.
+const PHONE = '(max-width: 760px), (pointer: coarse) and (orientation: portrait)';
+const usePhone = () => {
+  const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches);
+  useEffect(() => {
+    const query = window.matchMedia(PHONE);
+    const change = () => setPhone(query.matches);
+    query.addEventListener('change', change);
+    return () => query.removeEventListener('change', change);
+  }, []);
+  return phone;
+};
+
 const tilt = i => [-3, 2.5, -1.5, 3, -2, 1.5][i % 6];
 const PAPER = ['lined', 'grid', 'kraft', 'dots'];
 
@@ -116,6 +131,10 @@ const Journal = ({ photos, pages }) => {
   const [selected, setSelected] = useState(null); // { page, id }
   const [lifted, setLifted] = useState(null); // id being dragged
   const [ghost, setGhost] = useState(null); // tray sticker being dragged
+  const [page, setPage] = useState(0); // on a phone: the page on top, 0 is the cover
+  const phone = usePhone();
+  const [editing, setEditing] = useState(false);
+  const single = ['cover', ...sides.map((_, i) => i), 'end', 'blank'];
 
   const open = turned > 0 && turned < max;
   const next = () => setTurned(t => Math.min(max, t + 1));
@@ -189,6 +208,7 @@ const Journal = ({ photos, pages }) => {
 
   // The page a tapped tray sticker lands on: the right-hand page, or the left one at the end.
   const currentPage = () => {
+    if (phone) return String(single[page]);
     if (turned === 0) {
       setTurned(1);
       return '0';
@@ -213,8 +233,9 @@ const Journal = ({ photos, pages }) => {
         add(currentPage(), g.type, 50, 50);
         return;
       }
-      const host = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.dataset && el.dataset.page !== undefined);
-      if (!host) return;
+      const under = document.elementsFromPoint(e.clientX, e.clientY);
+      const host = under.find(el => el.dataset && el.dataset.page !== undefined);
+      if (!host || under[0].closest('.jrp-tray')) return;
       const r = host.getBoundingClientRect();
       add(host.dataset.page, g.type, ((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
     };
@@ -255,7 +276,7 @@ const Journal = ({ photos, pages }) => {
     if (content === 'cover')
       return (
         <div className="jr-cover">
-          <span>Drag or tap to open</span>
+          <span>{phone ? 'Scroll to open' : 'Drag or tap to open'}</span>
         </div>
       );
     if (content === 'backcover') return <div className="jr-cover jr-cover--back" />;
@@ -300,7 +321,7 @@ const Journal = ({ photos, pages }) => {
         </div>
       ) : content === 'blank' ? (
         <div className="jr-note jr-note--blank">
-          <span className="jr-note-sub">your stickers go here →</span>
+          <span className="jr-note-sub">your stickers go here{phone ? '' : ' →'}</span>
         </div>
       ) : null;
     const paper = typeof content === 'number' ? PAPER[content % PAPER.length] : 'lined';
@@ -320,6 +341,67 @@ const Journal = ({ photos, pages }) => {
 
   const sel = selected && (items[selected.page] || []).find(s => s.id === selected.id);
   const selLabel = sel ? (sel.kind === 'photo' ? 'Photo' : STICKERS[sel.type].label) : null;
+
+  // On a phone: the sticker tray, the tools for what is picked, and the book itself.
+  const trayGrid = (
+    <div className="jr-tray-grid">
+      {STICKER_KEYS.map(k => (
+        <button key={k} type="button" className="jr-tray-item" onPointerDown={e => trayDown(e, k)} onClick={e => e.detail === 0 && add(currentPage(), k, 50, 50)} aria-label={`Add ${STICKERS[k].label}`}>
+          <span style={{ aspectRatio: STICKERS[k].ar }}>{STICKERS[k].svg}</span>
+        </button>
+      ))}
+    </div>
+  );
+  const tools = (
+    <div className="jr-tools-row">
+      <button type="button" disabled={!sel} onClick={() => edit(s => ({ ...s, rot: s.rot - 15 }))}>
+        Rotate left
+      </button>
+      <button type="button" disabled={!sel} onClick={() => edit(s => ({ ...s, rot: s.rot + 15 }))}>
+        Rotate right
+      </button>
+      <button type="button" disabled={!sel} onClick={() => edit(s => ({ ...s, size: Math.max(0.5, s.size - 0.15) }))}>
+        Smaller
+      </button>
+      <button type="button" disabled={!sel} onClick={() => edit(s => ({ ...s, size: Math.min(2, s.size + 0.15) }))}>
+        Bigger
+      </button>
+      <button type="button" disabled={!sel || sel.kind === 'photo'} onClick={removeSelected}>
+        Remove
+      </button>
+    </div>
+  );
+  const ghostSticker = ghost && (
+    <span className="jr-ghost" style={{ left: ghost.x, top: ghost.y, aspectRatio: STICKERS[ghost.type].ar }} aria-hidden="true">
+      {STICKERS[ghost.type].svg}
+    </span>
+  );
+
+  if (phone)
+    return (
+      <PhoneBook
+        leaves={single}
+        at={page}
+        onPage={n => {
+          setSelected(null);
+          setPage(n);
+          if (n === 0) setEditing(false);
+        }}
+        editing={editing}
+        onEditing={on => {
+          setEditing(on);
+          setSelected(null);
+        }}
+        onDeselect={() => setSelected(null)}
+        onReset={() => {
+          setEditing(false);
+          reset();
+        }}
+        render={content => renderSide(content, 'right')}
+        tray={sel ? tools : trayGrid}
+        ghost={ghostSticker}
+      />
+    );
 
   return (
     <div className="jr">
