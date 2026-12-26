@@ -112,9 +112,9 @@ const SIZES = {
     'shop-page-top': [1440, 900],
     'shop-page': [1440, 7994],
     'team-fun-day': [1913, 734],
-    'user-artisan': [445, 410],
-    'user-customer': [440, 410],
-    'user-designer': [440, 410]
+    'user-artisan': [880, 820],
+    'user-customer': [880, 820],
+    'user-designer': [880, 820]
   },
   'finworld': {
     'thumb-back': [1624, 1120],
