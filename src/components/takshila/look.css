@@ -1,0 +1,938 @@
+/* What makes this page Takshila's: the serif and the velvet of its shop, the gold dot of its logo, and
+   photos that lie loose, like prints on a jeweller's table, until they are pointed at.
+
+   It also says what matters. The three projects open on a picture, everything else on plain paper.
+   Beats have a weight, set in src/pages/Takshila.jsx:
+     lead     the one to remember in its chapter
+     (none)   the story
+     quiet    how we got there
+     aside    a note, with its name beside it instead of above */
+
+.cs-page[data-project='takshila'] {
+  --tl-serif: 'Cormorant Garamond', Georgia, serif;
+  --tl-velvet: #45060f;
+  --tl-sand: #f3e4d0;
+  --tl-shadow: 0 1px 2px rgba(43, 16, 22, 0.1), 0 16px 32px -12px rgba(43, 16, 22, 0.24);
+}
+
+/* ---------- The serif ---------- */
+[data-project='takshila'] :is(.cs-headline, .cs-opener h2, .cs-words h3, .cs-more h2) {
+  font-family: var(--tl-serif);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+}
+
+[data-project='takshila'] .cs-headline {
+  max-width: 1040px;
+  font-size: 80px;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+[data-project='takshila'] .cs-opener h2 {
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* The dot of the logo. */
+[data-project='takshila'] .cs-opener h2::after {
+  content: '.';
+  content: '.' / '';
+  color: var(--cs-ring);
+}
+
+[data-project='takshila'] .cs-words h3 {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+[data-project='takshila'] .cs-opener[data-dark] > div > p:not(.cs-small) {
+  color: var(--cs-on-dark);
+}
+
+/* The list at the start of a chapter counts them already. */
+[data-project='takshila'] .cs-words > div > p {
+  display: none;
+}
+
+/* ---------- Opening ---------- */
+[data-project='takshila'] .cs-story {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+[data-project='takshila'] .cs-story li:not(:last-child) {
+  padding: 24px 0 0;
+  border-top: 1px solid var(--cs-line);
+  border-radius: 0;
+  background: none;
+}
+
+[data-project='takshila'] .cs-story li:last-child {
+  background: var(--tl-velvet);
+}
+
+[data-project='takshila'] .cs-story li:last-child p:last-child {
+  font-family: var(--tl-serif);
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* The clicks are what the page is about. The other three only stand behind them. */
+[data-project='takshila'] .cs-hero > .cs-numbers {
+  grid-template-columns: 380px repeat(3, minmax(0, 1fr));
+  align-items: end;
+}
+
+[data-project='takshila'] .cs-hero > .cs-numbers strong {
+  font-family: var(--tl-serif);
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+}
+
+[data-project='takshila'] .cs-hero > .cs-numbers li:first-child strong {
+  font-size: 104px;
+  letter-spacing: -0.04em;
+}
+
+/* ---------- Chapters ---------- */
+
+/* Plain paper, under a line. */
+[data-project='takshila'] .cs-opener:not([data-look]) {
+  position: relative;
+  padding-block: 64px 24px;
+  background: none;
+}
+
+[data-project='takshila'] .cs-opener:not([data-look])::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: calc(50vw - 50%);
+  left: calc(50vw - 50%);
+  height: 1px;
+  background: var(--cs-line);
+}
+
+[data-project='takshila'] .cs-inside {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+[data-project='takshila'] .cs-inside ol {
+  columns: 2;
+  column-gap: 32px;
+}
+
+[data-project='takshila'] .cs-inside li {
+  break-inside: avoid;
+  border: 0;
+}
+
+[data-project='takshila'] .cs-inside a {
+  display: block;
+  padding: 4px 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+[data-project='takshila'] .cs-inside a::before {
+  content: none;
+}
+
+/* The three projects: a picture, and the largest names on the page. */
+[data-project='takshila'] .cs-opener[data-look] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 520px;
+  overflow: hidden;
+}
+
+[data-project='takshila'] .cs-opener[data-look] h2 {
+  font-size: 120px;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+[data-project='takshila'] .cs-opener[data-look] > :is(div, nav) {
+  position: relative;
+  width: 640px;
+}
+
+[data-project='takshila'] .cs-opener[data-look] .cs-inside > p {
+  display: none;
+}
+
+[data-project='takshila'] .cs-opener[data-look] .cs-inside ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+}
+
+[data-project='takshila'] .cs-opener[data-dark] {
+  --cs-ink: var(--cs-on-dark);
+  --cs-text: var(--cs-on-dark);
+  --cs-soft: color-mix(in srgb, var(--cs-on-dark) 76%, var(--cs-dark));
+}
+
+[data-project='takshila'] .cs-opener[data-look='sketch'] {
+  background: var(--cs-dark);
+}
+
+[data-project='takshila'] .cs-opener[data-look='ring'] {
+  background: var(--tl-sand);
+}
+
+/* Two lines, clear of the ring. */
+[data-project='takshila'] .cs-opener[data-look='ring'] > :is(div, nav) {
+  max-width: 440px;
+}
+
+[data-project='takshila'] .cs-opener[data-look='velvet'] {
+  background: #16060b;
+}
+
+.tl-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+}
+
+.cs-page .tl-photo img {
+  position: absolute;
+  max-width: none;
+}
+
+.tl-art {
+  position: absolute;
+}
+
+.tl-art-sketch {
+  top: 50%;
+  right: max(24px, calc((100% - 1080px) / 2 + 16px));
+  width: 360px;
+  margin-top: -192px;
+}
+
+.tl-art-sketch .tl-photo {
+  border: 12px solid #fff;
+  border-radius: 4px;
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.56);
+  transform: rotate(7deg);
+  transition: transform 0.6s var(--cs-ease);
+}
+
+.cs-opener:hover .tl-art-sketch .tl-photo {
+  transform: none;
+}
+
+.tl-art-ring {
+  inset: 0 0 0 auto;
+  width: 56%;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 160px);
+  mask: linear-gradient(90deg, transparent, #000 160px);
+}
+
+.cs-page .tl-art-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tl-art-velvet {
+  inset: 0 0 0 auto;
+  width: 60%;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 240px);
+  mask: linear-gradient(90deg, transparent, #000 240px);
+}
+
+.cs-page .tl-art-velvet img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 50%;
+}
+
+/* ---------- Beats ---------- */
+[data-project='takshila'] .cs-beat[data-weight='lead'] {
+  margin-top: 144px;
+}
+
+[data-project='takshila'] .cs-opener + .cs-beat[data-weight='lead'] {
+  margin-top: 56px;
+}
+
+[data-project='takshila'] .cs-beat[data-weight='lead']::before {
+  content: none;
+}
+
+[data-project='takshila'] .cs-beat:is([data-weight='lead'], [data-band]) h3 {
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+[data-project='takshila'] .cs-beat:is([data-weight='lead'], [data-band]) .cs-words > .cs-lead {
+  margin-top: 16px;
+}
+
+[data-project='takshila'] .cs-beat:is([data-weight='quiet'], [data-weight='aside']) h3 {
+  font-size: 30px;
+}
+
+[data-project='takshila'] .cs-beat:is([data-weight='quiet'], [data-weight='aside']) .cs-words > .cs-lead {
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+[data-project='takshila'] .cs-beat[data-weight='quiet'] > * + * {
+  margin-top: 32px;
+}
+
+/* Everyone around Takshila: the drawing, and what each ring means beside it. */
+@media (min-width: 1001px) {
+  [data-project='takshila'] .cs-ringmap {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  [data-project='takshila'] .cs-ringmap ol {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+  }
+}
+
+/* No box around what only shows how we got there. */
+[data-project='takshila'] .cs-beat:is([data-weight='quiet'], [data-weight='aside']) .cs-figure:not(.tl-income) {
+  padding-inline: 0;
+  padding-block: 0;
+  background: none;
+  border-radius: 0;
+}
+
+[data-project='takshila'] .cs-beat[data-weight] .cs-steps[data-skip] {
+  padding-top: 64px;
+}
+
+[data-project='takshila'] .cs-beat[data-weight='aside'] .cs-points > ul {
+  gap: 32px 24px;
+}
+
+[data-project='takshila'] .cs-beat[data-weight='aside'] .cs-points li {
+  padding: 0;
+  background: none;
+}
+
+[data-project='takshila'] .cs-beat[data-weight='aside'] .cs-points h4 {
+  font-size: 18px;
+}
+
+[data-project='takshila'] .cs-beat[data-weight='aside'] .cs-columns > div {
+  padding: 0;
+  background: none;
+}
+
+@media (min-width: 1001px) {
+  [data-project='takshila'] .cs-beat[data-weight='aside'] {
+    display: grid;
+    grid-template-columns: 256px minmax(0, 1fr);
+    gap: 32px 48px;
+  }
+
+  [data-project='takshila'] .cs-beat[data-weight='aside'] > * {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  [data-project='takshila'] .cs-beat[data-weight='aside'] > .cs-words {
+    grid-row: 1 / span 4;
+    grid-column: 1;
+  }
+}
+
+/* ---------- Loose photos ---------- */
+
+/* Each lies a little off. Pointing at one, or reaching it with the keyboard, brings it to its place, on top.
+   The item itself stays still, so the pointer never slips off it. */
+.tl-loose > li {
+  --r: -3deg;
+  --x: 0px;
+  --y: 0px;
+
+  position: relative;
+}
+
+.tl-loose > li:nth-child(2n) {
+  --r: 2.5deg;
+}
+
+.tl-loose > li:nth-child(3n) {
+  --r: -1.5deg;
+}
+
+.tl-loose > li:nth-child(5n) {
+  --r: 3.5deg;
+}
+
+.tl-loose > li > :first-child {
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+}
+
+.tl-loose > li:is(:hover, :focus-within) {
+  z-index: 2;
+}
+
+.tl-loose > li:is(:hover, :focus-within) > :first-child {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tl-loose > li > :first-child {
+    transition:
+      transform 0.5s var(--cs-ease),
+      box-shadow 0.5s var(--cs-ease);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-page :is(.tl-loose > li > :first-child, .tl-art-sketch .tl-photo) {
+    transform: none;
+  }
+}
+
+/* Without a pointer, each comes to its place as it is scrolled to. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tl-loose > li > :first-child {
+      animation: tl-settle linear both;
+      animation-timeline: view();
+      animation-range: cover 20% cover 50%;
+    }
+
+    @keyframes tl-settle {
+      to {
+        transform: none;
+      }
+    }
+  }
+}
+
+/* The card in front of the opening picture does the same. */
+[data-project='takshila'] .cs-hero .cs-piece[data-lift] {
+  transform: rotate(-4deg);
+  transition: transform 0.6s var(--cs-ease);
+}
+
+[data-project='takshila'] .cs-hero .cs-scene:hover .cs-piece[data-lift] {
+  transform: none;
+}
+
+/* The three decisions: the first is the largest. */
+.tl-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  padding-block: 16px 24px;
+}
+
+.tl-work > li:nth-child(1) {
+  --r: -3deg;
+  --x: 6px;
+}
+
+.tl-work > li:nth-child(2) {
+  --r: 4deg;
+  --x: -6px;
+  --y: 28px;
+}
+
+.tl-work > li:nth-child(3) {
+  --r: -5deg;
+  --x: -16px;
+  --y: -24px;
+}
+
+.cs-page .tl-work a {
+  display: block;
+  margin: 0 8px;
+  padding: 16px 16px 28px;
+  border-radius: 8px;
+  background: var(--cs-bg);
+  box-shadow: var(--tl-shadow);
+  color: var(--cs-text);
+  text-decoration: none;
+}
+
+.tl-work .tl-photo {
+  border-radius: 4px;
+}
+
+.tl-work h4 {
+  margin: 20px 8px 0;
+  font-family: var(--tl-serif);
+  font-size: 32px;
+  line-height: 1.05;
+}
+
+.tl-work > li:first-child h4 {
+  font-size: 44px;
+}
+
+.tl-work p {
+  margin: 8px 8px 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* What's in it: the Studio is the one to look at. */
+[data-project='takshila'] .tl-screens {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+}
+
+.tl-screens.tl-loose > li:first-child {
+  --r: 0deg;
+}
+
+.tl-screens.tl-loose img {
+  border-radius: 8px;
+}
+
+.tl-screens.tl-loose > li:not(:first-child) img {
+  box-shadow: 0 0 0 1px var(--cs-line), var(--tl-shadow);
+}
+
+/* The calls. */
+.cs-three.tl-loose .cs-shot {
+  border: 8px solid #fff;
+  border-radius: 6px;
+  box-shadow: var(--tl-shadow);
+}
+
+.cs-three.tl-loose .cs-shot + p {
+  margin-top: 20px;
+}
+
+/* Notes on a wall, not in a row. */
+[data-project='takshila'] .tl-stickies {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0;
+  padding-block: 24px;
+}
+
+[data-project='takshila'] .tl-stickies li {
+  aspect-ratio: auto;
+  margin: 0 -3px;
+  padding: 0;
+  background: none;
+}
+
+[data-project='takshila'] .tl-stickies li::after {
+  content: none;
+}
+
+.tl-stickies li > span {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  padding: 12px;
+  border-radius: 2px;
+  background: var(--cs-fill);
+  box-shadow: 0 6px 12px -6px rgba(43, 16, 22, 0.32);
+}
+
+.tl-stickies li:nth-child(2n) {
+  --y: 14px;
+}
+
+.tl-stickies li:nth-child(3n) {
+  --y: -12px;
+}
+
+.tl-stickies li:nth-child(4n + 1) > span {
+  background: #ead9b4;
+}
+
+/* The hole a tag hangs by. */
+/* The clicks, the way the film shows them: white before, gold after. */
+[data-project='takshila'] .tl-clicks {
+  padding: 56px;
+  background: var(--cs-dark);
+  color: color-mix(in srgb, var(--cs-on-dark) 76%, var(--cs-dark));
+}
+
+[data-project='takshila'] .tl-clicks li {
+  grid-template-columns: 72px 340px minmax(0, 1fr);
+}
+
+[data-project='takshila'] .tl-clicks li strong {
+  color: var(--cs-on-dark);
+  font-family: var(--tl-serif);
+  font-size: 44px;
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+[data-project='takshila'] .tl-clicks [data-after] strong {
+  color: #dcb458;
+  font-size: 88px;
+  letter-spacing: -0.04em;
+}
+
+[data-project='takshila'] .tl-clicks li i,
+[data-project='takshila'] .tl-clicks li:not([data-after]) i[data-on] {
+  border-color: var(--cs-on-dark);
+}
+
+[data-project='takshila'] .tl-clicks li:not([data-after]) i[data-on] {
+  background: var(--cs-on-dark);
+}
+
+[data-project='takshila'] .tl-clicks [data-after] i {
+  border-color: #dcb458;
+}
+
+[data-project='takshila'] .tl-clicks [data-after] i[data-on] {
+  background: #dcb458;
+}
+
+/* Before and after: one wide, two halves, three thirds. The old screen is tucked in at the corner, and
+   comes forward to be compared. */
+[data-project='takshila'] .tl-redesigns {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 64px 24px;
+}
+
+[data-project='takshila'] .tl-redesigns > li {
+  grid-column: span 2;
+}
+
+[data-project='takshila'] .tl-redesigns > li:first-child {
+  grid-column: 1 / -1;
+}
+
+[data-project='takshila'] .tl-redesigns > li:is(:nth-child(2), :nth-child(3)) {
+  grid-column: span 3;
+}
+
+[data-project='takshila'] .tl-redesigns > li:nth-child(n + 4) {
+  grid-template-columns: minmax(0, 1fr) 112px;
+  gap: 16px;
+}
+
+[data-project='takshila'] .tl-redesigns > li:first-child {
+  grid-template-columns: minmax(0, 1fr) 260px;
+}
+
+.tl-redesigns > li:first-child h4 {
+  font-family: var(--tl-serif);
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+@media (min-width: 901px) {
+  [data-project='takshila'] .tl-redesigns figure {
+    position: relative;
+    z-index: 1;
+    align-self: start;
+    margin-top: -56px;
+  }
+
+  [data-project='takshila'] .tl-redesigns figcaption {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin: 8px 0 0;
+  }
+
+  [data-project='takshila'] .tl-redesigns figure .cs-shot {
+    border: 4px solid #fff;
+    border-radius: 6px;
+    box-shadow: var(--tl-shadow);
+    transform: rotate(4deg);
+    transform-origin: 100% 100%;
+    transition: transform 0.5s var(--cs-ease);
+  }
+
+  [data-project='takshila'] .tl-redesigns > li:is(:hover, :focus-within) figure .cs-shot {
+    transform: scale(1.7);
+  }
+
+  [data-project='takshila'] .tl-redesigns figure .cs-shot svg {
+    display: none;
+  }
+}
+
+/* Seven tries on the table, and the one picked beside them. */
+.tl-tries .cs-shot {
+  border-radius: 6px;
+  box-shadow: var(--tl-shadow);
+}
+
+[data-project='takshila'] .tl-tries [data-picked] {
+  --r: 0deg;
+}
+
+@media (min-width: 901px) {
+  [data-project='takshila'] .tl-tries {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2.4fr);
+    gap: 32px 16px;
+  }
+
+  [data-project='takshila'] .tl-tries [data-picked] {
+    grid-row: 1 / span 2;
+    grid-column: 4;
+    margin-left: 24px;
+  }
+
+  [data-project='takshila'] .tl-tries h4 {
+    font-size: 16px;
+  }
+
+  [data-project='takshila'] .tl-tries [data-picked] h4 {
+    margin-top: 20px;
+    font-family: var(--tl-serif);
+    font-size: 36px;
+    line-height: 1.1;
+  }
+}
+
+/* ---------- Smaller windows ---------- */
+@media (max-width: 1100px) {
+  [data-project='takshila'] .cs-hero > .cs-numbers {
+    grid-template-columns: 320px repeat(3, minmax(0, 1fr));
+  }
+
+  [data-project='takshila'] .cs-hero > .cs-numbers li:first-child strong {
+    font-size: 88px;
+  }
+
+  [data-project='takshila'] .cs-hero > .cs-numbers strong {
+    font-size: 34px;
+  }
+
+  [data-project='takshila'] .cs-headline {
+    font-size: 64px;
+  }
+
+  [data-project='takshila'] .cs-opener[data-look] h2 {
+    font-size: 96px;
+  }
+
+  .tl-art-sketch {
+    width: 280px;
+    margin-top: -152px;
+  }
+}
+
+@media (max-width: 900px) {
+  [data-project='takshila'] .cs-story {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  [data-project='takshila'] .cs-story li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  [data-project='takshila'] .cs-hero > .cs-numbers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  [data-project='takshila'] .cs-hero > .cs-numbers li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  [data-project='takshila'] .tl-tries [data-picked] {
+    grid-column: span 2;
+  }
+
+  [data-project='takshila'] .cs-opener:not([data-look]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  [data-project='takshila'] .cs-opener[data-look] > :is(div, nav) {
+    width: auto;
+    max-width: 52vw;
+  }
+
+  [data-project='takshila'] .tl-stickies {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+
+  [data-project='takshila'] .tl-clicks {
+    padding: 40px 32px;
+  }
+
+  [data-project='takshila'] .tl-clicks li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-project='takshila'] .tl-redesigns > li,
+  [data-project='takshila'] .tl-redesigns > li:is(:nth-child(2), :nth-child(3)) {
+    grid-column: span 3;
+  }
+
+  [data-project='takshila'] .tl-redesigns > li:nth-child(n) {
+    grid-template-columns: minmax(0, 1fr) 112px;
+  }
+
+  [data-project='takshila'] .tl-redesigns > li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .tl-work > li:first-child h4 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 720px) {
+  [data-project='takshila'] .cs-headline {
+    font-size: 46px;
+    line-height: 1;
+  }
+
+  [data-project='takshila'] .cs-opener h2 {
+    font-size: 52px;
+  }
+
+  [data-project='takshila'] .cs-words h3 {
+    font-size: 34px;
+  }
+
+  [data-project='takshila'] .cs-beat:is([data-weight='lead'], [data-band]) h3 {
+    font-size: 46px;
+  }
+
+  [data-project='takshila'] .cs-beat[data-weight='lead'] {
+    margin-top: 104px;
+  }
+
+  [data-project='takshila'] .cs-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  [data-project='takshila'] .cs-story li:not(:last-child) {
+    padding-top: 16px;
+  }
+
+  [data-project='takshila'] .cs-hero > .cs-numbers li:first-child strong {
+    font-size: 76px;
+  }
+
+  [data-project='takshila'] .cs-hero > .cs-numbers strong {
+    font-size: 28px;
+  }
+
+  /* The other three, one under the other. */
+  [data-project='takshila'] .cs-hero > .cs-numbers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  [data-project='takshila'] .cs-hero > .cs-numbers li:not(:first-child) {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--cs-line);
+  }
+
+  /* The picture on top, the words under it. */
+  [data-project='takshila'] .cs-opener[data-look] {
+    gap: 24px;
+    justify-content: flex-end;
+    min-height: 0;
+    padding-top: 336px;
+    padding-bottom: 40px;
+  }
+
+  [data-project='takshila'] .cs-opener[data-look] > :is(div, nav),
+  [data-project='takshila'] .cs-opener[data-look='ring'] > :is(div, nav) {
+    max-width: none;
+  }
+
+  [data-project='takshila'] .cs-opener[data-look] h2 {
+    font-size: 72px;
+  }
+
+  .tl-art-sketch {
+    top: 40px;
+    right: auto;
+    left: 50%;
+    width: 256px;
+    margin: 0 0 0 -128px;
+  }
+
+  .tl-art-ring {
+    inset: 0 0 auto;
+    width: auto;
+    height: 304px;
+    -webkit-mask: linear-gradient(0deg, transparent, #000 72px);
+    mask: linear-gradient(0deg, transparent, #000 72px);
+  }
+
+  .tl-art-velvet {
+    inset: 0 0 auto;
+    width: auto;
+    height: 336px;
+    -webkit-mask: linear-gradient(0deg, transparent, #000 96px);
+    mask: linear-gradient(0deg, transparent, #000 96px);
+  }
+
+  .tl-work,
+  [data-project='takshila'] .tl-screens,
+  [data-project='takshila'] .cs-three {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .tl-work {
+    gap: 28px;
+  }
+
+  .tl-work > li:nth-child(n) {
+    --x: 0px;
+    --y: 0px;
+  }
+
+  [data-project='takshila'] .tl-stickies {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  [data-project='takshila'] .tl-clicks {
+    padding: 32px 24px;
+  }
+
+  [data-project='takshila'] .tl-clicks [data-after] strong {
+    font-size: 64px;
+  }
+
+  [data-project='takshila'] .tl-clicks li i {
+    width: 18px;
+    height: 18px;
+  }
+
+  [data-project='takshila'] .tl-redesigns > li:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+}

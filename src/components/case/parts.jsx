@@ -163,7 +163,8 @@ export const Numbers = ({ items }) => (
 // Opens on a full-width band: the chapter's name, what it is about, and the beats inside it in order.
 // data.heading: one sentence that says more than the name. Beats are found by the name in their data.
 // A chapter that is a single picture can have data.more itself, see Detail.
-export const Chapter = ({ id, data, children }) => {
+// art: a picture for the band. look: what a project calls this kind of band, for its own styles. dark: light words on it.
+export const Chapter = ({ id, data, art, look, dark, children }) => {
   const chapters = useContext(Chapters);
   const at = chapters.findIndex(c => c.id === id);
   const blocks = Children.toArray(children);
@@ -173,12 +174,13 @@ export const Chapter = ({ id, data, children }) => {
 
   return (
     <section className="cs-chapter" id={id} aria-labelledby={`${id}-heading`}>
-      <header className="cs-opener">
+      <header className="cs-opener" data-look={look} data-dark={dark ? '' : undefined}>
+        {art}
         <div>
           <p className="cs-small">
             Section {at + 1} of {chapters.length}
           </p>
-          <h2 id={`${id}-heading`}>{chapters[at].label}</h2>
+          <h2 id={`${id}-heading`}>{chapters[at].title || chapters[at].label}</h2>
           {data.heading && <p className="cs-lead">{data.heading}</p>}
           <Words text={data.text} />
         </div>
@@ -238,10 +240,11 @@ const Detail = ({ label, text, items = [] }) => (
 // One part of a chapter. data.name: what it is, in a word or two. data.heading: what it says, in one line.
 // data.more: what is behind the closed row, see Detail. `band` puts it on a full-width dark panel.
 // solves: which of the problems from earlier it is for, drawn the way it was there.
-export const Beat = ({ data, band, solves, children }) => {
+// weight: how much it matters next to the others, for a project's own styles.
+export const Beat = ({ data, band, solves, weight, children }) => {
   const { id, at, of } = useContext(Place);
   return (
-    <div className="cs-beat" id={id} data-band={band ? '' : undefined}>
+    <div className="cs-beat" id={id} data-band={band ? '' : undefined} data-weight={weight}>
       <header className="cs-words">
         <div>
           <h3>{data.name}</h3>

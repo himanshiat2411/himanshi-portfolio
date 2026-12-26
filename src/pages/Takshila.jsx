@@ -3,14 +3,16 @@ import film from '../assets/takshila/film/intro.mp4';
 import logo from '../assets/takshila/logo-mask.png';
 import { Asking, Dots, Kit, Marks, Points, Quotes, Steps, Versions, Walkthrough, Watch } from '../components/case/figures';
 import { pictures } from '../components/case/images';
-import { Beat, Brief, Cards, CasePage, Chapter, Columns, Decision, Feature, Sub } from '../components/case/parts';
+import { Beat, CasePage, Chapter, Columns, Decision, Feature, Sub } from '../components/case/parts';
 import { Process } from '../components/case/Process';
 import { RingMap } from '../components/case/RingMap';
 import { Shot } from '../components/case/Shot';
 import FilmIntro from '../components/finworld/FilmIntro';
+import { Facts, Live, Pair, Seasons, Stage } from '../components/takshila/decisions';
 import {
   BuildGrid,
   Checkpoint,
+  ChristmasArt,
   Clicks,
   Feelings,
   Forces,
@@ -21,28 +23,46 @@ import {
   Methods,
   OptionCounts,
   People,
-  ProductChoices,
-  ProductPages,
+  Prompters,
   ReportCard,
+  RingArt,
   Screener,
+  SketchArt,
   Split,
   Stickies,
   Tiers,
   Tries,
-  Unknowns
+  Unknowns,
+  WorkPrints
 } from '../components/takshila/figures';
 import { ThreatMap } from '../components/takshila/ThreatMap';
-import { CHAPTERS, COMPETITORS, FESTIVE, HERO, ITERATIONS, KIT, NORTH_STAR, OUTCOME, PRODUCT, REDESIGN, RESEARCH, WORK } from '../content/takshila';
+import '../components/takshila/look.css';
+import {
+  BUYING,
+  CHAPTERS,
+  CHRISTMAS,
+  COMPETITORS,
+  HERO,
+  KIT,
+  LOOKING_BACK,
+  METRICS,
+  OUTCOME,
+  PROBLEM,
+  PRODUCT,
+  REDESIGN,
+  RESEARCH,
+  STUDIO
+} from '../content/takshila';
 
 const pic = pictures('takshila');
 
 // Every box below is a part of a picture, [x, y, width, height] in its own pixels.
 
 // The old and new version of each redesigned screen. The new ones are tall, so ratio shows their top part.
-// The first two sit side by side, so they share the shape of the second, which is a strip.
+// The first is the widest, the next two share a row, and the last three share another.
 const REDESIGNED = {
   orders: { before: 'before-orders', after: 'screen-my-activity', ratio: '2000 / 828' },
-  tracking: { before: 'before-tracking', after: 'order-tracking-steps', ratio: '2000 / 828' },
+  tracking: { before: 'before-tracking', after: 'screen-order-tracking' },
   edit: { before: 'before-edit', after: 'screen-edit-product' },
   community: { before: 'before-community', after: 'screen-community' },
   profile: { before: 'before-profile', after: 'screen-profile-feed' },
@@ -50,7 +70,7 @@ const REDESIGNED = {
 };
 
 // What to show of each version, and the ring around what changed in it.
-const STUDIO = {
+const STUDIO_VERSIONS = {
   boxes: { 'iterations/studio-1': [0, 0, 1440, 900], 'iterations/studio-2': [0, 0, 1440, 900], 'iterations/studio-3': [0, 0, 1440, 900] },
   marks: {
     'iterations/studio-1': [44, 494, 883, 272],
@@ -64,27 +84,24 @@ const PAGE = {
     'iterations/page-1': [0, 0, 1440, 1200],
     'product-page-old': [0, 200, 1440, 1200],
     'iterations/page-3': [0, 60, 1440, 1200],
-    'product-page-new': [0, 60, 1440, 1200]
+    'product-page-new': [0, 0, 1440, 1200]
   },
   marks: {
     'iterations/page-1': [935, 167, 445, 235],
     'product-page-old': [719, 684, 685, 696],
     'iterations/page-3': [736, 570, 664, 450],
-    'product-page-new': [55, 113, 744, 1127]
+    'product-page-new': [55, 113, 744, 780]
   }
 };
 const HOME = {
-  boxes: { 'iterations/home-1': [0, 0, 1440, 1800], 'iterations/home-2': [0, 0, 1440, 1800], 'iterations/home-3': [0, 0, 1440, 1800] },
+  boxes: { 'iterations/home-1': [0, 560, 1440, 960], 'iterations/home-2': [0, 0, 1440, 960], 'iterations/home-3': [0, 860, 1440, 960] },
   marks: {
     'iterations/home-1': [40, 1010, 1350, 500],
     'iterations/home-2': [10, 250, 1080, 360],
-    'iterations/home-3': [238, 1410, 960, 280]
+    'iterations/home-3': [238, 1410, 960, 280],
+    'live/hero': [290, 640, 860, 290]
   }
 };
-
-// What came out of it, in the order of OUTCOME.results. Photos from Unsplash (unsplash.com/photos/…):
-// wewzzx11ShI, O-9A6oE7Lkw, dWYU3i-mqEo and 9Foi-h8zmIU.
-const RESULTS = ['shop', 'orders', 'team', 'bench'].map(id => pic(`outcome-${id}`));
 
 const LOGO = { src: logo, ratio: '346 / 64' };
 
@@ -97,13 +114,14 @@ const SHEETS = {
 
 // Takshila case study (/work/takshila).
 const Takshila = () => {
-  const { parts, stakeholders, process, principles } = PRODUCT;
-  const { who, interviews, board, themes, jobs, forces, insights } = RESEARCH;
+  const { parts, stakeholders } = PRODUCT;
+  const { who, interviews, board, themes, jobs } = RESEARCH;
   const { tiers, lenses, matrix, feelings, threats, build, sheets } = COMPETITORS;
-  const { fixation, papers, ask, steps, options, feed } = NORTH_STAR;
-  const { audit, product, checkout, shop } = FESTIVE;
-  const { rounds, studio, page, home, tries } = ITERATIONS;
-  const { metrics, reflection, journey } = OUTCOME;
+  const { audit, principles, decisions } = PROBLEM;
+  const { options, flow } = STUDIO;
+  const { shop, checkout } = BUYING;
+  const { feed, process } = REDESIGN;
+  const { reflection, journey } = LOOKING_BACK;
 
   return (
     <CasePage
@@ -113,17 +131,13 @@ const Takshila = () => {
       chapters={CHAPTERS}
       intro={<FilmIntro film={film} portrait={filmPortrait} background="#1a0b0e" coverUntil={6.3} />}
     >
-      <Chapter id="my-work" data={WORK}>
-        <Cards items={WORK.projects} />
-      </Chapter>
-
       <Chapter id="product" data={PRODUCT}>
         <Beat data={PRODUCT.first}>
           <People items={PRODUCT.people} />
         </Beat>
 
         <Beat data={parts}>
-          <ul className="tl-screens">
+          <ul className="tl-screens tl-loose">
             {parts.screens.map(s => (
               <li key={s.id}>
                 <img {...pic(`know-${s.id}`)} alt={s.alt} loading="lazy" />
@@ -134,7 +148,7 @@ const Takshila = () => {
           </ul>
         </Beat>
 
-        <Beat data={stakeholders}>
+        <Beat data={stakeholders} weight="quiet">
           <RingMap
             rings={stakeholders.rings}
             centre={
@@ -149,23 +163,15 @@ const Takshila = () => {
             }
           />
         </Beat>
-
-        <Beat data={process}>
-          <Process stages={process.stages} loops={process.loops} />
-        </Beat>
-
-        <Beat data={principles}>
-          <Points items={principles.items} />
-        </Beat>
       </Chapter>
 
       <Chapter id="research" data={RESEARCH}>
-        <Beat data={RESEARCH.first}>
+        <Beat data={RESEARCH.first} weight="aside">
           <Unknowns items={RESEARCH.questions} />
           <Methods items={RESEARCH.methods} />
         </Beat>
 
-        <Beat data={who}>
+        <Beat data={who} weight="quiet">
           <Screener data={who} />
           <Sub heading={who.profilesHeading}>
             <IncomeChart profiles={who.profiles} />
@@ -178,7 +184,7 @@ const Takshila = () => {
             <Dots n={interviews.led.n} of={interviews.led.of} />
             {interviews.led.text}
           </p>
-          <ul className="cs-three">
+          <ul className="cs-three tl-loose">
             {interviews.calls.map(c => (
               <li key={c.id}>
                 <Shot {...pic(`interview-${c.id}`)} ratio="21 / 10" alt={c.alt} />
@@ -214,28 +220,35 @@ const Takshila = () => {
           </div>
         </Beat>
 
-        <Beat data={jobs}>
+        <Beat data={jobs} weight="quiet">
           <Jobs head={jobs.head} groups={jobs.groups} />
           <Shot {...pic('research/jtbd-map')} wide="18 / 5" alt={jobs.mapAlt} dense />
           <p className="cs-caption">{jobs.mapCaption}</p>
         </Beat>
-
-        <Beat data={forces}>
-          <Forces data={forces} />
-        </Beat>
-
-        <Beat data={insights}>
-          <Cards items={insights.items} />
-        </Beat>
       </Chapter>
 
       <Chapter id="competitors" data={COMPETITORS}>
-        <Beat data={COMPETITORS.first}>
+        <Beat data={COMPETITORS.first} weight="aside">
           <Tiers tiers={tiers} />
         </Beat>
 
-        <Beat data={lenses}>
+        <Beat data={threats}>
+          <ThreatMap items={threats.items} caption={threats.caption} />
+        </Beat>
+
+        <Beat data={lenses} weight="quiet">
           <ReportCard tiles={lenses.tiles} />
+          <Sub heading={sheets.heading}>
+            <ul className="tl-sheets">
+              {sheets.items.map(s => (
+                <li key={s.id}>
+                  <Shot {...pic(SHEETS[s.id])} ratio="3 / 2" alt={`${s.name} sheet: ${s.text}`} dense />
+                  <h4>{s.name}</h4>
+                  <p className="cs-small">{s.text}</p>
+                </li>
+              ))}
+            </ul>
+          </Sub>
         </Beat>
 
         <Beat data={matrix}>
@@ -247,89 +260,106 @@ const Takshila = () => {
           />
         </Beat>
 
-        <Beat data={feelings}>
+        <Beat data={feelings} weight="quiet">
           <Feelings data={feelings} />
         </Beat>
 
-        <Beat data={threats}>
-          <ThreatMap items={threats.items} caption={threats.caption} />
-        </Beat>
-
-        <Beat data={build}>
+        <Beat data={build} weight="lead">
           <BuildGrid axes={build.axes} cells={build.cells} />
         </Beat>
+      </Chapter>
 
-        <Beat data={sheets}>
-          <ul className="tl-sheets">
-            {sheets.items.map(s => (
-              <li key={s.id}>
-                <Shot {...pic(SHEETS[s.id])} ratio="3 / 2" alt={`${s.name} sheet: ${s.text}`} dense />
-                <h4>{s.name}</h4>
-                <p className="cs-small">{s.text}</p>
-              </li>
-            ))}
-          </ul>
+      <Chapter id="problem" data={PROBLEM}>
+        <Beat data={PROBLEM.forces} weight="lead">
+          <Forces data={PROBLEM.forces} />
+        </Beat>
+
+        <Beat data={audit} weight="quiet">
+          <Steps items={audit.items} />
+        </Beat>
+
+        <Beat data={principles} weight="aside">
+          <Points items={principles.items} />
+        </Beat>
+
+        <Beat id="decisions" data={decisions}>
+          <WorkPrints items={decisions.projects} />
         </Beat>
       </Chapter>
 
-      <Chapter id="north-star" data={NORTH_STAR}>
-        <Beat data={fixation}>
-          <ul className="tl-prompters">
-            {fixation.users.map(u => (
-              <li key={u.id}>
-                <img {...pic(`prompt-${u.id}`)} alt={u.alt} loading="lazy" />
-                <div>
-                  <h4>{u.title}</h4>
-                  {u.focus && <p className="cs-tag">{fixation.focusLabel}</p>}
-                </div>
-              </li>
-            ))}
-          </ul>
+      <Chapter id="design-studio" data={STUDIO} look="sketch" art={<SketchArt />} dark>
+        <Beat data={STUDIO.research}>
+          <Prompters users={STUDIO.research.users} focusLabel={STUDIO.research.focusLabel} />
+          <Facts items={STUDIO.research.facts} />
         </Beat>
 
-        <Beat data={papers}>
-          <Guess data={papers.guess} />
-          <Shot {...pic('research/papers-sheet')} wide="4 / 1" alt={papers.alt} dense />
-          <p className="cs-caption">{papers.caption}</p>
-        </Beat>
-
-        <Feature id="design-studio" data={ask} band split>
-          <Walkthrough shot={pic('screen-ask-first')} alt={ask.alt} pins={ask.pins} />
-        </Feature>
-
-        <Beat data={steps}>
-          <Steps items={steps.items} skip="Questions" note={steps.skip} />
-        </Beat>
-
-        <Feature data={options}>
+        <Beat data={options} weight="quiet">
+          <Guess data={options.guess} />
           <OptionCounts counts={options.counts} directions={options.directions} />
-        </Feature>
+          <Shot {...pic('research/papers-sheet')} wide="4 / 1" alt={options.alt} dense />
+          <p className="cs-caption">{options.caption}</p>
+        </Beat>
 
-        <Feature data={feed} split>
-          <Checkpoint alt={feed.alt} mark={feed.mark} />
-        </Feature>
+        <Beat data={STUDIO.stage} weight="lead">
+          <Stage label={STUDIO.stage.name} items={STUDIO.stage.items} />
+        </Beat>
+
+        <Beat data={flow}>
+          <Steps items={flow.items} skip="Questions" note={flow.skip} />
+          <Sub heading={flow.example}>
+            <Walkthrough shot={pic('screen-ask-first')} alt={flow.alt} pins={flow.pins} />
+          </Sub>
+        </Beat>
+
+        <Beat data={STUDIO.versions}>
+          <Versions items={STUDIO.versions.items} pic={pic} last={STUDIO.versions.last} {...STUDIO_VERSIONS} />
+        </Beat>
       </Chapter>
 
-      <Chapter id="festive-season" data={FESTIVE}>
-        <Beat data={FESTIVE.first}>
-          <Steps items={audit} />
+      <Chapter id="christmas" data={CHRISTMAS} look="velvet" art={<ChristmasArt />} dark>
+        <Beat data={CHRISTMAS.research}>
+          <Facts items={CHRISTMAS.research.facts} />
         </Beat>
 
-        <Beat id="product-page" data={product}>
-          <div className="tl-product">
-            <ProductPages data={product} />
-            <ProductChoices choices={product.choices} />
-          </div>
+        <Beat data={CHRISTMAS.stage} weight="lead">
+          <Stage label={CHRISTMAS.stage.name} items={CHRISTMAS.stage.items} />
         </Beat>
 
-        <Beat data={checkout}>
-          <Clicks rows={checkout.rows} />
-          <Decision {...checkout.decision} />
+        <Beat data={CHRISTMAS.versions}>
+          <Versions items={CHRISTMAS.versions.items} pic={pic} last={CHRISTMAS.versions.last} {...HOME} />
+        </Beat>
+
+        <Beat data={CHRISTMAS.seasons}>
+          <Seasons items={CHRISTMAS.seasons.items} />
+        </Beat>
+
+        <Beat data={CHRISTMAS.tries}>
+          <Tries data={CHRISTMAS.tries} />
+        </Beat>
+      </Chapter>
+
+      <Chapter id="buying" data={BUYING} look="ring" art={<RingArt />}>
+        <Beat data={BUYING.research}>
+          <Facts items={BUYING.research.facts} />
         </Beat>
 
         <Beat data={shop}>
           <Split data={shop.split} />
           <Shot {...pic('shop-page-top')} wide="5 / 2" opens={pic('shop-page')} alt={shop.alt} />
+        </Beat>
+
+        <Beat id="product-page" data={BUYING.product} weight="lead">
+          <Stage label={BUYING.product.name} items={BUYING.product.items} />
+        </Beat>
+
+        <Beat data={BUYING.versions}>
+          <Versions items={BUYING.versions.items} pic={pic} last={BUYING.versions.last} {...PAGE} />
+        </Beat>
+
+        <Beat data={checkout} weight="lead">
+          <Clicks rows={checkout.rows} />
+          <Decision {...checkout.decision} />
+          <Pair items={checkout.screens} note={checkout.note} />
         </Beat>
       </Chapter>
 
@@ -357,47 +387,33 @@ const Takshila = () => {
           </ul>
         </Beat>
 
-        <Beat data={REDESIGN.build}>
-          <Gaps data={REDESIGN.build} />
-        </Beat>
+        <Feature data={feed} split>
+          <Checkpoint alt={feed.alt} mark={feed.mark} />
+        </Feature>
 
-        <Beat data={KIT}>
+        <Beat data={KIT} weight="quiet">
           <Kit kit={KIT} pic={pic} />
         </Beat>
-      </Chapter>
 
-      <Chapter id="iterations" data={ITERATIONS}>
-        <Beat data={rounds}>
-          <Steps items={rounds.items} />
+        <Beat data={process}>
+          <Process stages={process.stages} loops={process.loops} />
         </Beat>
 
-        <Beat data={studio}>
-          <Versions items={studio.items} pic={pic} last={studio.last} {...STUDIO} />
+        <Beat data={REDESIGN.build} weight="quiet">
+          <Gaps data={REDESIGN.build} />
         </Beat>
-
-        <Beat data={page}>
-          <Versions items={page.items} pic={pic} last={page.last} {...PAGE} />
-        </Beat>
-
-        <Beat data={home}>
-          <Versions items={home.items} pic={pic} last={home.last} {...HOME} />
-        </Beat>
-
-        <Beat data={tries}>
-          <Tries data={tries} />
-        </Beat>
-      </Chapter>
-
-      <Chapter id="success-metrics" data={metrics}>
-        <Watch items={metrics.items} />
       </Chapter>
 
       <Chapter id="outcome" data={OUTCOME}>
-        <Beat data={OUTCOME.first}>
-          <Brief items={OUTCOME.results} pictures={RESULTS} />
-        </Beat>
+        <Live {...OUTCOME} />
+      </Chapter>
 
-        <Beat data={reflection}>
+      <Chapter id="success-metrics" data={METRICS}>
+        <Watch items={METRICS.items} />
+      </Chapter>
+
+      <Chapter id="looking-back" data={LOOKING_BACK}>
+        <Beat data={reflection} weight="aside">
           <Columns items={reflection.columns} />
         </Beat>
 

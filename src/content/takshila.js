@@ -1,12 +1,14 @@
 // All copy for the Takshila case study (/work/takshila), in page order. Edit text here. The page is
 // put together in src/pages/Takshila.jsx, and its figures are in src/components/takshila/.
-// What shows on the page is a few words at a time. `more` holds the longer version: it sits in a closed
+// It is one story: what Takshila is, what we found out, the four worries that came out of it, three decisions
+// that answer them, and what is live. Each fact is told once, in the chapter it belongs to.
+// What shows on the page is a few words at a time. `more` holds what the picture can't say: it sits in a closed
 // row under the part it belongs to. **Double stars** mark the few words a skimming reader should catch.
 // A \u2060 after a dash keeps a range like 10–12 on one line.
 
 export const HERO = {
   title: 'Takshila',
-  headline: 'Cut checkout from 10–\u206012 clicks to 5–\u20606, and designed an AI that asks before it creates',
+  headline: 'Helping people trust a piece of jewelry they can’t touch yet',
   summary: [
     'Takshila is a marketplace where you **design your own jewelry with AI**, and a skilled artisan makes it by hand.',
     'I **led the user research**, redesigned the core screens and wrote the plans (PRDs) for its next version.'
@@ -17,14 +19,14 @@ export const HERO = {
     { label: 'Type', value: 'Jewelry marketplace, website' },
     { label: 'I made', value: 'Interviews, PRDs, user flows, information architecture, screens' }
   ],
-  actions: [{ label: 'See the before and after', to: '#redesign' }],
+  actions: [{ label: 'See the three decisions', to: '#decisions' }],
   alt: 'The new Takshila product page for a ring, with the Design Studio in front of it asking what the piece is marking',
   // The whole story, for someone who reads nothing else.
   story: [
-    { label: 'The problem', text: 'Custom jewelry is risky to buy and hard to describe' },
-    { label: 'What people told us', text: 'Four worries: risk, prompts, delivery, returns' },
-    { label: 'What I did', text: 'An AI that asks first, a shorter checkout, a Shop' },
-    { label: 'The result', text: 'Two PRDs and new screens, not measured yet' }
+    { label: 'The problem', text: 'Custom jewelry is hard to describe, and risky to buy online' },
+    { label: 'What people told us', text: 'Will the AI get me? Will it arrive on time? Can I return it?' },
+    { label: 'What I did', text: 'An AI that asks first, a Christmas home page, a shorter checkout' },
+    { label: 'The result', text: 'Two PRDs, and new pages live on takshila.co. Not measured yet' }
   ],
   numbers: [
     { value: '5–\u20606 clicks', name: 'to check out, down from 10–\u206012' },
@@ -34,52 +36,27 @@ export const HERO = {
   ]
 };
 
-// The bar that follows the reader down the page. Each id is a chapter below.
+// The bar that follows the reader down the page. Each id is a chapter below. title: the longer name on the
+// chapter itself, when it wouldn't fit in the bar.
 export const CHAPTERS = [
-  { id: 'my-work', label: 'My work' },
-  { id: 'product', label: 'Product' },
+  { id: 'product', label: 'About Takshila' },
   { id: 'research', label: 'Research' },
   { id: 'competitors', label: 'Competitors' },
-  { id: 'north-star', label: 'North Star' },
-  { id: 'festive-season', label: 'Festive season' },
+  { id: 'problem', label: 'The problem' },
+  { id: 'design-studio', label: 'Design Studio' },
+  { id: 'christmas', label: 'Christmas', title: 'Christmas home page' },
+  { id: 'buying', label: 'Checkout', title: 'Product page and checkout' },
   { id: 'redesign', label: 'Redesign' },
-  { id: 'iterations', label: 'Iterations' },
+  { id: 'outcome', label: 'Outcome' },
   { id: 'success-metrics', label: 'Success metrics' },
-  { id: 'outcome', label: 'Outcome' }
+  { id: 'looking-back', label: 'Looking back' }
 ];
 
-/* ---------- 1. My work ---------- */
-
-export const WORK = {
-  heading: 'Three projects, and what I did in each',
-  // text: what I did there, in one line.
-  projects: [
-    {
-      id: 'north-star',
-      to: 'north-star',
-      title: 'Project North Star',
-      text: 'I designed an AI that asks a few questions before it draws'
-    },
-    {
-      id: 'festive-season',
-      to: 'festive-season',
-      title: 'US festive season',
-      text: 'I halved the clicks to check out, and gave shopping its own page'
-    },
-    {
-      id: 'redesign',
-      to: 'redesign',
-      title: 'Redesign',
-      text: 'I redesigned six screens to match the pieces they sell'
-    }
-  ]
-};
-
-/* ---------- 2. Product ---------- */
+/* ---------- 1. About Takshila ---------- */
 
 export const PRODUCT = {
-  heading: 'A marketplace with three kinds of people',
-  first: { name: 'Who it’s for', heading: 'One piece of jewelry passes through three pairs of hands' },
+  heading: 'A marketplace for jewelry that doesn’t exist yet',
+  first: { name: 'Who it’s for', heading: 'One piece passes through three pairs of hands' },
   people: [
     { id: 'customer', title: 'Customers', text: 'Co-design a piece and own it', alt: 'A customer prompting the AI for a gold leaf pendant' },
     { id: 'designer', title: 'Designers', text: 'Earn on every sale', alt: 'A designer sketching the leaf pendant' },
@@ -87,7 +64,7 @@ export const PRODUCT = {
   ],
   parts: {
     name: 'What’s in it',
-    heading: 'Three parts you’ll meet again further down',
+    heading: 'The three parts of Takshila',
     screens: [
       { id: 'studio', name: 'Design Studio', text: 'Describe a piece, and AI designs it', alt: 'The Takshila Design Studio prompt screen' },
       { id: 'community', name: 'Community', text: 'Share moments, follow makers, join challenges', alt: 'The Takshila Community page' },
@@ -95,10 +72,8 @@ export const PRODUCT = {
     ]
   },
   stakeholders: {
-    name: 'Stakeholders',
-    heading: '15 groups, with the people who make and buy at the centre',
-    text: ['A connected ecosystem for co-creation, craftsmanship and conscious commerce.'],
-    // From the centre outwards. x, y: the middle of each name, as a percentage of the drawing.
+    name: 'Everyone around it',
+    heading: 'Twelve more groups help the people in the middle',
     rings: [
       {
         id: 'core',
@@ -144,78 +119,22 @@ export const PRODUCT = {
         ]
       }
     ]
-  },
-  process: {
-    name: 'Process',
-    heading: 'Five stages that looped back three times',
-    stages: [
-      { name: 'Discover', text: 'Research plan, screener, 15 interviews, 10 competitors' },
-      { name: 'Define', text: 'Affinity map, JTBD statements, four insights' },
-      { name: 'Ideate', text: 'FigJam ideation, design principles, research papers' },
-      { name: 'Design', text: 'Flows and information architecture, wireframes, then high fidelity' },
-      { name: 'Review and build', text: 'Team reviews, dev handoff, checks on the live site' }
-    ],
-    // from and to count the stages from 0.
-    loops: [
-      { from: 3, to: 3 },
-      { from: 2, to: 0 },
-      { from: 4, to: 3 }
-    ],
-    more: {
-      label: 'Where it looped back, and why',
-      text: ['We started with what we didn’t know, and left the screens for later. The work moved through five stages, and looped back in three places.'],
-      items: [
-        { name: 'Ideate, back to Discover', text: 'Design Studio questions sent us back to papers and a written hypothesis before we chose three options.' },
-        { name: 'Inside Design', text: 'Every redesigned screen went through 2–\u20603 rounds before sign-off.' },
-        { name: 'Build, back to Design', text: 'The live Orders page didn’t match the design, so it came back, and we set up a weekly sync with tech.' }
-      ]
-    }
-  },
-  principles: {
-    name: 'Design principles',
-    heading: 'Six rules behind the decisions below',
-    // text: what the rule made us do.
-    items: [
-      { id: 'jakob', name: 'Jakob’s law', text: 'Use patterns people know' },
-      { id: 'hick', name: 'Hick’s law', text: 'Show less, reveal more later' },
-      { id: 'recognition', name: 'Recognition over recall', text: 'Pick an answer, don’t write one' },
-      { id: 'ikea', name: 'IKEA effect', text: 'Let people help make it' },
-      { id: 'peak-end', name: 'Peak-end rule', text: 'Care about the best moment and the last' },
-      { id: 'proof', name: 'Proof over promise', text: 'Back every claim with something visible' }
-    ],
-    more: {
-      label: 'What people do, behind each rule',
-      text: ['Together they describe a platform that feels familiar, lets people make something truly theirs, and backs every claim with proof.'],
-      items: [
-        { name: 'Jakob’s law', text: 'People expect a site to work like the others they use.' },
-        { name: 'Hick’s law', text: 'The more options people see, the longer they take to choose.' },
-        { name: 'Recognition over recall', text: 'Choosing an answer is easier than coming up with one, so people pick from options instead of facing a blank prompt.' },
-        { name: 'IKEA effect', text: 'People value what they help make.' },
-        { name: 'Peak-end rule', text: 'People remember the best moment and the last one, so we nudge them to keep exploring.' },
-        { name: 'Proof over promise', text: 'People trust what they can see for themselves.' }
-      ]
-    }
   }
 };
 
-/* ---------- 3. Research ---------- */
+/* ---------- 2. Research ---------- */
 
 export const RESEARCH = {
   heading: 'There was no playbook to copy, so we asked people first',
   first: {
     name: 'Questions and methods',
-    heading: 'Three things we didn’t know, and four ways to find out',
+    heading: 'Three things we didn’t know, and what we did to find out',
     more: {
       label: 'Why we asked these three',
-      text: ['Takshila is a new kind of marketplace. Before designing anything, we wrote down the three things we didn’t know, and picked a method for each.'],
       items: [
-        { name: 'Who buys, and why?', text: 'Takshila was new, so we had no data to copy and nobody to benchmark against.' },
+        { name: 'Who buys, and why?', text: 'Takshila was new, so we had no data of our own and nobody to benchmark against.' },
         { name: 'What stops them?', text: 'Custom jewelry is costly and can’t be returned like a T-shirt. We needed to know where trust breaks.' },
-        { name: 'How do people work with AI and designers?', text: 'The Design Studio was the core of the product, and we had only assumed people could prompt.' },
-        { name: 'Interviews', text: '60-minute JTBD interviews over Google Meet.' },
-        { name: 'Affinity themes', text: 'Interview notes clustered into themes in FigJam.' },
-        { name: 'Competitors', text: 'Scored on threat, learning, features and emotion.' },
-        { name: 'Research papers', text: 'HCI and behavioural studies behind key decisions.' }
+        { name: 'How do people work with AI and designers?', text: 'The Design Studio was the core of the product, and we had only assumed people could prompt.' }
       ]
     }
   },
@@ -249,15 +168,11 @@ export const RESEARCH = {
       { name: 'The Aspirational', income: '$80–150K', from: 80, to: 150, text: 'Saves up for one piece' }
     ],
     more: {
-      label: 'What we screened for, and who the five buyers are',
+      label: 'What we screened for, and what the five buyers buy',
       text: ['Talking to “anyone who buys jewelry” would have told us little. We built a screener on 14 criteria to find US buyers who could actually afford and judge a luxury custom piece, plus the designers and artisans on the other side.'],
       items: [
         { name: 'The screener', text: 'Household income and luxury spend in the last 12 months. Where they buy luxury today, and how they research. How often they shop online, and how they feel about AI. Interest in customising, and in knowing the maker. Gifting habits: how often, for whom, what budget. Hard exclusions, like anyone below the price point or working in the industry.' },
-        { name: 'The Collector', text: 'Buys fine jewelry and furniture, $5,000+ orders.' },
-        { name: 'The Gifter', text: 'Shops for others: jewelry, fashion, fragrance.' },
-        { name: 'The Home Curator', text: 'Furniture and décor, buys to express taste.' },
-        { name: 'The Design Explorer', text: 'Wants to make things, AI Studio’s natural user.' },
-        { name: 'The Aspirational', text: 'Digital-first, saves up for one special piece.' }
+        { name: 'What they buy', text: 'Collectors buy fine jewelry and furniture. Gifters buy jewelry, fashion and fragrance. Home Curators buy furniture and décor. Design Explorers want to make things, so the AI Studio suits them best.' }
       ]
     }
   },
@@ -275,10 +190,7 @@ export const RESEARCH = {
     note: 'Faces are blurred for privacy',
     more: {
       label: 'How these interviews work',
-      text: [
-        'Since Takshila was new, we couldn’t copy what others were doing. So we went straight to people. We ran detailed Jobs-To-Be-Done (JTBD) interviews with 15 people from around the globe, and I personally led 5 of them one-on-one.',
-        'A JTBD interview doesn’t ask which features people like. It asks what they are trying to get done, and what gets in the way.'
-      ]
+      text: ['Jobs-To-Be-Done (JTBD) interviews, 60 minutes each over Google Meet, with people from around the globe. They leave out features, and ask what someone is trying to get done and what gets in the way.']
     }
   },
   board: {
@@ -288,17 +200,16 @@ export const RESEARCH = {
     caption: 'One person’s board, name hidden',
     quotes: [
       { text: '“AI is like the dumb kid trying to become the smart kid.”' },
-      { text: '“I don’t care about speed as much as I do about accuracy.”' },
-      { text: '“You cannot replicate exactly what’s in your brain to somebody.”' }
+      { text: '“I don’t care about speed as much as I do about accuracy.”' }
     ],
     more: {
       label: 'What goes on a board',
-      text: ['After every call, the interviewer turned their notes into one FigJam board: shopping habits, decision factors, pain points, customising, AI and gifting, plus the lines that stuck.']
+      text: ['After every call, the interviewer turned their notes into one FigJam board, from shopping habits and pain points to AI and gifting.']
     }
   },
   themes: {
     name: 'Themes',
-    heading: 'Nine themes held up across buyers, designers and artisans',
+    heading: 'The notes fell into nine themes, across customers, sellers and artisans',
     notes: ['Budget and checkout', 'Trust', 'Customising', 'Gifting', 'Returns', 'Delivery', 'Working with designers', 'How AI behaves', 'Buying intent'],
     clusters: [
       { id: 'budget', caption: 'The notes on budget and checkout', alt: 'Affinity cluster on budget and checkout, with sticky notes from interviews' },
@@ -306,7 +217,7 @@ export const RESEARCH = {
     ],
     more: {
       label: 'How we grouped them',
-      text: ['We put every observation from the 15 conversations on a sticky note, then grouped them until themes appeared: budget and checkout, trust, customisation, gifting, returns, delivery, designer collaboration, AI behaviour, and buying intent.']
+      text: ['We put every observation from the 15 conversations on a sticky note in FigJam, then grouped them until themes appeared.']
     }
   },
   jobs: {
@@ -331,80 +242,28 @@ export const RESEARCH = {
     mapAlt: 'Full FigJam map of job statements, each with the sticky notes that support it',
     mapCaption: 'All 29, each above the sticky notes that support it',
     more: {
-      label: 'Seven of the jobs in full',
-      text: ['Each cluster became a job statement: When [situation], I want [motivation], so I can [outcome]. This kept us thinking about what people want to get done before we thought about features. We wrote 29, then grouped them by functional, emotional and social jobs.'],
+      label: 'How a job is written, and four more in full',
+      text: ['Each cluster became a job statement: When [situation], I want [motivation], so I can [outcome]. It kept us on what people want to get done, before any feature.'],
       items: [
         { name: 'Ready to buy', text: 'When I’m ready to buy, I want to know the full cost upfront, so extra charges don’t make me reconsider.' },
-        { name: 'Customising a piece', text: 'When customising a product, I want a guided process that understands my idea, so I create something close to what I imagined.' },
         { name: 'Ordering for an occasion', text: 'When I order a piece for an occasion, I want a clear delivery date and early notice of delays, so it arrives when it matters.' },
-        { name: 'Buying something valuable', text: 'When buying something valuable online, I want transparency and proof it’s genuine, so I trust who I’m buying from.' },
         { name: 'Sharing my idea', text: 'When sharing my idea with a designer, I want to feel heard, so I feel like a collaborator, not just giving instructions.' },
-        { name: 'Gifting someone I love', text: 'When gifting someone I love, I want something handmade or custom, so they feel truly special and valued.' },
-        { name: 'Deciding what to buy', text: 'When deciding what to buy, I want to see what’s trending, so my choice feels validated by others.' }
-      ]
-    }
-  },
-  forces: {
-    name: 'What makes people switch',
-    heading: 'Our real job was lowering anxiety',
-    towards: [
-      { name: 'Push', items: ['Photos don’t match', 'Fake reviews', 'Too many options'] },
-      { name: 'Pull', items: ['One of a kind', 'Made for a big moment'] }
-    ],
-    back: [
-      { name: 'Habit', items: ['Ready-made is familiar', 'Big buys happen in stores'] },
-      { name: 'Anxiety', items: ['Can’t touch it', 'Will it arrive on time?', 'Will the AI get me?', 'Can I return it?'], focus: true }
-    ],
-    from: 'What they do today',
-    to: 'Takshila',
-    more: {
-      label: 'What the four forces mean',
-      text: ['People only switch to something new when the push and pull beat their anxiety and habits. Mapping the four forces showed us that our real job was lowering anxiety, more than adding features.'],
-      items: [
-        { name: 'Push', text: 'What’s wrong today. Photos don’t match the product. Fake reviews. Too many options to narrow down.' },
-        { name: 'Pull', text: 'What draws them to Takshila. Something personal and one-of-a-kind, made for an occasion that matters.' },
-        { name: 'Habit', text: 'What keeps them where they are. Ready-made is familiar. Expensive pieces get bought in a store.' },
-        { name: 'Anxiety', text: 'What holds them back. Can’t touch it. Will it arrive on time? Will the AI get my idea? Can I return it?' }
-      ]
-    }
-  },
-  insights: {
-    name: 'What we learned',
-    heading: 'Four things came up again and again, and each changed a screen',
-    // Each links to the decision it shaped.
-    items: [
-      { id: 'risk', to: 'product-page', title: 'Buying online feels risky' },
-      { id: 'ai', to: 'design-studio', title: 'AI alone isn’t enough' },
-      { id: 'delivery', to: 'delivery', title: 'Delivery causes anxiety' },
-      { id: 'returns', to: 'delivery', title: 'Easy returns build trust' }
-    ],
-    more: {
-      label: 'Why these four matter, and what each one changed',
-      items: [
-        { name: 'Buying jewelry online feels risky', text: 'It’s costly and personal, and they can’t touch it. So the page shows every view of the piece.' },
-        { name: 'AI alone isn’t enough', text: 'Prompts are hard. People want a guide. So the Studio asks before it draws.' },
-        { name: 'Delivery causes anxiety', text: 'Occasion pieces need clear timelines. So the date is on the page.' },
-        { name: 'Easy returns build trust', text: 'A simple return makes ordering feel safe. So free returns sit under the Buy button.' }
+        { name: 'Gifting someone I love', text: 'When gifting someone I love, I want something handmade or custom, so they feel truly special and valued.' }
       ]
     }
   }
 };
 
-/* ---------- 4. Competitors ---------- */
+/* ---------- 3. Competitors ---------- */
 
 export const COMPETITORS = {
-  heading: 'Ten competitors, and what they all miss',
+  heading: 'Then we studied ten competitors, and what they all miss',
   first: {
     name: 'Who we compared',
     heading: 'Everywhere our buyer might go instead',
     more: {
       label: 'How we picked them',
-      text: ['We picked competitors by who our buyer would otherwise use, even if they don’t sell jewelry. That gave us 10 competitors in three tiers.'],
-      items: [
-        { name: 'Direct', text: 'Sell custom or handmade jewelry to the same buyer.' },
-        { name: 'Category', text: 'Win on a pattern we need: social selling, AR try-on, authentication.' },
-        { name: 'Tool layer', text: 'Power the tools or AI a seller could use instead of us.' }
-      ]
+      text: ['We picked them by who our buyer would otherwise use, even if they don’t sell jewelry. The middle group wins on a pattern we need, like social selling, AR try-on or authentication.']
     }
   },
   tiers: [
@@ -412,6 +271,20 @@ export const COMPETITORS = {
     { tier: 'Category', text: 'Do one thing we need, very well', names: ['Depop', 'With Clarity', 'StockX'] },
     { tier: 'Tool layer', text: 'Give sellers the tools instead', names: ['Shopify', 'Thyne.ai', 'Tashvi.ai'] }
   ],
+  threats: {
+    name: 'Threats',
+    heading: 'How close the nearest six come',
+    caption: 'The closer to the centre, the bigger the threat',
+    // Where each one sits is in src/components/takshila/ThreatMap.jsx. note: one string for each line.
+    items: [
+      { id: 'arcade', name: 'Arcade', circle: ['Arcade'], threat: 5, note: ['Closest rival. AI-powered', 'design-your-own products,', '800K+ designs created'] },
+      { id: 'etsy', name: 'Etsy', circle: ['Etsy'], threat: 4, note: ['Huge brand and SEO reach,', 'but it’s a listing site with', 'no co-creation network'] },
+      { id: 'brilliant', name: 'Brilliant Earth', circle: ['Brilliant', 'Earth'], threat: 3, note: ['Premium jewelry, showrooms,', 'but no peer-to-peer or', 'co-creation model'] },
+      { id: 'depop', name: 'Depop', circle: ['Depop'], threat: 3, note: ['Strong peer-to-peer social', 'pull with Gen Z, but resale', 'only, with no creation'] },
+      { id: 'clarity', name: 'With Clarity', circle: ['With', 'Clarity'], threat: 2, note: ['Custom jewelry retailer, but', 'no creator community or', 'provenance story'] },
+      { id: 'stockx', name: 'StockX and Grailed', circle: ['StockX,', 'Grailed'], threat: 1, note: ['Fashion resale markets.', 'No direct overlap with', 'Takshila'] }
+    ]
+  },
   lenses: {
     name: 'How we compared them',
     heading: 'Eight lenses on every one. This is Etsy',
@@ -429,16 +302,22 @@ export const COMPETITORS = {
     more: {
       label: 'How we measured each lens',
       items: [
-        { name: 'Business model', text: 'Notes. Etsy: 6.5% fee per sale, plus listing and ad fees.' },
-        { name: 'Scale', text: 'Notes. Etsy: $2.7B revenue, about 90M buyers.' },
-        { name: 'Threat to us', text: 'Scored 1–5. Etsy: 4.' },
-        { name: 'What we can learn', text: 'Scored 1–5. Etsy: 2.' },
-        { name: 'Features', text: '21 of them, each present, partial or absent. Etsy: no AI design tool, no named artisan.' },
-        { name: 'UX audit', text: '11 areas, onboarding to post-purchase. Etsy: fast 3–\u20604 step checkout, no maker story after.' },
-        { name: 'Emotional score', text: '6 feelings, 1–5 each. Etsy: 12 out of 30, lowest on anticipation, authorship and permanence.' },
-        { name: 'Customer complaints', text: 'Reviews and forums. Etsy: buyers no longer trust that items are really handmade.' }
+        { name: 'Threat and learning', text: 'Each scored 1–5.' },
+        { name: 'How it feels to buy', text: 'Six feelings, 1–5 each. Etsy was lowest on anticipation, authorship and permanence.' },
+        { name: 'UX audit', text: '11 areas, onboarding to post-purchase. Etsy’s checkout is fast, but there is no maker story after it.' },
+        { name: 'Features', text: '21 of them, each present, partial or absent.' },
+        { name: 'Complaints', text: 'From reviews and forums.' }
       ]
     }
+  },
+  sheets: {
+    heading: 'The spreadsheet behind it. Open any sheet to read it in full',
+    items: [
+      { id: 'features', name: 'Features', text: '21, across 10 competitors' },
+      { id: 'competitors', name: 'Competitors', text: 'Strengths, gaps, our response' },
+      { id: 'feelings', name: 'Feelings', text: 'Six, scored 1–5' },
+      { id: 'opportunities', name: 'Opportunities', text: 'Build, match, later, ignore' }
+    ]
   },
   matrix: {
     name: 'Features',
@@ -469,25 +348,7 @@ export const COMPETITORS = {
       { name: 'Anticipation', about: 'The wait is exciting', value: 1.9 }
     ],
     scale: 'Average of all ten, out of 5',
-    gap: 'This gap became our pitch',
-    more: {
-      label: 'What we scored',
-      text: ['We also scored how each competitor makes a buyer feel, and took the average across all 10. Everyone earns trust. Almost no one makes the wait exciting, or makes the buyer feel they made something. That gap became our pitch.']
-    }
-  },
-  threats: {
-    name: 'Threats',
-    heading: 'Six rivals, and how close each one comes',
-    caption: 'The closer to the centre, the bigger the threat',
-    // Where each one sits is in src/components/takshila/ThreatMap.jsx. note: one string for each line.
-    items: [
-      { id: 'arcade', name: 'Arcade', circle: ['Arcade'], threat: 5, note: ['Closest rival. AI-powered', 'design-your-own products,', '800K+ designs created'] },
-      { id: 'etsy', name: 'Etsy', circle: ['Etsy'], threat: 4, note: ['Huge brand and SEO reach,', 'but it’s a listing site with', 'no co-creation network'] },
-      { id: 'brilliant', name: 'Brilliant Earth', circle: ['Brilliant', 'Earth'], threat: 3, note: ['Premium jewelry, showrooms,', 'but no peer-to-peer or', 'co-creation model'] },
-      { id: 'depop', name: 'Depop', circle: ['Depop'], threat: 3, note: ['Strong peer-to-peer social', 'pull with Gen Z, but resale', 'only, with no creation'] },
-      { id: 'clarity', name: 'With Clarity', circle: ['With', 'Clarity'], threat: 2, note: ['Custom jewelry retailer, but', 'no creator community or', 'provenance story'] },
-      { id: 'stockx', name: 'StockX and Grailed', circle: ['StockX,', 'Grailed'], threat: 1, note: ['Fashion resale markets.', 'No direct overlap with', 'Takshila'] }
-    ]
+    gap: 'This gap became our pitch'
   },
   build: {
     name: 'What it told us to build',
@@ -499,94 +360,192 @@ export const COMPETITORS = {
       { name: 'Later', items: ['Resale marketplace', 'Perfume and more'] },
       { name: 'Ignore', items: ['Flash sales', 'Print-on-demand'] }
     ]
+  }
+};
+
+/* ---------- 4. The problem ---------- */
+
+// Where the research ends and the design starts. The four worries come back at the start of the decisions
+// that answer them.
+export const PROBLEM = {
+  heading: 'Our real job was lowering anxiety',
+  forces: {
+    name: 'What holds people back',
+    heading: 'People are drawn in, then four worries stop them',
+    towards: [
+      { name: 'Push', items: ['Photos don’t match', 'Fake reviews', 'Too many options'] },
+      { name: 'Pull', items: ['One of a kind', 'Made for a big moment'] }
+    ],
+    // to: the part of the page that answers the worry.
+    back: [
+      { name: 'Habit', items: ['Ready-made is familiar', 'Big buys happen in stores'] },
+      {
+        name: 'Anxiety',
+        items: [
+          { text: 'Will the AI get me?', to: 'design-studio' },
+          { text: 'Can’t touch it', to: 'product-page' },
+          { text: 'Will it arrive on time?', to: 'product-page' },
+          { text: 'Can I return it?', to: 'product-page' }
+        ],
+        focus: true
+      }
+    ],
+    from: 'What they do today',
+    to: 'Takshila',
+    more: {
+      label: 'How to read the four forces',
+      text: ['People only switch to something new when the push away from today and the pull of the new thing beat their habits and their anxiety. So taking away a worry does more than adding a feature.']
+    }
   },
-  sheets: {
-    name: 'The spreadsheet behind it',
-    heading: 'Open any sheet to read it in full',
+  audit: {
+    name: 'The audit',
+    heading: 'Then I went through 11 flows on our own site. Four places needed fixing',
     items: [
-      { id: 'features', name: 'Features', text: '21, across 10 competitors' },
-      { id: 'competitors', name: 'Competitors', text: 'Strengths, gaps, our response' },
-      { id: 'feelings', name: 'Feelings', text: 'Six, scored 1–5' },
-      { id: 'opportunities', name: 'Opportunities', text: 'Build, match, later, ignore' }
+      { name: 'Home page', flag: 'Nothing for gift buyers' },
+      { name: 'Discovery feed', flag: 'No place to shop' },
+      { name: 'Product page', flag: 'Too much in the way' },
+      { name: 'Cart' },
+      { name: 'Checkout', flag: '10–\u206012 clicks' }
+    ]
+  },
+  principles: {
+    name: 'Design principles',
+    heading: 'Six rules for every decision that follows',
+    items: [
+      { id: 'jakob', name: 'Jakob’s law', text: 'Use patterns people know' },
+      { id: 'hick', name: 'Hick’s law', text: 'Show less, reveal more later' },
+      { id: 'recognition', name: 'Recognition over recall', text: 'Pick an answer, don’t write one' },
+      { id: 'ikea', name: 'IKEA effect', text: 'Let people help make it' },
+      { id: 'peak-end', name: 'Peak-end rule', text: 'Care about the best moment and the last' },
+      { id: 'proof', name: 'Proof over promise', text: 'Back every claim with something visible' }
+    ],
+    more: {
+      label: 'What people do, behind each rule',
+      items: [
+        { name: 'Jakob’s law', text: 'People expect a site to work like the others they use.' },
+        { name: 'Hick’s law', text: 'The more options people see, the longer they take to choose.' },
+        { name: 'Recognition over recall', text: 'Choosing an answer is easier than facing a blank prompt.' },
+        { name: 'IKEA effect', text: 'People value what they help make.' },
+        { name: 'Peak-end rule', text: 'People remember the best moment and the last one, so we nudge them to keep exploring.' },
+        { name: 'Proof over promise', text: 'People trust what they can see for themselves.' }
+      ]
+    }
+  },
+  decisions: {
+    name: 'Three decisions',
+    heading: 'So these are the three I focused on',
+    // text: what I did there, in one line.
+    projects: [
+      { id: 'studio', to: 'design-studio', title: 'Design Studio', text: 'I designed an AI that asks a few questions before it draws' },
+      { id: 'christmas', to: 'christmas', title: 'Christmas home page', text: 'I turned holiday shopping research into a page for gift buyers' },
+      { id: 'buying', to: 'buying', title: 'Product page and checkout', text: 'I cleared the product page, and halved the clicks to check out' }
     ]
   }
 };
 
-/* ---------- 5. Project North Star ---------- */
+/* ---------- 5. Decision: Design Studio ---------- */
 
-export const NORTH_STAR = {
-  heading: 'A full rebuild. I wrote the PRDs for Design Studio and Community',
-  fixation: {
-    name: 'The problem',
-    heading: 'People settle for the first picture the AI shows',
+// The three decisions are told the same way: what we found, what I decided, and the versions in order.
+// A spot is the part of the screen that is lit up: [x, y, width, height] in the picture's own pixels.
+// near: the part phones show.
+export const STUDIO = {
+  heading: 'For the worry “Will the AI get me?”',
+  text: ['It’s part of Project North Star, a full rebuild. I wrote the PRD, the document the team builds from, and mapped its flows and information architecture.'],
+  research: {
+    name: 'What we found',
+    heading: 'People had the idea, but not the words for it',
     focusLabel: 'We design for them',
     users: [
       { id: 'none', title: 'No idea yet', alt: 'Someone at a laptop surrounded by question marks, with no idea yet' },
       { id: 'stuck', title: 'Has an idea, can’t prompt it', alt: 'Someone picturing a pendant but unable to put it into words', focus: true },
       { id: 'expert', title: 'Has an idea, prompts it well', alt: 'Someone describing a pendant in detail and getting matching designs' }
     ],
+    facts: [
+      { found: '“You cannot replicate exactly what’s in your brain to somebody.”', source: 'Interviews' },
+      { found: 'People settle for the first picture an AI shows them', source: 'Papers on design fixation' },
+      { found: '“The abundance of choice is definitely an issue.”', source: 'Interviews' }
+    ],
     more: {
-      label: 'Why the first picture sticks',
-      text: [
-        'North Star is a complete rebuild of Takshila. For this, I wrote the PRD, the document a team builds from, and defined the user flows and information architecture. I worked on 2 PRDs: the Design Studio (AI design fixation) and the Community page.',
-        'People know what they want but can’t put it into a prompt. When the AI shows a design straight away, they settle for its first result.',
-        'Seeing an AI image locks people’s thinking to it, which papers call design fixation (Wadinambiarachchi). It hurts most those who know what they want but can’t put it into words.'
+      label: 'What the papers say',
+      items: [
+        { name: 'The first picture sticks', text: 'Seeing an AI image locks people’s thinking to it. It hurts most those who know what they want but can’t put it into words (Wadinambiarachchi).' },
+        { name: 'Questions help', text: 'Asking questions before drawing gets closer results (Wen, Adaptive Prompt Elicitation).' },
+        { name: 'Too much choice', text: 'It raises regret and delays decisions (Chernev et al. meta-analysis; Schwartz).' }
       ]
     }
   },
-  papers: {
-    name: 'Research papers',
-    heading: 'I read 15 papers, and wrote a guess before each big decision',
+  options: {
+    name: 'How many to show',
+    heading: 'I wrote a guess before each big decision. This one is why it shows three',
     alt: 'Our research paper tracker: each paper’s authors, title, audience, objective, methodology and outcome',
-    caption: 'A few of them, from our tracker',
+    caption: 'A few of the 15 papers I read, from our tracker',
     guess: {
       label: 'My guess about showing many designs',
       shown: 'Shown four',
       fifth: 'they picture a fifth',
       end: 'AI can’t make that one, so they leave less happy'
     },
+    counts: [
+      { n: 1, name: 'One', text: 'isn’t a choice' },
+      { n: 2, name: 'Two', text: 'feels like a test' },
+      { n: 3, name: 'Three', text: 'shows a range', chosen: true },
+      { n: 4, name: 'Four or more', text: 'turns into browsing' }
+    ],
+    directions: ['Timeless', 'Modern', 'Signature'],
     more: {
       label: 'The guess in full',
-      text: [
-        'Interviews told us what people struggled with. For the how, I read 15 HCI and behavioural papers and wrote a hypothesis before each big Design Studio decision.',
-        'My hypothesis: show many AI designs and people stop choosing one. They start building an imaginary fifth from parts of each, which today’s AI can’t make, so they end up less satisfied.'
-      ]
+      text: ['Show many AI designs and people stop choosing one. They start building an imaginary fifth from parts of each, which today’s AI can’t make, so they end up less satisfied.']
     }
   },
-  ask: {
-    name: 'The main decision',
-    heading: 'Ask before you generate',
-    alt: 'The Design Studio asking about the occasion, feeling and story before showing a bracelet design',
-    // In the screen's own pixels (1423 × 800). at: where the numbered ring sits.
-    // box: [x, y, width, height] of the part shown beside each note on phones.
-    pins: [
-      { title: 'A rough prompt', text: 'Read first, not drawn yet', at: [492, 129], box: [496, 104, 356, 52] },
-      { title: 'What’s missing', text: 'The occasion, so we ask', at: [452, 190], box: [231, 164, 362, 108] },
-      { title: 'The feeling', text: 'Picked from a few words', at: [465, 358], box: [231, 332, 446, 108] },
-      { title: 'The story', text: 'In their own words', at: [600, 526], box: [560, 560, 310, 52] },
-      { title: 'Then it draws', text: 'From their answers', at: [1000, 262], box: [948, 240, 408, 290] },
-      { title: 'Three directions', text: 'Judged against their own idea', at: [924, 592], box: [908, 576, 470, 142] }
-    ],
-    decision: {
-      before: 'The AI draws straight from a rough prompt',
-      now: 'It asks what’s missing, then draws three',
-      why: 'People judge the design against their own idea',
-      cost: 'One extra step, skipped when the prompt is complete',
-      law: 'Recognition over recall, IKEA effect'
-    },
-    more: {
-      label: 'What people and papers said about asking first',
-      text: [
-        'Should AI generate a design straight from a rough prompt? In interviews we heard, “You cannot replicate exactly what’s in your brain to somebody.” And papers show that asking questions first gets closer results (Wen, Adaptive Prompt Elicitation).',
-        'So the Design Studio reads the idea first, asks only about what’s missing, then shows three directions to choose from. Their answers describe their own idea, so they judge our design against it.'
-      ],
-      items: [
-        { name: 'Recognition over recall', text: 'Picking an answer is easier than writing a perfect prompt.' },
-        { name: 'IKEA effect', text: 'Their answers shape the design, so it feels like theirs.' }
-      ]
-    }
+  stage: {
+    name: 'What I decided',
+    heading: 'Four rules in the PRD, and the screens they became',
+    items: [
+      {
+        title: 'Ask before you draw',
+        short: 'Ask first',
+        text: 'Three quick questions, answered with a tap',
+        why: 'People judge a design against their own idea, so we need to hear the idea first.',
+        cost: 'One extra step. A complete prompt skips it.',
+        pic: 'studio/ask',
+        spot: [136, 158, 344, 556],
+        near: [0, 130, 720, 610],
+        alt: 'The Design Studio asking what to make, what feeling it should have and which stone'
+      },
+      {
+        title: 'Three, never one',
+        short: 'Three directions',
+        text: 'Timeless, Modern and Signature',
+        why: 'Enough to compare, few enough to choose.',
+        cost: 'A vague prompt can still miss three times.',
+        pic: 'studio/three',
+        spot: [530, 158, 886, 482],
+        near: [500, 60, 940, 620],
+        alt: 'Three directions for a pair of earrings, side by side'
+      },
+      {
+        title: 'Nothing gets lost',
+        short: 'Every edit is saved',
+        text: 'Each change becomes a new version',
+        why: 'So people can change their mind and go back to any version.',
+        pic: 'studio/refine',
+        spot: [526, 780, 156, 108],
+        near: [500, 330, 760, 570],
+        alt: 'A pair of earrings in the Studio, with version one and version two under the picture'
+      },
+      {
+        title: 'The price, line by line',
+        short: 'An open price',
+        text: 'It follows the materials, not the picture',
+        why: 'People want the full cost before they decide to buy.',
+        pic: 'studio/price',
+        spot: [1004, 306, 416, 366],
+        near: [860, 180, 580, 520],
+        alt: 'The price breakdown: stone, metal, crafting and the designer’s share'
+      }
+    ]
   },
-  steps: {
+  flow: {
     name: 'User flow',
     heading: 'Seven steps from a rough idea to checkout',
     items: [
@@ -599,93 +558,247 @@ export const NORTH_STAR = {
       { name: 'Checkout' }
     ],
     skip: 'Skipped if the prompt is complete',
-    more: {
-      label: 'The four rules that keep it clear',
-      text: [
-        'The questions are the only step people can skip. When the first prompt is complete, the Studio goes straight to the directions.',
-        'Ask only for what’s missing, and never more than three questions. Show three directions, so nobody fixates on the first AI result. Every edit is a new version, so nothing is ever lost. The price follows the materials, not the picture.'
-      ]
-    }
+    example: 'The first four steps, for one bracelet',
+    alt: 'The Design Studio asking about the occasion, feeling and story before showing a bracelet design',
+    // In the screen's own pixels (1423 × 800). at: where the numbered ring sits.
+    // box: [x, y, width, height] of the part shown beside each note on phones.
+    pins: [
+      { title: 'A rough prompt', text: 'Read first, not drawn yet', at: [492, 129], box: [496, 104, 356, 52] },
+      { title: 'What’s missing', text: 'The occasion, so we ask', at: [452, 190], box: [231, 164, 362, 108] },
+      { title: 'The feeling', text: 'Picked from a few words', at: [465, 358], box: [231, 332, 446, 108] },
+      { title: 'The story', text: 'In their own words', at: [600, 526], box: [560, 560, 310, 52] },
+      { title: 'Then it draws', text: 'From their answers', at: [1000, 262], box: [948, 240, 408, 290] },
+      { title: 'Three directions', text: 'Judged against their own idea', at: [924, 592], box: [908, 576, 470, 142] }
+    ]
   },
-  options: {
-    name: 'How many options',
-    heading: 'Three is the fewest that shows a real range',
-    counts: [
-      { n: 1, name: 'One', text: 'isn’t a choice' },
-      { n: 2, name: 'Two', text: 'feels like a test' },
-      { n: 3, name: 'Three', text: 'shows a range', chosen: true },
-      { n: 4, name: 'Four or more', text: 'turns into browsing' }
-    ],
-    directions: ['Timeless', 'Modern', 'Signature'],
-    decision: {
-      why: 'Enough to compare, few enough to choose',
-      cost: 'A vague prompt can still miss three times',
-      law: 'Hick’s law'
-    },
-    more: {
-      label: 'What people and papers said about choice',
-      text: ['How many AI options should we show? In interviews we heard, “The abundance of choice is definitely an issue.” Papers agree that choice overload raises regret and delays decisions (Chernev et al. meta-analysis; Schwartz).']
-    }
-  },
-  feed: {
-    name: 'Community feed',
-    heading: 'Endless, but with a pause',
-    alt: 'The Takshila community feed ending in a Load More button, above the footer',
-    mark: 'It pauses here',
-    decision: {
-      before: 'Scrolling forever, on autopilot',
-      now: 'A stop at “Load more” after a set number of posts',
-      why: 'A natural break, and a moment to act',
-      cost: 'Less of the always-on feel of social apps',
-      law: 'Peak-end rule'
-    },
-    more: {
-      label: 'What the papers say about endless scrolling',
-      text: [
-        'Should the Community Feed scroll forever? The Feed drives engagement, but endless scrolling turns into autopilot. Papers say infinite scroll suits discovery but hurts recall (Campbell et al.; NN/g, Loranger).',
-        'So the feed pauses at “Load more”, giving people a break from scrolling, and a moment to act on what they saw. People remember how a visit ended, so it ends on a choice.'
-      ]
-    }
+  // Every version on this page is a real one from the design files. The ring around what changed is set in
+  // src/pages/Takshila.jsx, by id.
+  versions: {
+    name: 'Four versions',
+    heading: 'What we chose first, and what came after',
+    last: 'Final',
+    items: [
+      { id: 'iterations/studio-1', name: 'Five-step form', text: 'A blank prompt, and words to click' },
+      { id: 'iterations/studio-2', name: 'Three steps', text: 'Photos replace the words' },
+      { id: 'iterations/studio-3', name: 'Prompt first', text: 'The prompt leads, with examples to start from' },
+      { id: 'iterations/studio-4', name: 'Questions first', text: 'It asks three things before it draws' }
+    ]
   }
 };
 
-/* ---------- 6. US festive season ---------- */
+/* ---------- 6. Decision: Christmas home page ---------- */
 
-export const FESTIVE = {
-  heading: 'October to December, when friction at checkout was losing sales',
-  first: { name: 'The audit', heading: 'I audited 11 flows, and three places needed fixing' },
-  audit: [
-    { name: 'Homepage' },
-    { name: 'Discovery feed', flag: 'No place to shop' },
-    { name: 'Product page', flag: 'Too much in the way' },
-    { name: 'Cart' },
-    { name: 'Checkout', flag: '10–\u206012 clicks' }
-  ],
-  product: {
-    name: 'Product page',
-    heading: 'The same ring, with less in the way',
-    beforeAlt: 'The previous Takshila product page for a ring',
-    afterAlt: 'The new Takshila product page for a ring',
-    // box: the part of the new page each choice shows, [x, y, width, height] in its pixels (1440 × 3375).
-    // before, after: where its number sits on the old page (1440 × 3503) and the new one.
-    choices: [
-      { title: 'Metal in one row', text: 'Three pickers became one', box: [812, 392, 570, 285], before: [1322, 780], after: [776, 528] },
-      { title: 'No reviews, for now', text: 'An empty block hurts trust more', box: [812, 117, 570, 285], before: [702, 348], after: [776, 268] },
-      { id: 'delivery', title: 'Delivery on the page', text: 'It has to arrive before the day', box: [812, 1374, 570, 285], before: [1316, 1670], after: [776, 1448] },
-      { title: 'Every view of the piece', text: 'One photo became a gallery', box: [75, 926, 703, 352], before: [136, 270], after: [426, 918] },
-      { title: 'Made for you', text: 'Sets built around the ring', box: [64, 2130, 874, 437] }
+// The findings are from public studies. Each source is named beside it.
+export const CHRISTMAS = {
+  heading: 'For gift buyers, who had nowhere to start',
+  research: {
+    name: 'What we found',
+    heading: 'I read how people shop for the holidays before I drew anything',
+    facts: [
+      { figure: 'December', found: 'is when most people propose', source: 'The Knot' },
+      { figure: '46%', found: 'of carousels are hard to use', source: 'Baymard Institute' },
+      { figure: 'Countdowns', found: 'make people frustrated and doubtful', source: 'Tuncer and others, 2023' },
+      { figure: 'Specific links', found: 'work better than “shop all” for gifts', source: 'Contentsquare' },
+      { figure: '61%', found: 'of engagement rings have a lab-grown stone. Round and oval lead', source: 'The Knot' }
     ],
     more: {
-      label: 'Why I made each choice, and what it costs',
-      text: ['I removed the friction points and the extra, unnecessary details from the product page. The principle behind it is Occam’s razor: of two pages that do the same job, the one with fewer parts is easier to use.'],
+      label: 'What else I read, and what was wrong with the page before',
       items: [
-        { name: 'Metal in one row', text: 'Karat, metal type and colour, which were three separate choices, now sit in one row. Three pickers for one decision slowed people down. The trade-off: rare combinations aren’t shown up front.' },
-        { name: 'No reviews, for now', text: 'I removed the reviews section. We’re a new brand with no reviews yet, and an empty review block hurts trust more than none. The trade-off: no social proof yet; trust points like certified stones carry it instead.' },
-        { name: 'Delivery on the page', text: 'Check delivery right on the product page, with the trust points beside it. Custom pieces are for occasions, so people need to know it will arrive on time. The trade-off: a slightly longer page.' },
-        { name: 'Every view of the piece', text: 'A gallery with every angle, and the piece being worn. The old page had one image, and people can’t touch jewelry online. The trade-off: more photos to shoot for every piece.' },
-        { name: 'Made for you', text: 'Sets built around the piece, like The Proposal Set. It keeps people interested and grows the order. The trade-off: it pushes “You might also like” further down.' }
+        { name: 'No message for the season', text: 'Nothing on the home page said it was gift time. Half of US holiday shoppers (51.9%) start before November (NRF and Bankrate, 2025).' },
+        { name: 'A narrow page', text: 'A narrow home page makes people think a shop sells less than it does (Baymard).' },
+        { name: 'Deadlines', text: 'A date tied to a real holiday works better than an invented one (Journal of Marketing Research, 2023).' },
+        { name: 'Rings take time', text: '54% of couples take one to four months to choose, and 79% of the people who wear the ring helped pick it (The Knot).' }
       ]
     }
+  },
+  stage: {
+    name: 'What I decided',
+    heading: 'Take away doubt, don’t add pressure',
+    items: [
+      {
+        title: 'Two doors, not one',
+        text: 'One still picture, then gifts or engagement rings',
+        why: 'People come in December for two reasons, a gift or a proposal. The old page had one button, for designing a piece.',
+        cost: 'Designing your own piece moves one step down.',
+        pic: 'live/hero',
+        view: [285, 400, 870, 560],
+        spot: [440, 836, 562, 84],
+        near: [276, 590, 888, 370],
+        alt: 'The live Christmas home page, with one button for gifts and one for engagement rings'
+      },
+      {
+        title: 'One honest date',
+        text: 'When to order, so it arrives in time',
+        why: 'Each piece is made by hand, so a real date takes away more doubt than a ticking clock.',
+        cost: 'It has to be changed for every holiday.',
+        pic: 'live/date',
+        view: [80, 380, 870, 580],
+        spot: [374, 784, 502, 48],
+        near: [80, 660, 840, 230],
+        alt: 'The line under the lookbook that says when to order and when to approve the design'
+      },
+      {
+        title: 'Gifts by person',
+        text: 'For her, for him, for yourself, for the couple',
+        why: 'People know who the gift is for long before they know what it is.',
+        pic: 'live/gifts',
+        view: [420, 90, 1020, 680],
+        spot: [966, 144, 444, 62],
+        near: [760, 100, 680, 480],
+        alt: 'The gift section, with a tab for each person'
+      },
+      {
+        title: 'Rings by shape',
+        text: 'Ten shapes, each one a tap',
+        why: 'Couples take months to choose. A shape is an easy place to start.',
+        pic: 'live/shapes',
+        view: [0, 90, 1300, 867],
+        spot: [46, 238, 1206, 68],
+        near: [8, 100, 720, 480],
+        alt: 'The engagement ring section, with a row of ten stone shapes'
+      }
+    ]
+  },
+  versions: {
+    name: 'Four versions',
+    heading: 'From a catalogue to a page for the season',
+    last: 'Live',
+    items: [
+      { id: 'iterations/home-1', name: 'Every category', text: 'Jewelry next to chairs, vases and masks' },
+      { id: 'iterations/home-2', name: 'One bold line', text: 'A clear promise and big blocks of colour' },
+      { id: 'iterations/home-3', name: 'Start here', text: 'You describe a piece right on the home page' },
+      { id: 'live/hero', name: 'Christmas first', text: 'The whole first screen is for the season' }
+    ]
+  },
+  seasons: {
+    name: 'One section, three seasons',
+    heading: 'One slot changes with each holiday, so the rest of the page can stay',
+    items: [
+      { pic: 'iterations/home-4', name: 'Halloween', text: 'Where the idea started', alt: 'The Halloween section, Treats, not tricks, with four autumn pieces' },
+      { pic: 'home-christmas', name: 'Christmas', text: 'The same slot became a lookbook', alt: 'The design for Shop the Christmas Look, with five photos and a dot on each piece' },
+      { pic: 'live/look', name: 'Valentine’s', text: 'Live now. Each photo names the piece and its price', alt: 'The live section, now called Shop the Valentine’s Look' }
+    ]
+  },
+  tries: {
+    name: 'Seven tries',
+    heading: 'I drew the engagement rings seven ways before picking one',
+    items: ['Centred', 'Split', 'Three large', 'One hero', 'Arches', 'On plum', 'By shape'],
+    picked: 'By shape',
+    note: 'It’s on the live home page'
+  }
+};
+
+/* ---------- 7. Decision: product page and checkout ---------- */
+
+export const BUYING = {
+  heading: 'For the other three worries: touch, delivery and returns',
+  research: {
+    name: 'What we found',
+    heading: 'Too much to choose, and too little to see',
+    facts: [
+      { figure: 'No shop', found: 'People bought from inside the community feed', source: 'My audit' },
+      { figure: '1 photo', found: 'of a ring they can’t touch', source: 'My audit' },
+      { figure: '3 pickers', found: 'to choose one metal', source: 'My audit' },
+      { figure: '3–\u20605 weeks', found: 'of crafting, and no arrival date', source: 'The old product page' }
+    ]
+  },
+  shop: {
+    name: 'Shop page',
+    heading: 'Shopping gets a place of its own',
+    alt: 'The new Takshila Shop page: a festive hero, shop by category, filters and a grid of pieces to customise',
+    // What each space was for, before and after.
+    split: {
+      before: [{ name: 'Community', items: ['Browse', 'Follow', 'Buy'] }],
+      now: [
+        { name: 'Community', items: ['Browse', 'Follow'] },
+        { name: 'Shop', items: ['Buy'], fresh: true }
+      ]
+    },
+    more: {
+      label: 'Why I pushed for it',
+      text: ['I pushed for it before the festive season, so the platform could drive sales and not just engagement. Two tasks on one screen compete for the same attention (cognitive load), so browsing and buying each get a place.']
+    }
+  },
+  product: {
+    name: 'Product page',
+    heading: 'Five changes to the page for one ring',
+    items: [
+      {
+        title: 'Metal in one row',
+        text: 'Three pickers became one',
+        why: 'It is one decision, so it gets one place.',
+        cost: 'Rare combinations aren’t shown up front.',
+        pic: 'product-page-new',
+        view: [0, 0, 1440, 900],
+        spot: [812, 404, 570, 268],
+        near: [780, 60, 660, 640],
+        was: { pic: 'product-page-old', box: [715, 690, 600, 250], alt: 'The old page, with separate pickers for metal, type and karat' },
+        alt: 'The new product page, with metal, colour and karat together'
+      },
+      {
+        title: 'No reviews, for now',
+        text: 'Certified stones and free returns carry the trust',
+        why: 'A new brand has no reviews yet, and an empty block hurts trust more than none.',
+        cost: 'No word from other buyers yet.',
+        pic: 'product-page-new',
+        view: [0, 0, 1440, 900],
+        spot: [812, 128, 570, 260],
+        near: [780, 60, 660, 640],
+        was: { pic: 'product-page-old', box: [60, 1830, 1340, 520], alt: 'The old page, with four copies of the same placeholder review' },
+        alt: 'The top of the new product page, with the name and price and no reviews'
+      },
+      {
+        title: 'Delivery on the page',
+        text: 'Type a pincode, see the date',
+        why: 'These pieces are for occasions, so they have to arrive before the day.',
+        cost: 'A slightly longer page.',
+        pic: 'product-page-new',
+        view: [0, 1000, 1440, 900],
+        spot: [812, 1382, 570, 132],
+        near: [780, 1330, 660, 480],
+        was: { pic: 'product-page-old', box: [1050, 1560, 350, 190], alt: 'The old page, which only said 3 to 5 week crafting' },
+        alt: 'The delivery check on the new product page, with an arrival date'
+      },
+      {
+        title: 'Every view of the piece',
+        short: 'Every view',
+        text: 'One photo became a gallery',
+        why: 'People can’t touch jewelry online, so they need to see all of it.',
+        cost: 'More photos to take for every piece.',
+        pic: 'product-page-new',
+        view: [0, 800, 1440, 900],
+        spot: [64, 880, 736, 790],
+        near: [30, 860, 800, 830],
+        was: { pic: 'product-page-old', box: [60, 190, 680, 700], alt: 'The old page, with a single photo of the ring' },
+        alt: 'Four more photos of the ring, two of them on a hand'
+      },
+      {
+        title: 'Made for you',
+        text: 'Sets built around the ring, like The Proposal Set',
+        why: 'It helps people finish the look, and it grows the order.',
+        cost: '“You might also like” moves further down.',
+        pic: 'product-page-new',
+        view: [0, 1980, 1440, 900],
+        spot: [54, 2110, 1332, 600],
+        near: [40, 2110, 900, 620],
+        alt: 'Three sets built around the ring, each with one price'
+      }
+    ],
+    more: {
+      label: 'The rule behind it',
+      text: ['Of two pages that do the same job, the one with fewer parts is easier to use (Occam’s razor). So I took out every extra step and detail the page didn’t need.']
+    }
+  },
+  versions: {
+    name: 'Four versions',
+    heading: 'From closed menus to the piece itself',
+    last: 'Final',
+    items: [
+      { id: 'iterations/page-1', name: 'All tucked away', text: 'A small photo and four closed menus' },
+      { id: 'product-page-old', name: 'All open', text: 'Ten controls at the same time' },
+      { id: 'iterations/page-3', name: 'Grouped', text: 'Short rows, with the stone details folded' },
+      { id: 'product-page-new', name: 'The piece first', text: 'Five photos, with the price at the top' }
+    ]
   },
   checkout: {
     name: 'Checkout',
@@ -702,67 +815,85 @@ export const FESTIVE = {
       law: 'Jakob’s law, Tesler’s law'
     },
     more: {
-      label: 'The two rules behind it',
-      text: ['Checkout took 10 to 12 clicks. Customers had to sign up, and there was no familiar way to pay. OTP and Apple Pay are ways people already know.'],
-      items: [
-        { name: 'Jakob’s law', text: 'People expect a site to work like the others they use.' },
-        { name: 'Tesler’s law', text: 'Some effort can’t be removed, only moved. Here the product carries it.' }
-      ]
-    }
-  },
-  shop: {
-    name: 'Shop page',
-    heading: 'Shopping gets a place of its own',
-    alt: 'The new Takshila Shop page: a festive hero, shop by category, filters and a grid of pieces to customise',
-    // What each space was for, before and after.
-    split: {
-      before: [{ name: 'Community', items: ['Browse', 'Follow', 'Buy'] }],
-      now: [
-        { name: 'Community', items: ['Browse', 'Follow'] },
-        { name: 'Shop', items: ['Buy'], fresh: true }
-      ]
+      label: 'Why these two',
+      text: ['Customers had to sign up, and there was no familiar way to pay. A one-time code and Apple Pay are ways people already know. Some effort can’t be removed, only moved, and here the product carries it (Tesler’s law).']
     },
-    more: {
-      label: 'Why I pushed for it',
-      text: [
-        'Takshila was positioned only as a community. People could browse and engage, but buying wasn’t the focus. Before the festive season, I pushed for the Shop to become a main feature, so the platform could drive sales and not just engagement.',
-        'The Shop is a dedicated space for buying, kept separate from the Community. Two tasks on one screen compete for the same attention, so each gets its own (cognitive load).'
-      ]
-    }
+    screens: [
+      { pic: 'checkout-old', name: 'The old checkout', text: 'The address twice, and seven lines of cost', alt: 'The old checkout: one long form with the address asked twice' },
+      { pic: 'bag', name: 'The new bag that leads to it', text: 'What you picked, one total, and what’s free', alt: 'The new bag, with three pieces, a subtotal and one checkout button' }
+    ],
+    note: 'Guest checkout is designed, not live yet'
   }
 };
 
-/* ---------- 7. Redesign ---------- */
+/* ---------- 8. Redesign ---------- */
 
 export const REDESIGN = {
-  heading: 'The old site didn’t match the pieces it sold',
+  heading: 'Then the rest of the site had to match',
   first: {
     name: 'Before and after',
-    heading: 'Six screens, simpler and easier to use',
+    heading: 'Six more screens, simpler and easier to use',
     more: {
-      label: 'What changed on each screen',
+      label: 'Two ideas behind them',
       items: [
-        { name: 'My Orders', text: 'Each order now shows the piece, its maker, its status and what you can do next.' },
-        { name: 'Order tracking', text: 'One joined line of steps with dates, and the step your piece is on picked out in gold. People worry less when they can see what is happening (visibility of system status).' },
-        { name: 'Edit product', text: 'One page in clear groups: photos, details, availability and lead time.' },
-        { name: 'Community', text: 'From a grid of products to a feed of makers, with stories, trends and challenges.' },
-        { name: 'Profile', text: 'The page introduces the maker first, then their feed, store and design salon.' },
-        { name: 'Material selection', text: 'The last step in the Design Studio. Metal, size and stone sit on one page, with the price below.' },
-        { name: 'All six', text: 'People see a good-looking product as easier to use (aesthetic-usability effect).' }
+        { name: 'Visibility of system status', text: 'People worry less when they can see what is happening, so an order shows its steps, its dates and its maker.' },
+        { name: 'Aesthetic-usability effect', text: 'People see a good-looking product as easier to use.' }
       ]
     }
   },
   screens: [
     { id: 'orders', name: 'My Orders', text: 'The piece, its maker, its status, the next step' },
-    { id: 'tracking', name: 'Order tracking', text: 'One line of steps, with today’s in gold' },
+    { id: 'tracking', name: 'Order tracking', text: 'One line of steps with dates, today’s in gold' },
     { id: 'edit', name: 'Edit product', text: 'One page, in clear groups' },
-    { id: 'community', name: 'Community', text: 'From a grid of products to a feed of makers' },
-    { id: 'profile', name: 'Profile', text: 'The maker first, then their work' },
+    { id: 'community', name: 'Community', text: 'From a grid of products to makers, stories and challenges' },
+    { id: 'profile', name: 'Profile', text: 'The maker first, then their feed, store and salon' },
     { id: 'material', name: 'Material selection', text: 'Metal, size, stone and price on one page' }
   ],
+  feed: {
+    name: 'Community feed',
+    heading: 'Endless, but with a pause',
+    alt: 'The Takshila community feed ending in a Load More button, above the footer',
+    mark: 'It pauses here',
+    decision: {
+      before: 'Scrolling forever, on autopilot',
+      now: 'A stop at “Load more” after a set number of posts',
+      why: 'A natural break, and a moment to act',
+      cost: 'Less of the always-on feel of social apps',
+      law: 'Peak-end rule'
+    },
+    more: {
+      label: 'What the papers say about endless scrolling',
+      text: ['It suits discovery, but hurts recall (Campbell et al.; NN/g, Loranger). People also remember how a visit ended, so this one ends on a choice.']
+    }
+  },
+  process: {
+    name: 'How it really went',
+    heading: 'Five stages, and three loops back',
+    stages: [
+      { name: 'Discover', text: 'Research plan, screener, interviews, competitors' },
+      { name: 'Define', text: 'Affinity map, JTBD statements, the four forces' },
+      { name: 'Ideate', text: 'FigJam ideation, design principles, research papers' },
+      { name: 'Design', text: 'Flows and information architecture, wireframes, then high fidelity' },
+      { name: 'Review and build', text: 'Team reviews, dev handoff, checks on the live site' }
+    ],
+    // from and to count the stages from 0.
+    loops: [
+      { from: 3, to: 3 },
+      { from: 2, to: 0 },
+      { from: 4, to: 3 }
+    ],
+    more: {
+      label: 'Where it looped back, and why',
+      items: [
+        { name: 'Back to research', text: 'The Design Studio questions sent us back to papers and a written guess before we settled on three options.' },
+        { name: 'Rounds inside design', text: 'Most screens took two or three, and the main ones took four. The first was structure: what goes where, and why. The second came after team pushback, like splitting the Studio into two paths, or the Profile shell.' },
+        { name: 'Back from the build', text: 'Only where the build didn’t match the design, like Orders.' }
+      ]
+    }
+  },
   build: {
     name: 'Developer handoff',
-    heading: 'The build didn’t match, so I asked for a weekly sync',
+    heading: 'On Orders the build didn’t match, so I asked for a weekly sync',
     labels: { designed: 'Designed', built: 'Built' },
     // Drawn by id in src/components/takshila/figures.jsx.
     gaps: [
@@ -774,10 +905,7 @@ export const REDESIGN = {
     sync: { name: 'Every week, with the tech team', items: ['What’s still open', 'What wasn’t clear', 'What tech can’t do'] },
     more: {
       label: 'How I caught it',
-      text: [
-        'On Orders, colours and sizes on the order journey were off, and the developer had used a different font than our design system. I caught it by inspecting the live site myself. A mismatch that small still changes how the whole brand reads.',
-        'I asked for a weekly sync with the tech team: a fixed space to go over what was unresolved, what the team hadn’t understood in the designs, and where a real technical limit was the actual reason for a gap.'
-      ]
+      text: ['I inspected the live site myself. The colours and sizes on the order journey were off, and the font wasn’t the one in our design system. A mismatch that small still changes how the whole brand reads. It’s fixed now, in the right font and colours.']
     }
   }
 };
@@ -821,120 +949,61 @@ export const KIT = {
   }
 };
 
-/* ---------- 8. Iterations ---------- */
+/* ---------- 9. Outcome ---------- */
 
-// Every version is a real one from the design files. The ring around what changed is set in
-// src/pages/Takshila.jsx, by id.
-export const ITERATIONS = {
-  heading: 'Every screen took two or three rounds, and some took more',
-  rounds: {
-    name: 'Rounds',
-    heading: 'What each round was for',
+// Photographed on the real site in December 2026.
+export const OUTCOME = {
+  heading: 'The home page, the Shop and the product page are live',
+  note: 'On takshila.co, December 2026',
+  link: { to: 'https://takshila.co/', label: 'Open takshila.co' },
+  items: [
+    { pic: 'live/shop', name: 'Shop', text: 'Dressed for the holidays', alt: 'The live Shop page: A gift that’s never been made before' },
+    { pic: 'live/product', name: 'Product page', text: 'The price on the first screen', alt: 'The live product page of the Ruby Heart Ring' },
+    { pic: 'live/delivery', name: 'Delivery check', text: 'Right above Buy now', alt: 'The live product page further down, with the delivery check' },
+    { pic: 'live/categories', name: 'Home page, categories', text: 'Rings, earrings, necklaces', alt: 'The live category row on the home page' },
+    { pic: 'live/describe', name: 'Home page, describe a piece', text: 'The Studio’s first question', alt: 'The live home page, with a box to describe a piece and three examples to start from' },
+    { pic: 'live/studio', name: 'Design Studio', text: 'People sign in, so their designs are saved', alt: 'The live Design Studio page, asking people to log in or sign up' }
+  ]
+};
+
+/* ---------- 10. Success metrics ---------- */
+
+export const METRICS = {
+  heading: 'It’s too early for numbers. These are the six I’d watch first',
+  items: [
+    { way: 'up', metric: 'Checkout conversion', text: 'Does the shorter checkout sell more?' },
+    { way: 'down', metric: 'Drop-off at each step', text: 'Which step should I fix next?' },
+    { way: 'up', metric: 'Guests who sign up later', text: 'Does guest checkout lose people?' },
+    { way: 'down', metric: 'Versions per design', text: 'Did the questions catch the idea?' },
+    { way: 'up', metric: 'First-set checkouts', text: 'Was asking first worth it?' },
+    { way: 'down', metric: '“Where is my order?”', text: 'Did showing the date calm people?' }
+  ],
+  more: {
+    label: 'How I’d measure each one',
     items: [
-      { name: 'Structure', text: 'What goes where, and why' },
-      { name: 'Team pushback', text: 'Like splitting the Studio into two paths' },
-      { name: 'Build check', text: 'Only where the build didn’t match, like Orders' }
-    ],
-    more: {
-      label: 'More about the rounds',
-      items: [
-        { name: 'Round 1', text: 'Structure: what goes where, and why.' },
-        { name: 'Round 2', text: 'After team pushback on scope or a specific screen, like Design Studio’s two-path split and the Profile shell.' },
-        { name: 'Round 3', text: 'Only where the build didn’t match the design, like Orders.' }
-      ]
-    }
-  },
-  studio: {
-    name: 'Design Studio',
-    heading: 'From a blank prompt to three questions',
-    last: 'Final',
-    items: [
-      { id: 'iterations/studio-1', name: 'Five-step form', text: 'A blank prompt, and words to click' },
-      { id: 'iterations/studio-2', name: 'Three steps', text: 'Photos replace the words' },
-      { id: 'iterations/studio-3', name: 'Prompt first', text: 'The prompt leads, with examples to start from' },
-      { id: 'iterations/studio-4', name: 'Questions first', text: 'It asks three things before it draws' }
+      { name: 'Checkout conversion', text: 'Share of carts that become paid orders. Tests the shorter 5–\u20606 click checkout and guest checkout, and drives festive-season revenue.' },
+      { name: 'Drop-off at each step', text: 'Where people leave, from cart to payment. Shows which step to fix next, instead of guessing.' },
+      { name: 'Guests who sign up later', text: 'Guests who create an account after their first order. Checks the trade-off of guest checkout: is it harder to bring guests back?' },
+      { name: 'Versions per design', text: 'How many versions people generate before they settle on one, and which version they choose. Fewer rounds means the questions up front captured their idea, instead of people regenerating until it looks close.' },
+      { name: 'First-set checkouts', text: 'Share of Studio sessions where people pick a design from the first set and go on to checkout. The clearest test of asking before generating: did the questions get it right the first time?' },
+      { name: '“Where is my order?”', text: 'Support questions about delivery, per 100 orders. Tests whether delivery dates on the product page and order tracking calm delivery anxiety.' }
     ]
-  },
-  page: {
-    name: 'Product page',
-    heading: 'From closed menus to the piece itself',
-    last: 'Final',
-    items: [
-      { id: 'iterations/page-1', name: 'All tucked away', text: 'A small photo and four closed menus' },
-      { id: 'product-page-old', name: 'All open', text: 'Ten controls at the same time' },
-      { id: 'iterations/page-3', name: 'Grouped', text: 'Short rows, with the stone details folded' },
-      { id: 'product-page-new', name: 'The piece first', text: 'Five photos, with the price at the top' }
-    ]
-  },
-  home: {
-    name: 'Home page',
-    heading: 'From a catalogue to a place to start',
-    last: 'Latest',
-    items: [
-      { id: 'iterations/home-1', name: 'Every category', text: 'Jewelry next to chairs, vases and masks' },
-      { id: 'iterations/home-2', name: 'One bold line', text: 'A clear promise and big blocks of colour' },
-      { id: 'iterations/home-3', name: 'Start here', text: 'You describe a piece right on the home page' }
-    ]
-  },
-  tries: {
-    name: 'One section, seven ways',
-    heading: 'I drew the engagement rings seven times before picking a direction',
-    items: ['Centred', 'Split', 'Three large', 'One hero', 'Arches', 'On plum', 'By shape'],
-    picked: 'By shape',
-    note: 'In the newest home page'
   }
 };
 
-/* ---------- 9. Outcome ---------- */
+/* ---------- 11. Looking back ---------- */
 
-export const OUTCOME = {
-  heading: 'New screens and two PRDs, handed over to be built',
-  first: { name: 'What came out of it', heading: 'Three changes I pushed for, and one thing I can’t claim yet' },
-  // Their pictures are in src/pages/Takshila.jsx, in the same order.
-  results: [
-    { label: 'Shop', text: 'Shopping has a page of its own' },
-    { label: 'Orders', text: 'A fix, in the right font and colours' },
-    { label: 'Team', text: 'A design and tech sync every week' },
-    { label: 'Not measured yet', text: 'It wasn’t live with users in my time' }
-  ],
-  metrics: {
-    name: 'How I’d measure success',
-    heading: 'Six numbers I’d watch first, each testing one decision',
-    // way: which way it should move.
-    items: [
-      { way: 'up', metric: 'Checkout conversion', text: 'Does the shorter checkout sell more?' },
-      { way: 'down', metric: 'Drop-off at each step', text: 'Which step should I fix next?' },
-      { way: 'up', metric: 'Guests who sign up later', text: 'Does guest checkout lose people?' },
-      { way: 'down', metric: 'Versions per design', text: 'Did the questions catch the idea?' },
-      { way: 'up', metric: 'First-set checkouts', text: 'Was asking first worth it?' },
-      { way: 'down', metric: '“Where is my order?”', text: 'Did showing the date calm people?' }
-    ],
-    more: {
-      label: 'How I’d measure each one',
-      text: ['The redesign wasn’t live with users during my time, so these are the numbers I would track first, each tied to a decision above.'],
-      items: [
-        { name: 'Checkout conversion', text: 'Share of carts that become paid orders. Tests the shorter 5–\u20606 click checkout and guest checkout, and drives festive-season revenue.' },
-        { name: 'Drop-off by checkout step', text: 'Where people leave, from cart to payment. Shows which step to fix next, instead of guessing.' },
-        { name: 'Guest-to-account rate', text: 'Guests who create an account after their first order. Checks the trade-off of guest checkout: is it harder to bring guests back?' },
-        { name: 'Design Studio iterations', text: 'How many versions people generate before they settle on one, and which version they choose. Fewer rounds means the questions up front captured their idea, instead of people regenerating until it looks close.' },
-        { name: 'First-version checkout rate', text: 'Share of Studio sessions where people pick a design from the first set and go on to checkout. The clearest test of asking before generating: did the questions get it right the first time?' },
-        { name: '“Where is my order?” tickets', text: 'Support questions about delivery, per 100 orders. Tests whether delivery dates on the product page and order tracking calm delivery anxiety.' }
-      ]
-    }
-  },
+export const LOOKING_BACK = {
+  heading: 'Most of my time went into deciding what the screens were for',
   reflection: {
     name: 'What I take with me',
-    heading: 'Most of my time went into deciding what the screens were for',
     columns: [
       { heading: 'What went well', sign: 'tick', items: ['Found the user AI would fail, and designed for them', 'Made the business case for the Shop'] },
       { heading: 'What I’d do differently', sign: 'again', items: ['Test “three options” early, in an afternoon', 'Check my three prompting groups with real people'] }
     ],
     more: {
-      label: 'More on both',
-      items: [
-        { name: 'What went well', text: 'Found the user AI would fail, and designed the question flow that protects their idea. Made the business case for bringing the Shop forward.' },
-        { name: 'What I’d do differently', text: 'Test earlier. “Three options” and the spec questions could each have been tested in an afternoon. Ask people about my three prompting groups (no idea, can’t prompt it, can prompt it). They came from my own reasoning.' }
-      ]
+      label: 'What I’d test first',
+      text: ['“Three options” and the spec questions could each have been tested in an afternoon. My three prompting groups (no idea, can’t prompt it, can prompt it) came from my own reasoning, so I’d check them with real people.']
     }
   },
   journey: {

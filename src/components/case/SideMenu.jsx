@@ -12,7 +12,7 @@ const SideMenu = ({ chapters, active }) => {
   useEffect(() => {
     const menu = ref.current;
     const footer = document.querySelector('footer');
-    const bands = [...document.querySelectorAll('.cs-beat[data-band]')];
+    const bands = [...document.querySelectorAll('.cs-beat[data-band], .cs-opener[data-dark]')];
     let frame = 0;
     const place = () => {
       frame = 0;

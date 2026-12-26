@@ -1,12 +1,47 @@
-import { Dots, Pin, share, To } from '../case/figures';
-import { pictures } from '../case/images';
+import { Dots, share, To } from '../case/figures';
+import { cropped, pictures } from '../case/images';
+import { JumpLink } from '../case/jump';
 import { Shot } from '../case/Shot';
 import Sign from '../case/Sign';
 import './figures.css';
 
-// The figures only the Takshila case study has, in page order. Each takes its words from
+// The figures only the Takshila case study has. Each takes its words from
 // src/content/takshila.js. The figures every case study shares are in src/components/case/figures.jsx.
 const pic = pictures('takshila');
+
+// A photo from the product, or a part of one. box: [x, y, width, height] in its own pixels.
+const Photo = ({ name, box, alt = '' }) => {
+  const image = pic(name);
+  const part = box || [0, 0, image.width, image.height];
+  return (
+    <span className="tl-photo" style={{ '--ratio': `${part[2]} / ${part[3]}` }}>
+      <img {...image} alt={alt} loading="lazy" style={cropped(image, part)} />
+    </span>
+  );
+};
+
+/* ---------- What opens the three projects ---------- */
+
+// Design Studio: an idea still on paper. It lies loose on the band, and straightens when pointed at.
+export const SketchArt = () => (
+  <span className="tl-art tl-art-sketch" aria-hidden="true">
+    <Photo name="know-studio" box={[878, 183, 472, 472]} />
+  </span>
+);
+
+// Product and checkout: the ring from the top of the Shop page, on the page's own sand.
+export const RingArt = () => (
+  <span className="tl-art tl-art-ring" aria-hidden="true">
+    <img {...pic('festive-ring')} alt="" loading="lazy" />
+  </span>
+);
+
+// Christmas: the photo at the top of the live home page.
+export const ChristmasArt = () => (
+  <span className="tl-art tl-art-velvet" aria-hidden="true">
+    <img {...pic('christmas-ring')} alt="" loading="lazy" />
+  </span>
+);
 
 /* ---------- Product ---------- */
 
@@ -120,9 +155,11 @@ export const IncomeChart = ({ profiles }) => (
 );
 
 export const Stickies = ({ items }) => (
-  <ul className="tl-stickies">
+  <ul className="tl-stickies tl-loose">
     {items.map(t => (
-      <li key={t}>{t}</li>
+      <li key={t}>
+        <span>{t}</span>
+      </li>
     ))}
   </ul>
 );
@@ -151,29 +188,6 @@ export const Jobs = ({ head, groups }) => (
           ))}
         </ul>
       </div>
-    ))}
-  </div>
-);
-
-// Two forces push a person towards something new, two hold them back.
-export const Forces = ({ data }) => (
-  <div className="tl-forces">
-    <p>
-      <span>{data.from}</span>
-      <i />
-      <span>{data.to}</span>
-    </p>
-    {['towards', 'back'].map(way => (
-      <ul key={way} data-way={way}>
-        {data[way].map(f => (
-          <li key={f.name} data-focus={f.focus ? '' : undefined}>
-            <h4>{f.name}</h4>
-            {f.items.map(t => (
-              <p key={t}>{t}</p>
-            ))}
-          </li>
-        ))}
-      </ul>
     ))}
   </div>
 );
@@ -273,7 +287,70 @@ export const BuildGrid = ({ axes, cells }) => (
   </div>
 );
 
-/* ---------- North Star ---------- */
+/* ---------- The problem ---------- */
+
+// Two forces push a person towards something new, two hold them back. An item with `to` is a link to the
+// part of the page that answers it.
+export const Forces = ({ data }) => (
+  <div className="tl-forces">
+    <p>
+      <span>{data.from}</span>
+      <i />
+      <span>{data.to}</span>
+    </p>
+    {['towards', 'back'].map(way => (
+      <ul key={way} data-way={way}>
+        {data[way].map(f => (
+          <li key={f.name} data-focus={f.focus ? '' : undefined}>
+            <h4>{f.name}</h4>
+            {f.items.map(t => (
+              <p key={t.text || t}>{t.to ? <JumpLink to={t.to}>{t.text}</JumpLink> : t}</p>
+            ))}
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+);
+
+// Three photos on a jeweller's table, one for each decision. They lie loose, and the one pointed at comes to
+// its place. `tl-loose` is what does it, here and further down. See look.css.
+const WORK_PHOTOS = {
+  studio: ['studio/three', [500, 100, 940, 590]],
+  christmas: ['live/hero', [290, 210, 860, 750]],
+  buying: ['product-page-new', [55, 113, 744, 700]]
+};
+
+export const WorkPrints = ({ items }) => (
+  <ol className="tl-work tl-loose">
+    {items.map(p => (
+      <li key={p.id}>
+        <JumpLink to={p.to}>
+          <Photo name={WORK_PHOTOS[p.id][0]} box={WORK_PHOTOS[p.id][1]} />
+          <h4>{p.title}</h4>
+          <p>{p.text}</p>
+        </JumpLink>
+      </li>
+    ))}
+  </ol>
+);
+
+/* ---------- Design Studio ---------- */
+
+// Three people at a laptop. The one in the middle is who the Studio is for.
+export const Prompters = ({ users, focusLabel }) => (
+  <ul className="tl-prompters">
+    {users.map(u => (
+      <li key={u.id}>
+        <img {...pic(`prompt-${u.id}`)} alt={u.alt} loading="lazy" />
+        <div>
+          <h4>{u.title}</h4>
+          {u.focus && <p className="cs-tag">{focusLabel}</p>}
+        </div>
+      </li>
+    ))}
+  </ul>
+);
 
 // frame: this photo has a frame drawn into it, so zoom past it.
 const Ring = ({ name, frame }) => (
@@ -356,42 +433,7 @@ export const Checkpoint = ({ alt, mark }) => {
   );
 };
 
-/* ---------- Festive season ---------- */
-
-// The old and the new product page. A number marks the place of the same choice on both.
-export const ProductPages = ({ data }) => (
-  <div className="cs-pair">
-    {[
-      { side: 'before', label: 'Before', picture: pic('product-page-old'), alt: data.beforeAlt },
-      { side: 'after', label: 'After', picture: pic('product-page-new'), alt: data.afterAlt }
-    ].map(({ side, label, picture, alt }) => (
-      <figure key={side}>
-        <figcaption>{label}</figcaption>
-        <div className="cs-pinned" data-keep="">
-          <Shot {...picture} ratio="4 / 5" alt={alt} />
-          {data.choices.map(
-            (c, i) => c[side] && <Pin key={c.title} n={i + 1} style={{ left: share(c[side][0], 1440), top: share(c[side][1], 1800) }} />
-          )}
-        </div>
-      </figure>
-    ))}
-  </div>
-);
-
-export const ProductChoices = ({ choices }) => (
-  <ol className="tl-choices">
-    {choices.map((c, i) => (
-      <li key={c.title} id={c.id}>
-        <Shot {...pic('product-page-new')} box={c.box} alt={`${c.title}, on the new product page`} />
-        <Pin n={i + 1} />
-        <div>
-          <h4>{c.title}</h4>
-          <p className="cs-small">{c.text}</p>
-        </div>
-      </li>
-    ))}
-  </ol>
-);
+/* ---------- Product and checkout ---------- */
 
 // One dot per click. Hollow dots are the clicks only some people needed.
 export const Clicks = ({ rows }) => (
@@ -472,11 +514,11 @@ export const Gaps = ({ data }) => (
   </div>
 );
 
-/* ---------- Iterations ---------- */
+/* ---------- Christmas home page ---------- */
 
 // Every way one section of the home page was drawn, in order.
 export const Tries = ({ data }) => (
-  <ol className="tl-tries">
+  <ol className="tl-tries tl-loose">
     {data.items.map((name, i) => (
       <li key={name} data-picked={name === data.picked ? '' : undefined}>
         <Shot {...pic(`iterations/rings-${i + 1}`)} ratio="8 / 5" alt={`The engagement ring section, version ${i + 1}: ${name}`} />

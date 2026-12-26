@@ -361,6 +361,17 @@
   color: var(--cs-bg);
 }
 
+/* The worries are links to where each one is answered. */
+.cs-page .tl-forces li a {
+  color: inherit;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-underline-offset: 5px;
+}
+
+.cs-page .tl-forces li a:hover {
+  text-decoration-color: currentColor;
+}
+
 /* ---------- Competitors ---------- */
 .tl-tiers {
   display: grid;
@@ -837,36 +848,6 @@
 /* ---------- Festive season ---------- */
 
 /* Both pages and five close-ups of the new one, the first two beside the pages and the rest under them. */
-.tl-product {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px 24px;
-}
-
-.tl-product > * {
-  display: contents;
-}
-
-.tl-product figure {
-  grid-row: 1 / span 2;
-}
-
-.tl-choices li {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  gap: 16px 12px;
-}
-
-.tl-choices .cs-shot {
-  grid-column: 1 / -1;
-}
-
-.tl-choices h4 {
-  font-size: 18px;
-  line-height: 32px;
-  letter-spacing: 0;
-}
 
 .tl-clicks li {
   display: grid;
@@ -1223,22 +1204,7 @@
   }
 
   /* The two pages first, then three small close-ups above two wide ones. */
-  .tl-product {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
 
-  .tl-product figure {
-    grid-row: auto;
-    grid-column: span 3;
-  }
-
-  .tl-choices li {
-    grid-column: span 2;
-  }
-
-  .tl-choices li:nth-child(n + 4) {
-    grid-column: span 3;
-  }
 }
 
 @media (max-width: 860px) {
@@ -1325,25 +1291,6 @@
   .tl-guess li:last-child p {
     font-size: 20px;
     letter-spacing: -0.01em;
-  }
-
-  .tl-product {
-    gap: 32px 16px;
-  }
-
-  .tl-choices li {
-    gap: 12px 8px;
-  }
-
-  .tl-choices .cs-pin {
-    width: 28px;
-    height: 28px;
-    font-size: 14px;
-  }
-
-  .tl-choices h4 {
-    font-size: 17px;
-    line-height: 28px;
   }
 
   .tl-clicks li {
@@ -1868,19 +1815,6 @@
 
   .tl-split {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .tl-product {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 12px;
-  }
-
-  .tl-product figure {
-    grid-column: auto;
-  }
-
-  .tl-choices li:is(*, :nth-child(n + 4)) {
-    grid-column: 1 / -1;
   }
 
   .tl-split {
