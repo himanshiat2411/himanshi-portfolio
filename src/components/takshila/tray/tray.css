@@ -1015,7 +1015,7 @@
 /* ---------- Smaller windows ---------- */
 @media (max-width: 960px) {
   .cs-page.tak {
-    padding-top: 72px;
+    padding-top: 100px;
   }
 
   .tak-hero-top {
