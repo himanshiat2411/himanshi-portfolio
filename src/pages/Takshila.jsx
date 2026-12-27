@@ -26,15 +26,14 @@ import {
   Prompters,
   ReportCard,
   RingArt,
-  Screener,
   SketchArt,
   Split,
-  Stickies,
   Tiers,
   Tries,
   Unknowns,
   WorkPrints
 } from '../components/takshila/figures';
+import { Screener, Wall } from '../components/takshila/play';
 import { ThreatMap } from '../components/takshila/ThreatMap';
 import '../components/takshila/look.css';
 import {
@@ -206,7 +205,7 @@ const Takshila = () => {
         </Beat>
 
         <Beat data={themes}>
-          <Stickies items={themes.notes} />
+          <Wall items={themes.notes} {...themes.switch} />
           <div className="cs-fit">
             {themes.clusters.map(c => {
               const image = pic(`research/affinity-${c.id}`);

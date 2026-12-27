@@ -528,46 +528,6 @@
   margin-top: 20px;
 }
 
-/* Notes on a wall, not in a row. */
-[data-project='takshila'] .tl-stickies {
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 0;
-  padding-block: 24px;
-}
-
-[data-project='takshila'] .tl-stickies li {
-  aspect-ratio: auto;
-  margin: 0 -3px;
-  padding: 0;
-  background: none;
-}
-
-[data-project='takshila'] .tl-stickies li::after {
-  content: none;
-}
-
-.tl-stickies li > span {
-  position: relative;
-  display: block;
-  aspect-ratio: 1;
-  padding: 12px;
-  border-radius: 2px;
-  background: var(--cs-fill);
-  box-shadow: 0 6px 12px -6px rgba(43, 16, 22, 0.32);
-}
-
-.tl-stickies li:nth-child(2n) {
-  --y: 14px;
-}
-
-.tl-stickies li:nth-child(3n) {
-  --y: -12px;
-}
-
-.tl-stickies li:nth-child(4n + 1) > span {
-  background: #ead9b4;
-}
-
 /* The hole a tag hangs by. */
 /* The clicks, the way the film shows them: white before, gold after. */
 [data-project='takshila'] .tl-clicks {
@@ -772,11 +732,6 @@
     max-width: 52vw;
   }
 
-  [data-project='takshila'] .tl-stickies {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    row-gap: 16px;
-  }
-
   [data-project='takshila'] .tl-clicks {
     padding: 40px 32px;
   }
@@ -913,10 +868,6 @@
   .tl-work > li:nth-child(n) {
     --x: 0px;
     --y: 0px;
-  }
-
-  [data-project='takshila'] .tl-stickies {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   [data-project='takshila'] .tl-clicks {

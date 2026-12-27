@@ -84,46 +84,6 @@
   text-wrap: balance;
 }
 
-.tl-screener {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr);
-  gap: 40px;
-  color: var(--cs-ink);
-}
-
-.tl-screener h4 {
-  margin-bottom: 20px;
-  font-size: 18px;
-  letter-spacing: 0;
-}
-
-.tl-screener .cs-dots i {
-  width: 16px;
-  height: 16px;
-}
-
-.tl-screener > div:nth-of-type(2) li {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.tl-screener > div:nth-of-type(2) li + li {
-  margin-top: 8px;
-}
-
-.tl-screener li .cs-sign {
-  color: var(--cs-accent);
-}
-
-.tl-screener > div:last-child li + li {
-  margin-top: 16px;
-}
-
-.tl-screener li .cs-dots {
-  margin-top: 8px;
-}
-
 .tl-income {
   --names: 268px;
 
@@ -201,35 +161,6 @@
   gap: 12px 24px;
   align-items: center;
   color: var(--cs-ink);
-}
-
-/* Paper notes with a folded corner. */
-.tl-stickies {
-  display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.tl-stickies li {
-  position: relative;
-  aspect-ratio: 1;
-  padding: 12px;
-  border-radius: 4px;
-  background: linear-gradient(-45deg, transparent 12px, var(--cs-fill) 12.5px);
-  color: var(--cs-ink);
-  font-size: 15px;
-  line-height: 20px;
-}
-
-.tl-stickies li::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 17px;
-  height: 17px;
-  background: linear-gradient(135deg, var(--cs-mid) 50%, transparent 50.5%);
-  border-top-left-radius: 4px;
 }
 
 /* Three arrows in a row for each job. */
@@ -1122,27 +1053,10 @@
 /* ---------- Wide windows ---------- */
 @media (min-width: 901px) {
   /* The screening and the five buyers fit one screen. */
-  .tl-screener,
-  .tl-income {
-    padding-block: 32px;
-  }
-
-  .tl-screener h4 {
-    margin-bottom: 12px;
-  }
-
-  .tl-screener > div:nth-of-type(2) li + li {
-    margin-top: 4px;
-  }
-
-  .tl-screener > div:last-child li + li {
-    margin-top: 12px;
-  }
-
   .tl-income {
     --names: 344px;
 
-    padding-top: 64px;
+    padding-block: 64px 32px;
   }
 
   .tl-income > div {
@@ -1162,10 +1076,6 @@
   .tl-income li > div:first-child > * {
     text-wrap: nowrap;
   }
-
-  .tl-screener + .cs-sub {
-    margin-top: 40px;
-  }
 }
 
 /* ---------- Smaller windows ---------- */
@@ -1178,14 +1088,6 @@
 @media (max-width: 1000px) {
   .tl-income {
     --names: 296px;
-  }
-
-  .tl-stickies {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
-  .tl-screener {
-    gap: 24px;
   }
 }
 
@@ -1404,35 +1306,6 @@
     letter-spacing: 0;
   }
 
-  .tl-screener {
-    grid-template-columns: minmax(0, 5fr) 24px minmax(0, 6fr) 24px minmax(0, 5fr);
-    gap: 12px;
-  }
-
-  .tl-screener h4 {
-    font-size: 17px;
-  }
-
-  .tl-screener .cs-dots i {
-    width: 14px;
-    height: 14px;
-  }
-
-  /* Nine people in one line. */
-  .tl-screener li .cs-dots {
-    gap: 4px;
-  }
-
-  .tl-screener li .cs-dots i {
-    width: 12px;
-    height: 12px;
-  }
-
-  .tl-screener > div:nth-of-type(2) li {
-    gap: 8px;
-    font-size: 16px;
-  }
-
   .tl-income {
     --names: 176px;
 
@@ -1581,29 +1454,6 @@
     padding: 16px 20px;
   }
 
-  .tl-screener {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .tl-screener h4 {
-    margin-bottom: 12px;
-  }
-
-  .tl-screener > .cs-to {
-    justify-items: start;
-  }
-
-  .tl-screener > div:nth-of-type(2) ul {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 12px;
-  }
-
-  .tl-screener > div:nth-of-type(2) li + li {
-    margin-top: 0;
-  }
-
   /* The names go above their bars, and the bars get the full width. */
   .tl-income {
     --names: 0px;
@@ -1652,10 +1502,6 @@
   .tl-clicks .cs-dots i {
     width: 20px;
     height: 20px;
-  }
-
-  .tl-stickies {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .tl-jobs {

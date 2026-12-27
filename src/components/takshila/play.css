@@ -1,0 +1,306 @@
+/* The figures that show how something went. See play.jsx. */
+
+/* ---------- Participants ---------- */
+.tl-screener {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr);
+  gap: 64px;
+  color: var(--cs-ink);
+}
+
+.tl-screener h4 {
+  margin-bottom: 16px;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.tl-screener > div:first-child .cs-dots {
+  display: grid;
+  grid-template-columns: repeat(10, 20px);
+  gap: 12px;
+}
+
+.tl-screener .cs-dots i {
+  width: 20px;
+  height: 20px;
+}
+
+.tl-screener > div:first-child i {
+  transition:
+    background-color 0.3s var(--cs-ease),
+    border-color 0.3s var(--cs-ease),
+    opacity 0.3s var(--cs-ease);
+}
+
+/* Those who don't fit step back. The others are filled in, and leave an empty place. */
+.tl-screener[data-checked] > div:first-child i:not([data-fits]) {
+  opacity: 0.32;
+}
+
+.tl-screener[data-checked] [data-fits] {
+  border-color: var(--cs-accent);
+}
+
+.tl-screener[data-checked]:not([data-done]) [data-fits] {
+  background: var(--cs-accent);
+}
+
+.tl-screener:not([data-done]) li [data-on] {
+  opacity: 0;
+}
+
+.tl-screener > div:nth-child(2) li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  line-height: 28px;
+}
+
+.tl-screener li .cs-sign {
+  color: var(--cs-accent);
+}
+
+.tl-screener li .cs-sign path {
+  stroke-dasharray: 15;
+  stroke-dashoffset: 15;
+  transition: stroke-dashoffset 0.3s var(--cs-ease);
+}
+
+.tl-screener [data-ticked] .cs-sign path {
+  stroke-dashoffset: 0;
+}
+
+.tl-screener > div:nth-child(3) li + li {
+  margin-top: 12px;
+}
+
+.tl-screener li .cs-dots {
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.tl-screener + .cs-sub {
+  margin-top: 40px;
+}
+
+/* ---------- Themes ---------- */
+
+/* The wall is as wide as the text, with 5 piles in a row. */
+.tl-wall {
+  container-type: inline-size;
+}
+
+.tl-wall > ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.tl-wall li {
+  --c: var(--c5);
+  --r: var(--r5);
+  --most: 4;
+  --rows: 1;
+  --cell: 20cqw;
+  --row: 15.6cqw;
+
+  position: relative;
+  height: var(--row);
+}
+
+.tl-wall li > span {
+  position: absolute;
+  inset: 4% 12% 8% 4%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border-radius: 3px;
+  background: var(--cs-fill);
+  box-shadow: 0 6px 12px -6px rgba(43, 16, 22, 0.32);
+  transform: translate(calc((var(--tx) * var(--most) - var(--c)) * var(--cell)), calc((var(--ty) * var(--rows) - var(--r)) * var(--row))) rotate(var(--turn)) scale(0.52);
+  transition: transform 1s var(--cs-ease);
+  transition-delay: calc(var(--c) * 50ms);
+}
+
+.tl-wall li:nth-child(4n + 1) > span {
+  background: #ead9b4;
+}
+
+.tl-wall li:nth-child(4n + 3) > span {
+  background: #ecdcd6;
+}
+
+.tl-wall[data-grouped] li > span {
+  transform: rotate(calc(var(--turn) * 0.4));
+}
+
+.tl-wall[data-grouped] li > span:last-child {
+  transform: none;
+}
+
+/* What is written on a note, too small to read. */
+.tl-wall li > span::before {
+  content: '';
+  position: absolute;
+  inset: 20% 22% 30% 12%;
+  background: repeating-linear-gradient(rgba(43, 16, 22, 0.2) 0 3px, transparent 3px 22px);
+  transition: opacity 0.4s var(--cs-ease);
+}
+
+/* As large as the longest word leaves room for. */
+.cs-page .tl-wall b {
+  position: relative;
+  display: block;
+  font-family: var(--tl-serif);
+  font-size: min(25px, 2.93cqw);
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  opacity: 0;
+  transition: opacity 0.4s var(--cs-ease);
+}
+
+.tl-wall[data-grouped] b {
+  opacity: 1;
+  transition-delay: 0.6s;
+}
+
+.tl-wall[data-grouped] li > span:last-child::before {
+  opacity: 0;
+  transition-delay: 0.5s;
+}
+
+/* One dot between two words. */
+.cs-page .tl-switch {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--cs-soft);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tl-switch > span {
+  transition: color 0.2s var(--cs-ease);
+}
+
+.tl-switch > :is([data-on], :hover) {
+  color: var(--cs-ink);
+}
+
+.tl-switch > i {
+  position: relative;
+  flex: none;
+  width: 56px;
+  height: 20px;
+}
+
+.tl-switch > i::before {
+  content: '';
+  position: absolute;
+  top: 9.5px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--cs-mid);
+}
+
+/* The gold of the logo, a step darker so it is easy to see on white. */
+.tl-switch > i::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #b07f16;
+  box-shadow: 0 0 0 4px var(--cs-bg);
+  transition: transform 0.4s var(--cs-ease);
+}
+
+.tl-switch[aria-checked='true'] > i::after {
+  transform: translateX(36px);
+}
+
+/* ---------- Smaller windows ---------- */
+@media (max-width: 1100px) {
+  .tl-screener {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .tl-screener > div:first-child .cs-dots {
+    grid-template-columns: repeat(8, 16px);
+    gap: 10px;
+  }
+
+  .tl-screener .cs-dots i {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tl-screener li .cs-dots {
+    gap: 4px;
+  }
+
+  .tl-wall li > span {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 720px) {
+  .tl-screener {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px 24px;
+  }
+
+  .tl-screener > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .tl-screener > div:first-child .cs-dots {
+    grid-template-columns: repeat(10, 16px);
+  }
+
+  .tl-screener li .cs-dots i {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* 3 piles in a row. */
+  .tl-wall > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tl-wall li {
+    --c: var(--c3);
+    --r: var(--r3);
+    --most: 2;
+    --rows: 2;
+    --cell: 33.33cqw;
+    --row: max(100px, 18cqw);
+  }
+
+  .tl-wall li > span {
+    inset: 4% 8% 8% 3%;
+    padding: 8px;
+  }
+
+  .cs-page .tl-wall b {
+    font-size: min(22px, 5.2cqw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-wall li > span,
+  .tl-wall b {
+    transition-delay: 0s;
+  }
+}

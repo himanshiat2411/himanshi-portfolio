@@ -211,6 +211,7 @@ export const RESEARCH = {
     name: 'Themes',
     heading: 'The notes fell into nine themes, across customers, sellers and artisans',
     notes: ['Budget and checkout', 'Trust', 'Customising', 'Gifting', 'Returns', 'Delivery', 'Working with designers', 'How AI behaves', 'Buying intent'],
+    switch: { label: 'Group the notes by theme', words: ['As we wrote them', 'Grouped'] },
     clusters: [
       { id: 'budget', caption: 'The notes on budget and checkout', alt: 'Affinity cluster on budget and checkout, with sticky notes from interviews' },
       { id: 'trust', caption: 'The notes on trust', alt: 'Affinity cluster on trust behaviour, with sticky notes from interviews' }

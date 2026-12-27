@@ -6,7 +6,8 @@ import Sign from '../case/Sign';
 import './figures.css';
 
 // The figures only the Takshila case study has. Each takes its words from
-// src/content/takshila.js. The figures every case study shares are in src/components/case/figures.jsx.
+// src/content/takshila.js. The two that play are in play.jsx, and the figures every case study shares in
+// src/components/case/figures.jsx.
 const pic = pictures('takshila');
 
 // A photo from the product, or a part of one. box: [x, y, width, height] in its own pixels.
@@ -86,40 +87,6 @@ export const Methods = ({ items }) => (
   </ul>
 );
 
-// From anyone who buys jewelry, through our checks, to the people we spoke to.
-export const Screener = ({ data }) => (
-  <div className="cs-figure tl-screener">
-    <div>
-      <h4>{data.everyone}</h4>
-      <Dots n={0} of={40} />
-    </div>
-    <To />
-    <div>
-      <h4>{data.checksHeading}</h4>
-      <ul>
-        {data.checks.map(c => (
-          <li key={c}>
-            <Sign name="tick" />
-            {c}
-          </li>
-        ))}
-      </ul>
-    </div>
-    <To />
-    <div>
-      <h4>{data.peopleHeading}</h4>
-      <ul>
-        {data.people.map(g => (
-          <li key={g.name}>
-            {g.n} {g.name}
-            <Dots n={g.n} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  </div>
-);
-
 const INCOME = { from: 50, to: 300, ticks: [100, 150, 200, 250] };
 const onScale = v => share(v - INCOME.from, INCOME.to - INCOME.from);
 
@@ -152,16 +119,6 @@ export const IncomeChart = ({ profiles }) => (
       ))}
     </ul>
   </div>
-);
-
-export const Stickies = ({ items }) => (
-  <ul className="tl-stickies tl-loose">
-    {items.map(t => (
-      <li key={t}>
-        <span>{t}</span>
-      </li>
-    ))}
-  </ul>
 );
 
 // Each job reads across: when I'm …, I want …, so …
