@@ -3,6 +3,7 @@
   inset: 0;
   z-index: 2000;
   display: grid;
+  overflow: hidden;
   place-items: center;
   background: #ffffff;
   cursor: pointer;
@@ -27,6 +28,16 @@
 
 .fwfilm video.is-cover {
   object-fit: cover;
+}
+
+/* Only a part of the film has to be in view, and the rest goes past the window's edges. */
+.fwfilm video.is-safe {
+  left: 50%;
+  top: 50%;
+  width: calc(100vw / var(--across));
+  height: calc(100vh / var(--down));
+  height: calc(100dvh / var(--down));
+  translate: -50% -50%;
 }
 
 .fwfilm-sound {

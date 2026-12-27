@@ -5,9 +5,11 @@ import { jumpTo } from './jump';
 import './SideMenu.css';
 
 // The chapters down the left edge, in place of the chapter bar on windows with room for both the menu and
-// the page. active: the id of the chapter being read.
-const SideMenu = ({ chapters, active }) => {
+// the page. active: the id of the chapter being read. wheel: what a project shows beside the list while someone
+// points at it, given the list and the chapters.
+const SideMenu = ({ chapters, active, wheel: Wheel }) => {
   const ref = useRef(null);
+  const at = chapters.findIndex(c => c.id === active);
 
   useEffect(() => {
     const menu = ref.current;
@@ -42,21 +44,24 @@ const SideMenu = ({ chapters, active }) => {
   }, []);
 
   return (
-    <div ref={ref} className="cs-side">
-      <LineSidebar
-        label="Chapters"
-        items={chapters.map(c => c.label)}
-        active={chapters.findIndex(c => c.id === active)}
-        onItemClick={i => jumpTo(chapters[i].id)}
-        accentColor="var(--cs-accent)"
-        textColor="var(--cs-soft)"
-        markerColor="var(--cs-mid)"
-        showIndex
-        markerLength={36}
-        itemGap={14}
-        fontSize={0.875}
-      />
-    </div>
+    <>
+      <div ref={ref} className="cs-side">
+        <LineSidebar
+          label="Chapters"
+          items={chapters.map(c => c.label)}
+          active={at}
+          onItemClick={i => jumpTo(chapters[i].id)}
+          accentColor="var(--cs-accent)"
+          textColor="var(--cs-soft)"
+          markerColor="var(--cs-mid)"
+          showIndex
+          markerLength={36}
+          itemGap={14}
+          fontSize={0.875}
+        />
+      </div>
+      {Wheel && <Wheel menu={ref} chapters={chapters} />}
+    </>
   );
 };
 

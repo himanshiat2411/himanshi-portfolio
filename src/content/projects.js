@@ -15,7 +15,7 @@ export const PROJECTS = [
     role: 'Product Design Intern',
     when: 'May 2026 – Dec 2026',
     did: 'Halved the clicks to check out, and designed an AI that asks first',
-    minutes: 15,
+    minutes: 13,
     color: '#3a060d',
     headline: 'Jewelry anyone can design, with AI'
   },

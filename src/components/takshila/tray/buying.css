@@ -1,0 +1,777 @@
+/* ---------- The old pages, under a loupe ---------- */
+@property --loupe-x {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 50;
+}
+
+@property --loupe-y {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 50;
+}
+
+.tak-inspect {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 336px;
+  gap: 32px 56px;
+  align-items: center;
+}
+
+/* Two pages, one over the other. Everything on it is in hundredths of its width, so the loupe can hold the
+   same two pages, larger. */
+.tak-loupe {
+  --more: 2.3;
+
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 688 / 624;
+  cursor: none;
+  touch-action: pan-y;
+}
+
+.tak-loupe .tak-view {
+  position: absolute;
+  top: 7.2cqw;
+  left: 0;
+  width: 77cqw;
+  border-radius: 1.4cqw;
+  box-shadow: 0 0 0 1px var(--tak-line), var(--tak-shade);
+}
+
+.tak-loupe .tak-view + .tak-view {
+  top: 6.4cqw;
+  left: 39cqw;
+  width: 61cqw;
+}
+
+.tak-loupe > div {
+  position: absolute;
+  top: calc(var(--loupe-y) * 1%);
+  left: calc(var(--loupe-x) * 1%);
+  width: 29cqw;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 3px solid var(--tak-ink);
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #ffffff inset, 0 24px 40px -16px rgba(26, 17, 19, 0.5);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.tak-loupe > div > div {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqw;
+  height: calc(100cqw * 624 / 688);
+  transform: scale(var(--more)) translate(calc(var(--loupe-x) * -1%), calc(var(--loupe-y) * -1%));
+  transform-origin: 0 0;
+}
+
+.tak-inspect [role='tab'] {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 18px 0 16px;
+  border-top: 1px solid var(--tak-line);
+  color: var(--tak-soft);
+}
+
+.tak-inspect [role='tab']:first-child {
+  border-top: 0;
+}
+
+.tak-inspect [role='tab'] b {
+  color: var(--tak-ink);
+  font-size: 56px;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  transition: color 0.15s var(--tak-ease);
+}
+
+.tak-inspect :is([aria-selected='true'], [role='tab']:hover) b {
+  color: var(--tak-ruby);
+}
+
+.tak-inspect [role='tab'] span {
+  color: var(--tak-ink);
+  line-height: 1.3;
+}
+
+.tak-inspect small {
+  color: var(--tak-soft);
+  font-size: 17px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-loupe:not([data-held]) {
+    transition:
+      --loupe-x 0.8s var(--tak-ease),
+      --loupe-y 0.8s var(--tak-ease);
+  }
+}
+
+@container (max-width: 860px) {
+  .tak-inspect {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tak-inspect .tak-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+
+  .tak-inspect [role='tab'] {
+    align-content: start;
+    padding: 14px 0;
+  }
+
+  .tak-inspect [role='tab']:nth-child(2) {
+    border-top: 0;
+  }
+
+  .tak-inspect [role='tab'] b {
+    font-size: 42px;
+  }
+
+  .tak-loupe {
+    --more: 2.6;
+  }
+
+  .tak-loupe > div {
+    width: 40cqw;
+  }
+}
+
+/* ---------- Two places ---------- */
+.tak-places {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 32px 56px;
+}
+
+.tak-places > div {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 12px;
+}
+
+.tak .tak-places h4 {
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transition: color 0.3s var(--tak-ease);
+}
+
+.tak-places:not([data-now]) > div:nth-child(2) h4 {
+  color: var(--tak-faint);
+}
+
+.tak-places ul {
+  display: flex;
+  gap: 8px;
+  min-height: 48px;
+}
+
+.tak-places li {
+  padding: 11px 18px 10px;
+  border-radius: 10px;
+  background: var(--tak-tray);
+  color: var(--tak-ink);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.tak-places li[data-moves] {
+  position: relative;
+  z-index: 2;
+  background: var(--tak-ruby);
+  color: #ffffff;
+}
+
+.tak-places > div > .tak-view {
+  align-self: start;
+  margin-top: 20px;
+  filter: grayscale(1);
+  box-shadow: 0 0 0 1px var(--tak-line);
+}
+
+/* An empty lot, until the shop is there. */
+.tak-places > div > div {
+  position: relative;
+  margin-top: 20px;
+  padding-right: 132px;
+}
+
+.tak-places > div > div::before {
+  content: '';
+  position: absolute;
+  inset: 0 132px 0 0;
+  border: 2px dashed var(--tak-pale);
+  border-radius: 14px;
+  opacity: 1;
+}
+
+.tak-places .tak-phone {
+  position: absolute;
+  right: 0;
+  bottom: -32px;
+  width: 188px;
+}
+
+.tak-places :is(.tak-look, .tak-phone) {
+  transition:
+    opacity 0.3s var(--tak-ease),
+    translate 0.7s var(--tak-ease),
+    visibility 0.3s;
+}
+
+.tak-places .tak-look .tak-view {
+  box-shadow: 0 0 0 1px var(--tak-line), var(--tak-shade);
+}
+
+.tak-places[data-now] .tak-phone {
+  transition-delay: 0.08s;
+}
+
+.tak-places:not([data-now]) :is(.tak-look, .tak-phone) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-places:not([data-now]) :is(.tak-look, .tak-phone) {
+    translate: 0 48px;
+  }
+}
+
+.tak-places .tak-switch {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+@container (max-width: 860px) {
+  .tak-places {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    padding-bottom: 72px;
+  }
+
+  .tak-places > div:first-child > .tak-view {
+    aspect-ratio: 1000 / 300;
+  }
+
+  .tak-places > div > div {
+    padding-right: 24cqw;
+  }
+
+  .tak-places > div > div::before {
+    right: 24cqw;
+  }
+
+  .tak-places .tak-phone {
+    bottom: -72px;
+    width: 34cqw;
+  }
+
+  .tak-places .tak-switch {
+    position: static;
+    justify-self: start;
+    order: -1;
+  }
+
+  .tak .tak-places h4 {
+    font-size: 34px;
+  }
+
+  .tak-places li {
+    font-size: 19px;
+  }
+
+  .tak-places ul {
+    min-height: 44px;
+  }
+}
+
+/* ---------- One page, taken apart ---------- */
+.tak-apart {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 27.8cqw minmax(0, 1fr);
+  gap: 0 6.4cqw;
+}
+
+.tak-apart > div {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.tak-apart > div > .tak-view {
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--tak-line), var(--tak-shade);
+  transition: opacity 0.2s var(--tak-ease);
+}
+
+/* The gaps the parts left. */
+.tak-apart [data-from] {
+  position: absolute;
+  border: 1px dashed #a79ca0;
+  border-radius: 4px;
+  background: var(--tak-tray);
+}
+
+.tak-apart > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  grid-row: 1;
+  justify-content: space-between;
+}
+
+.tak-apart > ul:last-child {
+  grid-column: 3;
+}
+
+.tak-apart li > button {
+  display: block;
+  width: 100%;
+}
+
+.tak-apart li > button > b {
+  display: block;
+  margin-top: 12px;
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  transition: color 0.15s var(--tak-ease);
+}
+
+.tak-apart li[data-on] > button > b {
+  color: var(--tak-ruby);
+}
+
+.tak-apart li > button > span:last-child {
+  color: var(--tak-soft);
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.tak-apart li > button .tak-view {
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--tak-line), var(--tak-shade);
+}
+
+.tak-apart li > button .tak-view img,
+.tak-apart li > button {
+  transition: opacity 0.2s var(--tak-ease);
+}
+
+.tak-apart[data-on] li:not([data-on]) > button {
+  opacity: 0.35;
+}
+
+/* How the part was, over the page it came from. */
+.tak-apart li > div {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+  width: 27.8cqw;
+  height: 100%;
+  translate: -50% 0;
+}
+
+.tak-apart li > div > span:first-child {
+  color: var(--tak-soft);
+}
+
+.tak-apart li > div .tak-view {
+  border-radius: 10px;
+}
+
+.tak-apart li > div p {
+  color: var(--tak-ink);
+  font-size: 22px;
+  line-height: 1.28;
+}
+
+.tak-apart li > div p:last-child {
+  color: var(--tak-soft);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.tak-apart li > div .tak-view + p {
+  margin-top: 8px;
+}
+
+.tak-apart li > div[data-high] {
+  justify-content: flex-start;
+}
+
+.tak-apart li > div[data-low] {
+  justify-content: flex-end;
+}
+
+.tak-apart[data-on] :is(.tak-leads path:not([data-on]), div > .tak-view:has([data-from])) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-apart li > div {
+    animation: tak-in 0.2s var(--tak-ease);
+  }
+
+  .tak-apart .tak-leads {
+    transition: opacity 0.4s 0.6s var(--tak-ease);
+  }
+
+  .tak-part:not([data-seen]) .tak-leads {
+    opacity: 0;
+  }
+}
+
+@container (max-width: 860px) {
+  .tak-apart {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+    align-items: start;
+  }
+
+  .tak-apart > div:first-child,
+  .tak-apart .tak-leads {
+    display: none;
+  }
+
+  .tak-apart > ul,
+  .tak-apart > ul:last-child {
+    grid-row: auto;
+    grid-column: auto;
+    gap: 40px;
+  }
+
+  .tak-apart[data-on] li:not([data-on]) > button {
+    opacity: 1;
+  }
+
+  .tak-apart li > div {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 2px solid var(--tak-ruby);
+    translate: none;
+  }
+}
+
+@container (max-width: 560px) {
+  .tak-apart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Four versions, across one frame ---------- */
+.tak-scrub > div:first-child {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--tak-line);
+}
+
+.tak-scrub .tak-look[hidden] {
+  display: none;
+}
+
+.tak-scrub .tak-view {
+  aspect-ratio: 2 / 1;
+  border-radius: 0;
+}
+
+.tak .tak-scrub .tak-look:hover img {
+  scale: none;
+}
+
+.tak-scrub .tak-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 20px;
+}
+
+.tak-scrub [role='tab'] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 16px 0 0;
+  border-top: 2px solid var(--tak-line);
+  color: var(--tak-soft);
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.tak-scrub [aria-selected='true']::before {
+  content: '';
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 6px;
+  background: var(--tak-ruby);
+}
+
+.tak-scrub [role='tab'] b {
+  margin-bottom: 4px;
+  color: var(--tak-soft);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.tak-scrub [role='tab']:is([aria-selected='true'], :hover) b {
+  color: var(--tak-ink);
+}
+
+.tak-scrub [role='tab'] i {
+  margin-right: 10px;
+  color: var(--tak-ruby);
+  font-style: normal;
+}
+
+.tak-scrub em {
+  color: var(--tak-ruby);
+  font-style: normal;
+}
+
+.tak-scrub em svg {
+  margin-right: 6px;
+  vertical-align: -2px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@container (max-width: 760px) {
+  .tak-scrub .tak-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 0;
+  }
+
+  .tak-scrub [role='tab'] b {
+    font-size: 22px;
+  }
+
+  .tak-scrub .tak-view {
+    aspect-ratio: 1440 / 960;
+  }
+}
+
+/* ---------- Clicks ---------- */
+.tak-race ul {
+  display: grid;
+  gap: 16px;
+}
+
+.tak-race li {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+/* One bead for each click, so half the clicks is half as long. */
+.tak-race li > span {
+  --bead: min(48px, 5.4cqw);
+  --gap: min(12px, 1.2cqw);
+
+  display: flex;
+  flex: none;
+  gap: var(--gap);
+  padding: var(--gap);
+  border-radius: 99px;
+  background: var(--tak-tray);
+}
+
+.tak-race li[data-after] > span {
+  background: var(--tak-blush);
+}
+
+.tak-race i {
+  width: var(--bead);
+  height: var(--bead);
+  border-radius: 50%;
+  background: #ffffff;
+  transition: background-color 0.15s var(--tak-ease);
+}
+
+.tak-race i[data-in] {
+  background: #a79ca0;
+}
+
+.tak-race i[data-in][data-maybe] {
+  background: #d9d2d5;
+}
+
+.tak-race [data-after] i[data-in] {
+  background: var(--tak-ruby);
+}
+
+.tak-race [data-after] i[data-in][data-maybe] {
+  background: #d8a1ae;
+}
+
+.tak-race p {
+  color: var(--tak-soft);
+}
+
+.tak-race p b {
+  display: block;
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.tak-race [data-after] b {
+  color: var(--tak-ruby);
+}
+
+.tak-race .tak-button {
+  margin-top: 28px;
+}
+
+@container (max-width: 860px) {
+  .tak-race li {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .tak-race li > span {
+    --bead: 5.9cqw;
+    --gap: 1.8cqw;
+  }
+
+  .tak-race p {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 10px;
+    align-items: baseline;
+  }
+
+  .tak-race p b {
+    font-size: 28px;
+  }
+}
+
+/* ---------- The old form, and what it changed into ---------- */
+.tak-changed {
+  display: grid;
+  grid-template-columns: 300px 88px minmax(0, 1fr);
+  gap: 32px 32px;
+  align-items: start;
+  margin-top: 88px;
+}
+
+.tak-changed .tak-look .tak-view {
+  filter: grayscale(1);
+  box-shadow: 0 0 0 1px var(--tak-line);
+}
+
+.tak-changed > i {
+  align-self: start;
+  height: 16px;
+  margin-top: 206px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 16' fill='none' stroke='%236b5f63' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 2l6 6-6 6'/%3E%3C/svg%3E") right center / 9px 16px no-repeat,
+    radial-gradient(circle, #a79ca0 1px, transparent 1.2px) left center / 6px 2px repeat-x;
+}
+
+.tak-changed > div > div {
+  display: grid;
+  grid-template-columns: repeat(3, 198px);
+  gap: 0;
+  justify-content: space-between;
+}
+
+.tak .tak-changed h4 {
+  margin-top: 24px;
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.tak-changed > div:first-child h4 {
+  color: var(--tak-soft);
+}
+
+.tak-changed > div > p {
+  margin-top: 6px;
+  color: var(--tak-soft);
+  font-size: 17px;
+}
+
+.tak-changed > div > p + p {
+  margin-top: 16px;
+  color: var(--tak-ink);
+  font-size: 19px;
+}
+
+.tak-changed > div > p + p + p {
+  margin-top: 4px;
+  color: var(--tak-soft);
+}
+
+@container (max-width: 1000px) {
+  .tak-changed {
+    grid-template-columns: 27cqw 6cqw minmax(0, 1fr);
+    gap: 28px 2.4cqw;
+  }
+
+  .tak-changed > i {
+    margin-top: 18cqw;
+  }
+
+  .tak-changed > div > div {
+    grid-template-columns: repeat(3, 18cqw);
+  }
+}
+
+@container (max-width: 700px) {
+  .tak-changed {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .tak-changed .tak-look .tak-view {
+    aspect-ratio: 605 / 420;
+  }
+
+  .tak-changed > i {
+    justify-self: center;
+    width: 56px;
+    margin: 12px 0;
+    rotate: 90deg;
+  }
+
+  .tak-changed > div > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}

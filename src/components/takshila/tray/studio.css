@@ -1,0 +1,873 @@
+/* ---------- Who we design for ---------- */
+.tak-prompters {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  align-items: end;
+}
+
+.tak .tak-prompters img {
+  display: block;
+  width: 82%;
+  height: auto;
+  margin: 0 auto;
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.tak .tak-prompters [data-on] img {
+  width: 88%;
+  filter: none;
+  opacity: 1;
+}
+
+/* The line they stand on. */
+.tak-prompters p {
+  position: relative;
+  min-height: 84px;
+  padding: 18px 16px 0;
+  border-top: 2px solid var(--tak-pale);
+  color: var(--tak-soft);
+  font-size: 22px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.tak-prompters [data-on] p {
+  color: var(--tak-ink);
+}
+
+.tak-prompters [data-on] p::before {
+  content: '';
+  position: absolute;
+  inset: -4px 0 auto;
+  height: 6px;
+  background: var(--tak-ruby);
+}
+
+.tak-prompters b {
+  display: block;
+  color: var(--tak-ruby);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-prompters [data-on] p::before {
+    transition: transform 0.7s 0.2s var(--tak-ease);
+  }
+
+  .tak-part:not([data-seen]) .tak-prompters [data-on] p::before {
+    transform: scaleX(0);
+  }
+}
+
+.tak-found {
+  margin-top: 88px;
+  color: var(--tak-ink);
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1.14;
+  letter-spacing: -0.028em;
+}
+
+.tak-found span span {
+  white-space: nowrap;
+}
+
+.tak-found small {
+  color: var(--tak-ruby);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@media (hover: hover) {
+  .tak-found > span {
+    transition: color 0.15s var(--tak-ease);
+  }
+
+  .tak-found:hover > span:not(:hover) {
+    color: var(--tak-faint);
+  }
+}
+
+@container (max-width: 700px) {
+  .tak-prompters {
+    grid-template-columns: 1fr 1.7fr 1fr;
+  }
+
+  .tak .tak-prompters img {
+    width: 96%;
+  }
+
+  .tak-prompters p {
+    padding: 14px 4px 0;
+    font-size: 17px;
+  }
+
+  .tak-found {
+    margin-top: 48px;
+    font-size: 28px;
+    line-height: 1.18;
+  }
+
+  .tak-found small {
+    font-size: 17px;
+  }
+}
+
+/* ---------- How many to show ---------- */
+.tak-counts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.tak-counts > ul {
+  display: contents;
+}
+
+.tak-counts li {
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.tak-counts .tak-view {
+  background: none;
+}
+
+/* A place that is still empty. */
+.tak-counts li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  background: var(--tak-tray);
+}
+
+.tak-counts li p {
+  height: 28px;
+  margin-top: 10px;
+  color: var(--tak-ink);
+  line-height: 28px;
+}
+
+/* The one that is only in their head. */
+.tak-counts li:last-child > span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  padding: 16px;
+  border: 2px dashed var(--tak-pale);
+  border-radius: 14px;
+  color: var(--tak-ruby);
+  font-size: 22px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.tak-counts li:not([data-in]) > * {
+  opacity: 0;
+}
+
+.tak-counts .tak-tabs {
+  display: grid;
+  grid-column: span 4;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tak-counts [role='tab'] {
+  padding: 12px 0 4px;
+  color: var(--tak-faint);
+  font-size: 176px;
+  font-weight: 200;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  transition: color 0.15s var(--tak-ease);
+}
+
+.tak-counts [role='tab']:nth-child(1) {
+  text-indent: -0.114em;
+}
+
+.tak-counts [role='tab']:nth-child(2) {
+  text-indent: -0.068em;
+}
+
+.tak-counts [role='tab']:nth-child(3) {
+  text-indent: -0.05em;
+}
+
+.tak-counts [role='tab']:nth-child(4) {
+  text-indent: -0.034em;
+}
+
+.tak-counts [role='tab']:hover {
+  color: var(--tak-soft);
+}
+
+.tak-counts [aria-selected='true'],
+.tak-counts [aria-selected='true']:hover {
+  color: var(--tak-ruby);
+}
+
+.tak-counts > div:last-child {
+  align-self: end;
+  padding-bottom: 6px;
+  color: var(--tak-soft);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.tak-counts > div:last-child b {
+  display: block;
+  font-weight: 300;
+}
+
+.tak-counts > div:last-child i {
+  display: block;
+  margin-top: 8px;
+  color: var(--tak-ruby);
+  font-size: 19px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.tak-guess {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 32px 72px;
+  align-items: end;
+  margin-top: 88px;
+}
+
+.tak-guess > p {
+  color: var(--tak-ink);
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1.16;
+  letter-spacing: -0.022em;
+}
+
+.tak-guess b {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 19px;
+  letter-spacing: 0;
+}
+
+.tak-guess .tak-view {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--tak-line);
+}
+
+.tak-guess div p {
+  margin-top: 12px;
+  color: var(--tak-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-counts li > * {
+    transition:
+      opacity 0.3s var(--tak-ease),
+      translate 0.45s var(--tak-ease);
+  }
+
+  .tak-counts li:not([data-in]) > * {
+    translate: 0 16px;
+  }
+}
+
+@container (max-width: 700px) {
+  .tak-counts {
+    gap: 0 8px;
+  }
+
+  .tak-counts li {
+    padding-bottom: 12px;
+  }
+
+  .tak-counts .tak-view,
+  .tak-counts li:last-child > span {
+    border-radius: 8px;
+  }
+
+  .tak-counts li p {
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+
+  .tak-counts li:last-child > span {
+    padding: 4px;
+    font-size: 15px;
+    line-height: 1.1;
+  }
+
+  .tak-counts .tak-tabs {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .tak-counts [role='tab'] {
+    font-size: 84px;
+  }
+
+  .tak-counts > div:last-child {
+    grid-column: 1 / -1;
+    padding-top: 16px;
+    font-size: 28px;
+  }
+
+  .tak-guess {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 48px;
+  }
+
+  .tak-guess > p {
+    font-size: 28px;
+  }
+}
+
+/* ---------- Four rules ---------- */
+.tak-prd {
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr);
+  gap: 32px 40px;
+}
+
+.tak-prd [role='tab'] {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 18px 0 22px;
+  border-top: 2px solid var(--tak-line);
+  color: var(--tak-soft);
+  line-height: 1.3;
+}
+
+.tak-prd [role='tab'] b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--tak-soft);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  transition: color 0.15s var(--tak-ease);
+}
+
+.tak-prd [role='tab'] span {
+  display: block;
+}
+
+.tak-prd [role='tab']:hover b,
+.tak-prd [aria-selected='true'] b {
+  color: var(--tak-ink);
+}
+
+.tak-prd [aria-selected='true']::before {
+  content: '';
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 6px;
+  background: var(--tak-ruby);
+}
+
+.tak-prd > div:last-child {
+  position: relative;
+  padding: 0 84px 0 0;
+}
+
+.tak-prd .tak-zoom {
+  box-shadow: 0 0 0 1px var(--tak-line);
+}
+
+.tak-prd .tak-phone {
+  position: absolute;
+  top: 78px;
+  right: 0;
+  width: 208px;
+}
+
+.tak-prd > div:last-child > p {
+  max-width: 460px;
+  min-height: 80px;
+  margin-top: 24px;
+  color: var(--tak-ink);
+  line-height: 1.36;
+}
+
+.tak-prd > div:last-child > p span {
+  color: var(--tak-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-prd :is(.tak-zoom, .tak-phone) {
+    animation: tak-in 0.3s var(--tak-ease);
+  }
+}
+
+/* Only the rule that is picked says more. */
+.tak-prd [role='tab'][aria-selected='false'] span {
+  display: none;
+}
+
+@container (max-width: 900px) {
+  .tak-prd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tak-prd .tak-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+
+  .tak-prd [role='tab'] b {
+    font-size: 22px;
+  }
+}
+
+@container (max-width: 700px) {
+  .tak-prd .tak-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tak-prd > div:last-child {
+    padding: 0 28px 0 0;
+  }
+
+  .tak-prd .tak-phone {
+    top: 48px;
+    width: 118px;
+  }
+
+  /* The phone hangs below the picture, more so when the picture is small. */
+  .tak-prd > div:last-child > p {
+    margin-top: max(28px, 340px - 69cqw);
+  }
+}
+
+/* ---------- Seven steps ---------- */
+.tak-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: 280px 152px minmax(0, 1fr);
+  align-items: center;
+}
+
+.tak-steps [role='tab'] {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 0 18px;
+  align-content: center;
+  align-items: center;
+  width: 100%;
+  height: 84px;
+  color: var(--tak-soft);
+  line-height: 1.2;
+}
+
+/* The dots that join one step to the next. */
+.tak-steps [role='tab']:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 68px;
+  left: 21px;
+  width: 2px;
+  height: 32px;
+  background: radial-gradient(circle, #a79ca0 1px, transparent 1.2px) center / 2px 6px;
+}
+
+.tak-steps [role='tab'] > i {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tak-tray);
+  color: var(--tak-ink);
+  font-style: normal;
+  transition:
+    background-color 0.15s var(--tak-ease),
+    color 0.15s var(--tak-ease);
+}
+
+.tak-steps [role='tab'] > b {
+  color: var(--tak-soft);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  transition: color 0.15s var(--tak-ease);
+}
+
+.tak-steps [role='tab'] > b:last-child {
+  grid-row: span 2;
+}
+
+.tak-steps [role='tab'] > span {
+  grid-column: 2;
+  font-size: 17px;
+}
+
+.tak-steps [role='tab']:hover > b,
+.tak-steps [aria-selected='true'] > b {
+  color: var(--tak-ink);
+}
+
+.tak-steps [aria-selected='true'] > i {
+  background: var(--tak-ruby);
+  color: #ffffff;
+}
+
+/* The way round the questions, from the second step to the fourth. */
+.tak-steps > p {
+  position: relative;
+  align-self: start;
+  height: 168px;
+  margin-top: 126px;
+  padding: 50px 0 0 44px;
+  color: var(--tak-soft);
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.tak-steps > p::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -16px;
+  width: 42px;
+  border: 2px dotted #a79ca0;
+  border-left: 0;
+  border-radius: 0 20px 20px 0;
+}
+
+.tak-steps > div:last-child {
+  overflow: hidden;
+}
+
+.tak-steps > div:last-child > button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 628px;
+}
+
+.tak-steps .tak-phone {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 290px;
+  margin-left: -145px;
+  opacity: 0;
+}
+
+.tak-steps .tak-phone[data-place='0'] {
+  z-index: 1;
+  opacity: 1;
+}
+
+.tak-steps .tak-phone[data-place='-1'] {
+  opacity: 0.5;
+  transform: translateX(-71%) scale(0.8);
+}
+
+.tak-steps .tak-phone[data-place='1'] {
+  opacity: 0.5;
+  transform: translateX(71%) scale(0.8);
+}
+
+.tak-steps .tak-phone:not([data-place='0'], [data-place='-1'], [data-place='1']) {
+  transform: scale(0.66);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-steps .tak-phone {
+    transition:
+      transform 0.5s var(--tak-ease),
+      opacity 0.3s var(--tak-ease);
+  }
+}
+
+@container (max-width: 900px) {
+  .tak-steps {
+    grid-template-columns: 236px 116px minmax(0, 1fr);
+  }
+
+  .tak-steps [role='tab'] > b {
+    font-size: 22px;
+  }
+}
+
+@container (max-width: 700px) {
+  .tak-steps {
+    grid-template-columns: minmax(0, 1fr) 40%;
+    align-items: start;
+  }
+
+  .tak-steps [role='tab'] {
+    grid-template-columns: 32px 1fr;
+    gap: 0 12px;
+    height: 72px;
+  }
+
+  .tak-steps [role='tab'] > i {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+
+  .tak-steps [role='tab']:not(:last-child)::after {
+    top: 56px;
+    left: 15px;
+  }
+
+  .tak-steps [role='tab'] > b {
+    font-size: 22px;
+  }
+
+  .tak-steps [role='tab'] > span {
+    font-size: 15px;
+  }
+
+  .tak-steps > p {
+    order: 3;
+    grid-column: 1 / -1;
+    height: auto;
+    margin-top: 16px;
+    padding: 0;
+  }
+
+  .tak-steps > p::before {
+    content: none;
+  }
+
+  .tak-steps > div:last-child > button {
+    height: 0;
+    padding-bottom: 216%;
+  }
+
+  .tak-steps .tak-phone {
+    left: 0;
+    width: 100%;
+    margin: 0;
+  }
+
+  .tak-steps .tak-phone:not([data-place='0']) {
+    opacity: 0;
+  }
+}
+
+/* ---------- One bracelet ---------- */
+.tak-lit {
+  margin-top: 24px;
+}
+
+.tak-lit > div:first-child {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.tak-lit > div:first-child > span {
+  position: relative;
+  display: block;
+  transform-origin: 0 0;
+}
+
+.tak .tak-lit img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The light: everything round it goes dark. */
+.tak-lit > div > span > i {
+  position: absolute;
+  border-radius: 8px;
+  box-shadow: 0 0 0 200cqw rgba(23, 12, 15, 0.66);
+  opacity: 0;
+  transition: opacity 0.3s var(--tak-ease);
+}
+
+.tak-lit > div > span > i[data-on] {
+  opacity: 1;
+}
+
+.tak-lit .tak-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.tak-lit [role='tab'] {
+  position: relative;
+  align-self: start;
+  padding: 14px 0 0;
+  border-top: 2px solid var(--tak-line);
+  color: var(--tak-soft);
+  font-size: 17px;
+  line-height: 1.28;
+}
+
+.tak-lit [role='tab'] > i {
+  display: none;
+}
+
+.tak-lit [role='tab'] > b {
+  display: block;
+  font-size: 19px;
+}
+
+.tak-lit [aria-selected='false'] > span {
+  visibility: hidden;
+}
+
+.tak-lit [aria-selected='true']::before {
+  content: '';
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 6px;
+  background: var(--tak-ruby);
+}
+
+@container (max-width: 900px) {
+  .tak-lit .tak-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 700px) {
+  .tak-lit > div:first-child {
+    aspect-ratio: 4 / 3;
+  }
+
+  .tak-lit > div:first-child > span {
+    transform: scale(var(--zoom)) translate(calc(var(--x) * -100%), calc(var(--y) * -100%));
+  }
+
+  .tak-lit .tak-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-lit > div:first-child > span {
+    transition: transform 0.7s var(--tak-ease);
+  }
+}
+
+/* ---------- Versions, from side to side ---------- */
+.tak-trail li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 48px;
+}
+
+.tak-trail li + li {
+  margin-top: -84px;
+}
+
+.tak-trail li:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+}
+
+.tak-trail li:nth-child(even) .tak-look {
+  order: 2;
+}
+
+.tak-trail .tak-view {
+  box-shadow: 0 0 0 1px var(--tak-line);
+}
+
+.tak-trail li > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 108px 0 98px;
+}
+
+.tak-trail li:first-child > div {
+  padding-top: 0;
+}
+
+.tak-trail li > div b {
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.024em;
+}
+
+.tak-trail li > div p {
+  max-width: 300px;
+  margin-top: 4px;
+  line-height: 1.34;
+}
+
+.tak-trail em {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  color: var(--tak-ruby);
+  font-style: normal;
+}
+
+.tak-trail svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* From one version down to the next. */
+.tak-trail li:not(:last-child) > div::after {
+  content: '';
+  flex: 1;
+  width: 11px;
+  min-height: 32px;
+  margin: 18px 0 0 2px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='8' fill='none' stroke='%236b5f63' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l4.5 5 4.5-5'/%3E%3C/svg%3E")
+      bottom no-repeat,
+    radial-gradient(circle, #6b5f63 1px, transparent 1.2px) center top / 2px 6px repeat-y;
+}
+
+@container (max-width: 700px) {
+  .tak-trail li,
+  .tak-trail li:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .tak-trail li:nth-child(even) .tak-look {
+    order: 0;
+  }
+
+  .tak-trail li + li {
+    margin-top: 0;
+  }
+
+  .tak-trail li > div,
+  .tak-trail li:first-child > div {
+    padding: 0 0 18px;
+  }
+
+  .tak-trail li > div b {
+    font-size: 28px;
+  }
+
+  .tak-trail li:not(:last-child) > div::after {
+    flex: none;
+    height: 44px;
+  }
+}

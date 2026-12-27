@@ -1,0 +1,886 @@
+/* ---------- What we found ---------- */
+.tak-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 80px 56px;
+}
+
+.tak-facts li {
+  display: grid;
+  gap: 16px;
+  align-content: space-between;
+}
+
+.tak-facts li > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-content: flex-end;
+  align-items: flex-end;
+  min-height: 176px;
+}
+
+.tak-facts li > div > b,
+.tak-year > b {
+  font-size: 148px;
+  font-weight: 200;
+  line-height: 0.76;
+  letter-spacing: -0.055em;
+}
+
+.tak-facts p {
+  max-width: 21em;
+  color: var(--tak-soft);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+}
+
+.tak-facts p b {
+  font-weight: 400;
+}
+
+.tak-facts p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  max-width: none;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.tak-facts button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--tak-ruby);
+}
+
+.tak-facts button svg,
+.tak-tries p svg,
+.tak-pile em svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tak-facts .tak-ticks {
+  flex: 1 0 100%;
+  justify-content: space-between;
+  gap: 0;
+}
+
+/* The year is as wide as the page, and its last month stands up. */
+.tak-facts [data-fact='december'] {
+  grid-column: 1 / -1;
+}
+
+.tak-facts [data-fact='december'] p {
+  justify-self: end;
+  text-align: right;
+}
+
+.tak-year {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 208px;
+  padding-bottom: 32px;
+}
+
+.tak-year > b {
+  position: absolute;
+  right: 24px;
+  bottom: 86px;
+}
+
+.tak-year i {
+  position: relative;
+  width: 2px;
+  height: 40px;
+  background: var(--tak-pale);
+  font-style: normal;
+}
+
+.tak-year i::after {
+  content: attr(data-month);
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-top: 8px;
+  color: var(--tak-soft);
+  font-size: 17px;
+  line-height: 24px;
+  translate: -50% 0;
+}
+
+.tak-year i:first-of-type::after {
+  left: 0;
+  translate: none;
+}
+
+.tak-year i:last-child {
+  height: 176px;
+  background: var(--tak-ruby);
+}
+
+.tak-year i:last-child::after {
+  right: 0;
+  left: auto;
+  color: var(--tak-ruby);
+  translate: none;
+}
+
+/* A shop's countdown, crossed out. */
+.tak-clock {
+  position: relative;
+  display: flex;
+  gap: 8px;
+}
+
+.tak-clock i {
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 148px;
+  border-radius: 14px;
+  background: var(--tak-tray);
+  color: var(--tak-faint);
+  font-size: 84px;
+  font-weight: 200;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.tak-clock::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -16px;
+  left: -16px;
+  height: 3px;
+  background: var(--tak-ruby);
+}
+
+.tak-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tak-links :is(i, s) {
+  padding: 12px 20px 11px;
+  border-radius: 10px;
+  background: var(--tak-blush);
+  color: var(--tak-ink);
+  font-size: 28px;
+  font-weight: 300;
+  font-style: normal;
+  line-height: 1.2;
+}
+
+.tak-links s {
+  background: var(--tak-tray);
+  color: var(--tak-faint);
+  text-decoration-color: var(--tak-ruby);
+  text-decoration-thickness: 2px;
+}
+
+.tak-facts svg:not(.cs-sign) {
+  width: 78px;
+  margin-bottom: 2px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--tak-ruby);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-year i {
+    transform-origin: bottom;
+    transition: transform 0.7s var(--tak-ease);
+  }
+
+  .tak-part:not([data-seen]) .tak-year i:last-child {
+    transform: scaleY(0.22);
+  }
+
+  .tak-clock::after {
+    transform-origin: left;
+    transition: transform 0.6s 0.2s var(--tak-ease);
+  }
+
+  .tak-part:not([data-seen]) .tak-clock::after {
+    transform: scaleX(0);
+  }
+
+  .tak-facts .tak-ticks i {
+    transition-delay: calc(var(--i) * 5ms);
+  }
+}
+
+@container (max-width: 960px) {
+  .tak-clock i {
+    width: 96px;
+    height: 116px;
+    font-size: 56px;
+  }
+
+  .tak-facts li > div > b {
+    font-size: 128px;
+  }
+
+  .tak-facts svg:not(.cs-sign) {
+    width: 52px;
+  }
+}
+
+@container (max-width: 760px) {
+  .tak-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .tak-facts li > div {
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .tak-facts li > div > b {
+    font-size: min(128px, 36cqw);
+  }
+
+  .tak-year {
+    height: 168px;
+  }
+
+  .tak-year > b {
+    right: 14px;
+    bottom: 88px;
+    font-size: 72px;
+  }
+
+  .tak-year i:last-child {
+    height: 136px;
+  }
+
+  .tak-facts p {
+    font-size: 22px;
+  }
+
+  .tak-facts .tak-ticks i {
+    width: 1px;
+  }
+
+  .tak-clock i {
+    width: 92px;
+    height: 104px;
+    font-size: 56px;
+  }
+
+  .tak-links :is(i, s) {
+    padding: 10px 16px 9px;
+    font-size: 22px;
+  }
+
+  .tak-facts svg:not(.cs-sign) {
+    width: 44px;
+  }
+
+  .tak-facts button {
+    min-height: 44px;
+  }
+
+  .tak-facts p:last-child {
+    align-items: center;
+  }
+}
+
+/* ---------- Four decisions, along the page ---------- */
+.tak-choices {
+  --tall: 640px;
+
+  display: grid;
+  grid-template-columns: 36px 236px 296px minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.tak-ribbon {
+  position: relative;
+  height: var(--tall);
+  cursor: grab;
+  touch-action: none;
+}
+
+.tak-ribbon:active {
+  cursor: grabbing;
+}
+
+.tak .tak-ribbon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  opacity: 0.55;
+  user-select: none;
+}
+
+/* What the phone shows of it. */
+.tak-ribbon i {
+  position: absolute;
+  top: 0;
+  right: -5px;
+  left: -5px;
+  height: calc(var(--seen) * 100%);
+  border: 2px solid var(--tak-ruby);
+  border-radius: 7px;
+  transform: translateY(calc(var(--top) * var(--tall)));
+}
+
+.tak-choices .tak-tabs {
+  position: relative;
+  height: var(--tall);
+}
+
+.tak-choices [role='tab'] {
+  position: absolute;
+  right: 0;
+  left: 0;
+  min-height: 44px;
+  color: var(--tak-soft);
+  font-size: 17px;
+  line-height: 1.28;
+}
+
+.tak-choices [role='tab']:nth-child(2) {
+  top: 21.9%;
+}
+
+.tak-choices [role='tab']:nth-child(3) {
+  top: 50.1%;
+}
+
+.tak-choices [role='tab']:nth-child(4) {
+  top: 64.9%;
+}
+
+/* From the page to the name. */
+.tak-choices [role='tab']::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  right: calc(100% + 10px);
+  width: 16px;
+  height: 2px;
+  background: radial-gradient(circle, #a79ca0 1px, transparent 1.2px) center / 6px 2px;
+}
+
+.tak-choices [role='tab'] b {
+  display: block;
+  color: var(--tak-soft);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  transition: color 0.15s var(--tak-ease);
+}
+
+.tak-choices [role='tab'] span {
+  display: none;
+  margin-top: 4px;
+}
+
+.tak-choices [aria-selected='true'] span {
+  display: block;
+}
+
+.tak-choices [aria-selected='true'] b {
+  color: var(--tak-ruby);
+}
+
+.tak-choices [role='tab']:not([aria-selected='true']):hover b {
+  color: var(--tak-ink);
+}
+
+.tak-choices .tak-zoom {
+  box-shadow: 0 0 0 1px var(--tak-line);
+}
+
+.tak-choices > div:last-child p {
+  min-height: 128px;
+  margin-top: 20px;
+  color: var(--tak-ink);
+  line-height: 1.36;
+}
+
+.tak-choices > div:last-child p span {
+  color: var(--tak-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-choices:not([data-held]) :is(.tak-phone img, .tak-ribbon i) {
+    transition: transform 0.9s var(--tak-ease);
+  }
+
+  .tak-choices .tak-zoom {
+    animation: tak-in 0.3s var(--tak-ease);
+  }
+}
+
+@container (max-width: 1000px) {
+  .tak-choices {
+    grid-template-columns: 36px 200px 260px minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@container (max-width: 860px) {
+  .tak-choices {
+    grid-template-columns: 36px minmax(0, 1fr) 296px;
+    gap: 32px;
+  }
+
+  .tak-choices > div:last-child {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .tak-choices > div:last-child p {
+    margin-top: 0;
+  }
+}
+
+@container (max-width: 600px) {
+  .tak-choices {
+    --tall: 420px;
+
+    grid-template-columns: 24px minmax(0, 1fr) 196px;
+    gap: 20px;
+  }
+
+  .tak-choices [role='tab'] {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  .tak-choices [role='tab'] b {
+    font-size: 19px;
+  }
+
+  .tak-choices [role='tab'] span {
+    display: none;
+  }
+
+  .tak-choices [role='tab']::before {
+    top: 11px;
+    right: calc(100% + 6px);
+    width: 9px;
+  }
+
+  .tak-choices [role='tab']:nth-child(2) {
+    top: 24%;
+  }
+
+  .tak-choices [role='tab']:nth-child(4) {
+    top: 72%;
+  }
+
+  .tak-choices > div:last-child {
+    display: block;
+  }
+
+  .tak-choices > div:last-child p {
+    margin-top: 16px;
+  }
+}
+
+/* ---------- Four versions, one over the other ---------- */
+/* Every card may stay until the pile ends. The margin lets them all leave together. */
+.tak-pile {
+  --bar: 64px;
+  --round: 20px;
+  --picture: 43.06cqw;
+
+  display: grid;
+  grid-template-rows: repeat(3, calc(var(--bar) + var(--round) + var(--picture) + 32px)) auto;
+}
+
+.tak-pile li {
+  position: sticky;
+  top: calc(72px + var(--i) * var(--bar));
+  grid-row: calc(var(--i) + 1) / -1;
+  grid-column: 1;
+  align-self: start;
+  margin-bottom: calc((3 - var(--i)) * var(--bar));
+  overflow: hidden;
+  border-radius: var(--round);
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px var(--tak-line),
+    0 -16px 32px -28px rgba(26, 17, 19, 0.4);
+}
+
+.tak-pile li > p {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  height: calc(var(--bar) + var(--round));
+  padding: 0 24px var(--round);
+}
+
+.tak-pile p > i {
+  width: 18px;
+  color: var(--tak-ruby);
+  font-size: 28px;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.tak-pile p > b {
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.tak-pile p > span {
+  color: var(--tak-soft);
+}
+
+.tak-pile em {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+  color: var(--tak-ruby);
+  font-style: normal;
+}
+
+.tak-pile .tak-view {
+  border-radius: 0;
+}
+
+/* The second one is the closer look, for phones. */
+.tak-pile .tak-look + .tak-look {
+  display: none;
+}
+
+@media (max-height: 640px) {
+  .tak-pile li {
+    position: static;
+    margin-bottom: 0;
+  }
+}
+
+@container (max-width: 700px) {
+  .tak-pile {
+    --bar: 76px;
+    --picture: 66.67cqw;
+  }
+
+  .tak-pile li > p {
+    display: grid;
+    grid-template-columns: 20px 1fr auto;
+    gap: 0 8px;
+    align-content: center;
+    padding: 0 16px var(--round);
+    font-size: 17px;
+    line-height: 1.25;
+  }
+
+  .tak-pile p > :is(b, i) {
+    font-size: 22px;
+  }
+
+  .tak-pile p > span {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+
+  .tak-pile .tak-look {
+    display: none;
+  }
+
+  .tak-pile .tak-look + .tak-look {
+    display: block;
+  }
+}
+
+/* ---------- One slot, three seasons ---------- */
+.tak-seasons {
+  --page: 640px;
+  --gap: 24px;
+}
+
+.tak-seasons .tak-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  justify-content: center;
+}
+
+.tak-seasons [role='tab'] {
+  min-height: 44px;
+  color: var(--tak-faint);
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  transition: color 0.15s var(--tak-ease);
+}
+
+.tak-seasons [role='tab']:hover {
+  color: var(--tak-soft);
+}
+
+.tak-seasons [aria-selected='true'],
+.tak-seasons [aria-selected='true']:hover {
+  color: var(--tak-ruby);
+}
+
+.tak-seasons > div:nth-child(2) {
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+/* The page the slot is in, pale, and running out at both ends. */
+.tak-seasons > div > .tak-view {
+  width: var(--page);
+  margin: 0 auto;
+  border-radius: 0;
+  filter: grayscale(1);
+  opacity: 0.42;
+  -webkit-mask: linear-gradient(transparent 12%, #000000);
+  mask: linear-gradient(transparent 12%, #000000);
+}
+
+.tak-seasons > div > .tak-view:last-child {
+  -webkit-mask: linear-gradient(#000000, transparent 88%);
+  mask: linear-gradient(#000000, transparent 88%);
+}
+
+.tak-seasons ul {
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
+  padding: 12px 0;
+  transform: translateX(calc(50cqw - var(--page) / 2 - var(--at) * (var(--page) + var(--gap))));
+}
+
+.tak-seasons li {
+  width: var(--page);
+  cursor: pointer;
+  opacity: 0.4;
+}
+
+.tak-seasons li[data-on] {
+  cursor: default;
+  opacity: 1;
+}
+
+.tak-seasons li .tak-view {
+  border-radius: 10px;
+}
+
+.tak-seasons li[data-on] .tak-view {
+  box-shadow: var(--tak-shade);
+}
+
+.tak-seasons > p {
+  color: var(--tak-ink);
+  font-size: 22px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (hover: hover) {
+  .tak-seasons li:not([data-on]):hover {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-seasons ul {
+    transition: transform 0.7s var(--tak-ease);
+  }
+
+  .tak-seasons li {
+    transition: opacity 0.3s var(--tak-ease);
+  }
+}
+
+@container (max-width: 800px) {
+  .tak-seasons {
+    --page: 78cqw;
+    --gap: 12px;
+  }
+
+  .tak-seasons [role='tab'] {
+    font-size: 28px;
+  }
+
+  .tak-seasons .tak-tabs {
+    gap: 4px 24px;
+  }
+}
+
+/* On a phone the three names stand where their pages are: left, middle and right. */
+@container (max-width: 480px) {
+  .tak-seasons .tak-tabs {
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  .tak-seasons [role='tab'] {
+    font-size: 22px;
+  }
+
+  .tak-seasons [role='tab'][aria-selected='false'] {
+    color: var(--tak-soft);
+  }
+}
+
+/* ---------- Seven tries ---------- */
+.tak-tries {
+  --thin: 7cqw;
+  --wide: calc(58cqw - 48px);
+}
+
+.tak-tries .tak-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tak-tries [role='tab'] {
+  flex: none;
+  width: var(--thin);
+}
+
+.tak-tries [aria-selected='true'] {
+  width: var(--wide);
+}
+
+.tak-tries [role='tab'] > span {
+  position: relative;
+  display: block;
+  height: calc(var(--wide) * 0.626);
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f5efe7;
+}
+
+.tak-tries [role='tab']:nth-child(6) > span {
+  background: #2c1017;
+}
+
+.tak .tak-tries img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--wide);
+  max-width: none;
+  height: auto;
+  translate: -50% -50%;
+}
+
+.tak-tries [role='tab'] > b {
+  display: block;
+  margin-top: 10px;
+  color: var(--tak-soft);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.tak-tries [aria-selected='true'] > b {
+  color: var(--tak-ink);
+}
+
+.tak-tries p {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--tak-ruby);
+}
+
+.tak-tries > div:last-child {
+  height: 28px;
+  margin-top: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-tries [role='tab'] {
+    transition: width 0.5s var(--tak-ease);
+  }
+}
+
+/* The strips get too thin for their names, so only the open one shows its own. */
+@container (min-width: 701px) and (max-width: 1040px) {
+  .tak-tries [aria-selected='false'] > b {
+    visibility: hidden;
+  }
+}
+
+@container (max-width: 700px) {
+  .tak-tries {
+    --wide: 100cqw;
+  }
+
+  .tak-tries .tak-tabs {
+    display: grid;
+    gap: 6px;
+  }
+
+  .tak-tries [role='tab'] {
+    position: relative;
+    width: 100%;
+  }
+
+  .tak-tries [role='tab'] > span {
+    height: 44px;
+  }
+
+  .tak-tries [aria-selected='true'] > span {
+    height: calc(var(--wide) * 0.626);
+  }
+
+  .tak-tries [role='tab'] > b {
+    margin: 4px 0 6px;
+  }
+}
+
+/* The smallest phones. */
+@container (max-width: 300px) {
+  .tak-clock i {
+    width: 84px;
+    height: 96px;
+  }
+
+  .tak-clock::after {
+    right: -8px;
+    left: -8px;
+  }
+
+  .tak-choices {
+    --tall: 320px;
+
+    grid-template-columns: 24px minmax(0, 1fr) 149px;
+    gap: 16px;
+  }
+
+  .tak-choices [role='tab'] b {
+    font-size: 17px;
+  }
+}

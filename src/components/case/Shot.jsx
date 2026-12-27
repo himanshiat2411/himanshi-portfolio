@@ -7,6 +7,9 @@ import { cropped } from './images';
 
 const ViewerContext = createContext(() => {});
 
+// Opens a picture full size: open({ src, width, height, alt }). For pictures that aren't a Shot.
+export const useViewer = () => useContext(ViewerContext);
+
 const Viewer = ({ shot, onClose }) => {
   const dialogRef = useRef(null);
   const stageRef = useRef(null);
@@ -89,7 +92,7 @@ export const ViewerProvider = ({ children }) => {
 // opens: a different picture to open, e.g. the full page behind a cropped one.
 // dense: a board or sheet meant to be read, so it always shows the enlarge mark.
 export const Shot = ({ src, width, height, alt, ratio, wide, box, opens, dense }) => {
-  const open = useContext(ViewerContext);
+  const open = useViewer();
   const [, , w, h] = box || [0, 0, width, height];
   return (
     <button

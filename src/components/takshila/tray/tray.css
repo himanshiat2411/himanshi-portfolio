@@ -1,0 +1,1346 @@
+/* The Takshila case study. White paper, one light sans in two greys, trays in pale grey, and one ruby, the
+   colour of the stone on the Christmas page. A tick always stands for one real thing.
+   Sizes on a slide are in cqw, a hundredth of the slide's own width, so a slide looks the same at any size. */
+.cs-page.tak {
+  --tak-ink: #1a1113;
+  --tak-text: #453a3d;
+  --tak-soft: #6b5f63;
+  --tak-faint: #93878c;
+  --tak-line: #e6e1e3;
+  --tak-pale: #d3cbcf;
+  --tak-tray: #f4f2f3;
+  --tak-ruby: #960f2f;
+  --tak-blush: #f5e6ea;
+  --tak-night: #170c0f;
+  --tak-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tak-shade: 0 1px 2px rgba(26, 17, 19, 0.06), 0 20px 40px -20px rgba(26, 17, 19, 0.28);
+  --tak-wide: 1080px;
+
+  padding: 104px max(24px, calc((100% - var(--tak-wide)) / 2)) 96px;
+  color: var(--tak-text);
+  font-family: 'Afacad Flux', 'Afacad', var(--font-sans);
+  font-size: 19px;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+/* Captions are short, so their lines share the words evenly. */
+.tak :where(.tak-hero, .tak-figure) :is(p, li, dd, figcaption, button) {
+  text-wrap: balance;
+}
+
+.tak .tak-more :is(p, li, dd) {
+  text-wrap: pretty;
+}
+
+/* Beside the chapter list, the page starts 20px after its longest name. In percent, so a scroll bar counts too. */
+@media (min-width: 1440px) {
+  .cs-page.tak {
+    --tak-wide: calc(100% - 392px);
+  }
+}
+
+@media (min-width: 1520px) {
+  .cs-page.tak {
+    --tak-wide: min(100% - 448px, 1240px);
+  }
+}
+
+.tak :is(b, strong) {
+  color: var(--tak-ink);
+  font-weight: 500;
+}
+
+/* Labels that lead a line keep the page's typeface. */
+.tak :where(em) {
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+.tak :is(dt, dd, figcaption) {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.tak :is(p, li) > a {
+  color: var(--tak-ruby);
+}
+
+.tak :where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.tak :is(a, button, summary, [tabindex='0'], input):focus-visible {
+  outline: 2px solid var(--tak-ruby);
+  outline-offset: 4px;
+}
+
+/* The chapter list, the chapter bar and the end of the page stay what they are on every case study. */
+.tak :is(.cs-side, .cs-bar) {
+  font-family: var(--font-sans);
+}
+
+.tak .cs-more :is(h2, h3) {
+  font-family: inherit;
+  font-weight: 400;
+}
+
+.tak .cs-film button {
+  font-family: inherit;
+}
+
+.tak-button {
+  display: inline-block;
+  padding: 14px 22px 13px;
+  border-radius: 10px;
+  background: var(--tak-ruby);
+  color: #ffffff;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 0.15s var(--tak-ease),
+    scale 0.15s var(--tak-ease);
+}
+
+.tak .tak-button {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.tak .tak-button:hover {
+  background: #7d0b26;
+}
+
+.tak .tak-button:active {
+  scale: 0.96;
+}
+
+/* ---------- Ticks ---------- */
+.tak-ticks {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  height: 30px;
+}
+
+.tak-ticks i {
+  flex: none;
+  width: 2px;
+  height: 20px;
+  background: var(--tak-pale);
+}
+
+.tak-ticks i[data-lit] {
+  background: var(--tak-ruby);
+}
+
+.tak-ticks i[data-tall] {
+  height: 30px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-ticks i {
+    transform-origin: bottom;
+    transition:
+      transform 0.45s var(--tak-ease),
+      background-color 0.3s var(--tak-ease);
+    transition-delay: calc(var(--i) * 14ms);
+  }
+
+  :is(.tak-part, .tak-numbers, .tak-slide):not([data-seen]) .tak-ticks i {
+    background: var(--tak-pale);
+    transform: scaleY(0.4);
+  }
+}
+
+/* ---------- A phone ---------- */
+.tak-phone {
+  position: relative;
+  aspect-ratio: 390 / 844;
+  border-radius: 14.5% / 6.7%;
+  background: #120a0c;
+  box-shadow: 0 0 0 1px #3a3134 inset;
+}
+
+.tak-phone > div {
+  position: absolute;
+  inset: 1.15% 2.4%;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 12.4% / 5.6%;
+  background: #ffffff;
+}
+
+.tak-phone > div[data-dark] {
+  background: #2b1016;
+}
+
+.tak-phone > div[data-scrolls] {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.tak-phone > div[data-scrolls]::-webkit-scrollbar {
+  display: none;
+}
+
+.tak .tak-phone img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  transform: translateY(calc(var(--top, 0) * -1cqw));
+  user-select: none;
+}
+
+/* ---------- A part of a picture ---------- */
+.tak-view {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+  border-radius: 14px;
+  background: var(--tak-tray);
+}
+
+.tak .tak-view img {
+  position: absolute;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+/* A picture that opens grows a little under the pointer. */
+.tak-look {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: zoom-in !important;
+}
+
+.tak-mark {
+  position: absolute;
+  border: 2px solid var(--tak-ruby);
+  border-radius: 8px;
+}
+
+.tak-zoom {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.tak-zoom > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform-origin: 0 0;
+}
+
+.tak .tak-zoom img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+/* The ring keeps its weight however close the picture is. */
+.tak-zoom .tak-mark {
+  border-width: calc(3px / var(--zoom));
+  border-radius: calc(12px / var(--zoom));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-look .tak-view img {
+    transition: scale 0.45s var(--tak-ease);
+  }
+
+  .tak-zoom > span {
+    transition: transform 0.7s var(--tak-ease);
+  }
+
+  .tak-zoom .tak-mark {
+    animation: tak-in 0.3s 0.5s var(--tak-ease) both;
+  }
+
+  @keyframes tak-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media (hover: hover) {
+  .tak-look:hover .tak-view img {
+    scale: 1.02;
+  }
+}
+
+/* ---------- Dotted lines from one thing to another ---------- */
+.tak-leads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #a79ca0;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0 6;
+  pointer-events: none;
+}
+
+.tak-leads path {
+  transition: stroke 0.15s var(--tak-ease);
+}
+
+.tak-leads path[data-on] {
+  stroke: var(--tak-ruby);
+}
+
+/* ---------- Opening ---------- */
+.tak-hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 32px 64px;
+  align-items: start;
+}
+
+.tak-hero h1 {
+  color: var(--tak-ink);
+  font-size: clamp(40px, 4.6vw, 78px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.tak-logo {
+  display: block;
+  width: 133px;
+  height: 24px;
+  margin-bottom: 28px;
+  background: var(--tak-ink);
+  font-size: 0;
+  -webkit-mask: var(--mark) left center / contain no-repeat;
+  mask: var(--mark) left center / contain no-repeat;
+}
+
+.tak-hero-top dl {
+  display: grid;
+  gap: 12px;
+  padding-top: 52px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.tak-hero-top dt {
+  color: var(--tak-soft);
+}
+
+.tak-hero-top dd {
+  color: var(--tak-ink);
+}
+
+/* The ring of phones. A phone's place is its number times a step round the ring. */
+.tak-ring {
+  --w: 232px;
+  --far: 664px;
+
+  margin: 8px calc(50% - 50vw) 0;
+}
+
+.tak-ring-stage {
+  position: relative;
+  height: 712px;
+  overflow: hidden;
+  perspective: 1700px;
+  perspective-origin: 50% -6%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.tak-ring-stage:active {
+  cursor: grabbing;
+}
+
+.tak .tak-ring-stage:focus-visible {
+  outline-offset: -6px;
+}
+
+.tak-ring-turn {
+  position: absolute;
+  top: 128px;
+  left: 50%;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(80px - var(--far))) rotateX(-6deg) rotateY(var(--turn, 0deg));
+}
+
+.tak-ring-place {
+  position: absolute;
+  left: calc(var(--w) / -2);
+  width: var(--w);
+  aspect-ratio: 390 / 844;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--i) * 22.5deg)) translateZ(var(--far));
+}
+
+.tak-ring-place > * {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+/* From behind it is glass, with a little of the screen coming through. */
+.tak-ring-back {
+  overflow: hidden;
+  border-radius: 14.5% / 6.7%;
+  background: #f6f4f5;
+  box-shadow: inset 0 0 0 2px #e2dcdf;
+  transform: rotateY(180deg);
+}
+
+.tak .tak-ring-back img {
+  width: 100%;
+  opacity: 0.2;
+  transform: scaleX(-1);
+}
+
+.tak-ring-place .tak-phone {
+  translate: 0 0;
+  transition: translate 0.45s var(--tak-ease);
+}
+
+@media (hover: hover) {
+  .tak-ring-place:hover .tak-phone {
+    translate: 0 -14px;
+  }
+}
+
+.tak-ring-name {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px 24px;
+  align-items: baseline;
+  width: min(100% - 48px, var(--tak-wide));
+  margin: 0 auto;
+  color: var(--tak-soft);
+}
+
+.tak-ring-name > :last-child {
+  justify-self: end;
+}
+
+.tak-hero-words {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 24px 48px;
+  align-items: start;
+  margin-top: 88px;
+  font-size: 22px;
+  line-height: 1.32;
+}
+
+.tak .tak-hero-words .tak-button {
+  font-size: 19px;
+}
+
+/* The four numbers. */
+.tak-numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 24px;
+  margin-top: 88px;
+}
+
+.tak-numbers li {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.tak-numbers strong {
+  margin-left: -4px;
+  font-size: 84px;
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.tak-numbers small {
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+/* The story on one long pill, which gets stronger towards the result. */
+.tak-story {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 104px;
+}
+
+.tak-story::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 148px;
+  border-radius: 74px;
+  background: linear-gradient(90deg, #f8eff1, #e6bcc6 46%, var(--tak-ruby));
+}
+
+.tak-story .tak-view {
+  width: 124px;
+  margin: 12px auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #ffffff;
+}
+
+.tak-story p {
+  max-width: 220px;
+  margin: 28px auto 0;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.tak-story b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-story::before {
+    transition: clip-path 1.2s var(--tak-ease);
+  }
+
+  .tak-story:not([data-seen])::before {
+    clip-path: inset(0 100% 0 0 round 74px);
+  }
+}
+
+/* ---------- Slides ---------- */
+.tak-chapter {
+  margin-top: 176px;
+}
+
+.tak-slide {
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--tak-tray);
+}
+
+.tak-slide > div {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: var(--tak-ink);
+  font-size: 1.8cqw;
+  line-height: 1.25;
+}
+
+.tak .tak-slide-words {
+  position: absolute;
+  top: 3.6cqw;
+  left: 3.8cqw;
+  width: 62cqw;
+  color: inherit;
+  font-size: 5.6cqw;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.tak-slide-words > span {
+  display: block;
+  margin-bottom: 1.6cqw;
+  font-size: 2cqw;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.tak-slide .tak-slide-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tak-slide .tak-ticks {
+  gap: 0.72cqw;
+  height: 3.4cqw;
+}
+
+.tak-slide .tak-ticks i {
+  width: 0.22cqw;
+  height: 2.3cqw;
+}
+
+.tak-slide .tak-ticks i[data-tall] {
+  height: 3.4cqw;
+}
+
+[data-slide='product'],
+[data-slide='buying'] {
+  background: var(--tak-ruby);
+}
+
+:is([data-slide='product'], [data-slide='buying'], [data-slide='christmas'], [data-slide='competitors'], [data-slide='success-metrics'], [data-slide='redesign']) > div {
+  color: #ffffff;
+}
+
+:is([data-slide='competitors'], [data-slide='success-metrics'], [data-slide='redesign']) {
+  background: var(--tak-night);
+}
+
+.tak-slide-mark {
+  position: absolute;
+  right: -2cqw;
+  bottom: -2.8cqw;
+  left: 3cqw;
+  aspect-ratio: 994.9 / 179.7;
+  background: #ffffff;
+  -webkit-mask: var(--mark) center / contain no-repeat;
+  mask: var(--mark) center / contain no-repeat;
+}
+
+.tak-slide-count {
+  position: absolute;
+  right: 3.4cqw;
+  bottom: 3.7cqw;
+  color: var(--tak-ruby);
+  font-size: 46cqw;
+  font-weight: 200;
+  line-height: 0.69;
+  letter-spacing: -0.06em;
+}
+
+.tak-slide-note {
+  position: absolute;
+  bottom: 3.6cqw;
+  left: 3.8cqw;
+  display: grid;
+  gap: 1cqw;
+}
+
+/* Only words: on the page this card is as tall as they are, and on the wheel it is a slide like the others. */
+.tak-opener > [data-slide='competitors'] {
+  aspect-ratio: auto;
+}
+
+[data-slide='competitors'] .tak-slide-words {
+  width: 80cqw;
+}
+
+.tak .tak-opener > [data-slide='competitors'] .tak-slide-words {
+  position: static;
+  width: auto;
+  max-width: 82cqw;
+  padding: 3.6cqw 0 4cqw 3.8cqw;
+}
+
+[data-slide='problem'] {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--tak-line);
+}
+
+[data-slide='problem'] .tak-slide-photo {
+  left: 52%;
+  width: 48%;
+}
+
+[data-slide='problem'] .tak-slide-words {
+  width: 44cqw;
+}
+
+.tak-slide-prompt {
+  position: absolute;
+  right: 3.8cqw;
+  bottom: 3.6cqw;
+  display: flex;
+  gap: 2cqw;
+  align-items: center;
+  width: 47cqw;
+  padding: 1.5cqw 1.5cqw 1.5cqw 2.2cqw;
+  border-radius: 2cqw;
+  background: #ffffff;
+  font-size: 1.9cqw;
+}
+
+.tak-slide-prompt svg {
+  flex: none;
+  width: 3.8cqw;
+  padding: 1cqw;
+  border-radius: 50%;
+  background: var(--tak-ruby);
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-slide='design-studio'] .tak-slide-words {
+  width: 90cqw;
+  font-size: 5.2cqw;
+}
+
+[data-slide='christmas'] {
+  background: #2a070c;
+}
+
+[data-slide='christmas'] .tak-slide-words {
+  width: 46cqw;
+}
+
+[data-slide='buying'] .tak-slide-words {
+  width: 40cqw;
+  font-size: 3.6cqw;
+}
+
+.tak-slide-clicks b {
+  position: absolute;
+  bottom: 3.6cqw;
+  left: 3.8cqw;
+  width: 40cqw;
+  color: inherit;
+  font-size: 40cqw;
+  font-weight: 200;
+  line-height: 0.69;
+  letter-spacing: -0.06em;
+}
+
+.tak-slide-clicks b:first-child {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.tak-slide-clicks b + b {
+  left: 62cqw;
+  width: 34cqw;
+}
+
+.tak-slide-clicks small {
+  display: flex;
+  gap: 1.6cqw;
+  align-items: flex-end;
+  margin-top: 3.4cqw;
+  color: #ffffff;
+  font-size: 2cqw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.tak-slide .tak-slide-clicks .tak-ticks i {
+  background: #ffffff;
+}
+
+/* The old orders page behind the new one. */
+.tak-slide .tak-slide-old {
+  position: absolute;
+  top: 12cqw;
+  left: 40cqw;
+  width: 44cqw;
+  border-radius: 1.4cqw;
+  filter: grayscale(1);
+  opacity: 0.42;
+}
+
+.tak-slide .tak-slide-new {
+  position: absolute;
+  right: -4cqw;
+  bottom: -4cqw;
+  width: 54cqw;
+  border-radius: 1.4cqw;
+}
+
+[data-slide='redesign'] .tak-slide-words {
+  width: 38cqw;
+}
+
+.tak-slide-phones .tak-phone {
+  position: absolute;
+  bottom: calc(-12cqw - 4cqw * var(--low, 0));
+  left: calc(3.8cqw + var(--i) * 18.9cqw);
+  width: 16.8cqw;
+}
+
+.tak-slide-phones .tak-phone:nth-child(odd) {
+  --low: 1;
+}
+
+[data-slide='phones'] .tak-slide-words {
+  width: 80cqw;
+}
+
+.tak-slide .tak-slide-window {
+  position: absolute;
+  right: 3.8cqw;
+  bottom: 0;
+  left: 26cqw;
+  border-radius: 1.6cqw 1.6cqw 0 0;
+}
+
+[data-slide='outcome'] .tak-slide-words {
+  width: 82cqw;
+  font-size: 4.6cqw;
+}
+
+.tak-slide-ways {
+  position: absolute;
+  right: 3.8cqw;
+  bottom: 3.8cqw;
+  left: 3.8cqw;
+  display: flex;
+  justify-content: space-between;
+}
+
+.tak-slide-ways svg {
+  width: 11cqw;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 0.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tak-slide-ways [data-way='down'] {
+  rotate: 180deg;
+}
+
+[data-slide='success-metrics'] .tak-slide-words {
+  width: 64cqw;
+  font-size: 4.6cqw;
+}
+
+[data-slide='looking-back'] .tak-slide-words {
+  width: 94cqw;
+  font-size: 12.2cqw;
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+}
+
+[data-slide='looking-back'] .tak-slide-words > span {
+  margin-bottom: 3cqw;
+}
+
+.tak-opener > p {
+  max-width: 760px;
+  margin-top: 40px;
+  color: var(--tak-ink);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.28;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+/* ---------- Parts ---------- */
+.tak-part {
+  margin-top: 136px;
+  scroll-margin-top: 72px;
+}
+
+.tak-opener + .tak-part {
+  margin-top: 104px;
+}
+
+.tak-part h3 {
+  max-width: 17em;
+  color: var(--tak-soft);
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.tak-part h3 b {
+  display: block;
+  color: var(--tak-ink);
+  font-weight: 400;
+}
+
+.tak-figure {
+  margin-top: 48px;
+  container-type: inline-size;
+}
+
+.tak-part[data-side] {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 32px 64px;
+}
+
+.tak-part[data-side='right'] {
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+.tak-part[data-side='right'] > header {
+  order: 2;
+}
+
+.tak-part[data-side] h3 {
+  font-size: 34px;
+}
+
+.tak-part[data-side] .tak-figure {
+  margin-top: 0;
+}
+
+.tak-sub {
+  margin-top: 72px;
+}
+
+.tak h4 {
+  color: var(--tak-ink);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+/* What the pictures leave out. */
+.tak-more {
+  margin-top: 32px;
+  color: var(--tak-soft);
+  font-size: 17px;
+}
+
+.tak-more summary {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 32px;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.15s var(--tak-ease);
+}
+
+.tak-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.tak-more summary:hover {
+  color: var(--tak-ink);
+}
+
+.tak-more svg {
+  fill: none;
+  stroke: var(--tak-ruby);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: rotate 0.25s var(--tak-ease);
+}
+
+.tak-more[open] svg {
+  rotate: 45deg;
+}
+
+.tak-more > div {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+  padding: 12px 0 8px 26px;
+  color: var(--tak-text);
+}
+
+.tak-more dl {
+  display: grid;
+  gap: 12px;
+}
+
+.tak-more dt {
+  color: var(--tak-ink);
+  font-weight: 500;
+}
+
+.tak-tabs {
+  position: relative;
+}
+
+.tak-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--tak-tray);
+}
+
+.tak-switch span {
+  padding: 9px 16px 8px;
+  border-radius: 8px;
+  color: var(--tak-soft);
+  line-height: 1.2;
+  transition:
+    background-color 0.15s var(--tak-ease),
+    color 0.15s var(--tak-ease);
+}
+
+.tak-switch span[data-on] {
+  background: #ffffff;
+  color: var(--tak-ink);
+  box-shadow: 0 1px 2px rgba(26, 17, 19, 0.12);
+}
+
+.tak-drag {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+/* ---------- Smaller windows ---------- */
+@media (max-width: 960px) {
+  .cs-page.tak {
+    padding-top: 72px;
+  }
+
+  .tak-hero-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .tak-hero-top dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    padding: 0;
+  }
+
+  .tak-hero-words {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tak .tak-hero-words .tak-button {
+    justify-self: start;
+  }
+
+  .tak-numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 24px;
+  }
+
+  .tak-chapter {
+    margin-top: 128px;
+  }
+
+  .tak-part {
+    margin-top: 104px;
+  }
+
+  .tak-opener + .tak-part {
+    margin-top: 80px;
+  }
+}
+
+/* The story runs down instead of across. */
+@media (max-width: 760px) {
+  .tak-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 80px;
+  }
+
+  .tak-story::before {
+    inset: 0 auto 0 0;
+    width: 104px;
+    height: auto;
+    border-radius: 52px;
+    background: linear-gradient(#f8eff1, #e6bcc6 46%, var(--tak-ruby));
+  }
+
+  .tak-story li {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+    min-height: 132px;
+  }
+
+  .tak-story .tak-view {
+    width: 88px;
+    margin: 8px;
+    box-shadow: 0 0 0 4px #ffffff;
+  }
+
+  .tak-story p {
+    max-width: none;
+    margin: 0;
+    text-align: left;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .tak-story:not([data-seen])::before {
+    clip-path: inset(0 0 100% 0 round 52px);
+  }
+}
+
+@media (max-width: 640px) {
+  .tak-hero h1 {
+    font-size: 42px;
+  }
+
+  .tak-ring {
+    --w: 214px;
+    --far: 612px;
+  }
+
+  .tak-ring-stage {
+    height: 640px;
+  }
+
+  .tak-ring-turn {
+    top: 112px;
+  }
+
+  .tak-ring-name {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .tak-ring-name > :last-child {
+    justify-self: center;
+    padding: 10px 0;
+  }
+
+  .tak-hero-words {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 56px;
+    font-size: 22px;
+  }
+
+  .tak-numbers {
+    margin-top: 72px;
+  }
+
+  .tak-numbers li {
+    gap: 14px;
+  }
+
+  .tak-numbers strong {
+    font-size: 56px;
+  }
+
+  .tak-numbers small {
+    font-size: 19px;
+  }
+
+  .tak-numbers .tak-ticks {
+    gap: 5px;
+  }
+
+  .tak-opener > p {
+    margin-top: 28px;
+    font-size: 22px;
+  }
+
+  .tak-part h3 {
+    font-size: 34px;
+    line-height: 1.1;
+  }
+
+  .tak-figure {
+    margin-top: 32px;
+  }
+
+  .tak-sub {
+    margin-top: 56px;
+  }
+
+  .tak-more summary {
+    min-height: 44px;
+  }
+
+  /* Upright slides, with the same things in them. */
+  .tak-slide {
+    aspect-ratio: 4 / 5;
+    border-radius: 20px;
+  }
+
+  .tak-slide > div {
+    font-size: 4.6cqw;
+  }
+
+  .tak [data-slide] .tak-slide-words {
+    top: 5.6cqw;
+    left: 6cqw;
+    width: 88cqw;
+    font-size: 9.6cqw;
+  }
+
+  .tak [data-slide] .tak-slide-words > span {
+    margin-bottom: 2.6cqw;
+    font-size: 4.6cqw;
+  }
+
+  .tak-slide .tak-ticks {
+    gap: 1.5cqw;
+    height: 7cqw;
+  }
+
+  .tak-slide .tak-ticks i {
+    width: 0.6cqw;
+    height: 4.8cqw;
+  }
+
+  .tak-slide .tak-ticks i[data-tall] {
+    height: 7cqw;
+  }
+
+  .tak-slide-count {
+    right: 6cqw;
+    bottom: 29cqw;
+    font-size: 58cqw;
+  }
+
+  .tak-slide-note {
+    bottom: 6cqw;
+    left: 6cqw;
+    gap: 2.6cqw;
+  }
+
+  .tak .tak-slide:is([data-slide='competitors'], [data-slide='buying'], [data-slide='outcome'], [data-slide='success-metrics']) .tak-slide-words {
+    font-size: 8.4cqw;
+  }
+
+  .tak .tak-opener > [data-slide='competitors'] .tak-slide-words {
+    max-width: none;
+    padding: 5.6cqw 6cqw 7cqw;
+  }
+
+  [data-slide='problem'] .tak-slide-photo {
+    top: 36%;
+    left: 0;
+    width: 100%;
+    height: 64%;
+  }
+
+  .tak-slide-prompt {
+    right: 4cqw;
+    bottom: 4cqw;
+    gap: 4cqw;
+    width: 92cqw;
+    padding: 3.4cqw 3.4cqw 3.4cqw 4.6cqw;
+    border-radius: 4.6cqw;
+    font-size: 4.6cqw;
+  }
+
+  .tak-slide-prompt svg {
+    width: 9.6cqw;
+    padding: 2.4cqw;
+  }
+
+  .tak-slide-clicks b {
+    bottom: 6cqw;
+    left: 6cqw;
+    width: 50cqw;
+    font-size: 46cqw;
+  }
+
+  .tak-slide-clicks b + b {
+    left: 60cqw;
+    width: 36cqw;
+  }
+
+  .tak-slide-clicks small {
+    flex-direction: column;
+    gap: 2.4cqw;
+    align-items: flex-start;
+    margin-top: 5cqw;
+    font-size: 4.6cqw;
+  }
+
+  .tak-slide .tak-slide-clicks .tak-ticks {
+    gap: 1.2cqw;
+  }
+
+  .tak-slide .tak-slide-old {
+    top: 40cqw;
+    left: 6cqw;
+    width: 66cqw;
+    border-radius: 2.4cqw;
+  }
+
+  .tak-slide .tak-slide-new {
+    right: -8cqw;
+    bottom: -6cqw;
+    width: 86cqw;
+    border-radius: 2.4cqw;
+  }
+
+  .tak-slide-phones .tak-phone {
+    bottom: calc(-18cqw - 9cqw * var(--low, 0));
+    left: calc(-8cqw + var(--i) * 39cqw);
+    width: 38cqw;
+  }
+
+  .tak-slide-phones .tak-phone:nth-child(n + 4) {
+    display: none;
+  }
+
+  .tak-slide .tak-slide-window {
+    right: -30cqw;
+    left: 6cqw;
+    border-radius: 3cqw 0 0;
+  }
+
+  .tak-slide-ways {
+    right: 6cqw;
+    bottom: 6cqw;
+    left: 6cqw;
+  }
+
+  .tak-slide-ways svg {
+    width: 13cqw;
+    stroke-width: 0.9;
+  }
+
+  .tak .tak-slide[data-slide='looking-back'] .tak-slide-words {
+    font-size: 16.4cqw;
+  }
+}
+
+@media (max-width: 380px) {
+  .tak-hero h1 {
+    font-size: 34px;
+  }
+
+  .tak-numbers strong {
+    font-size: 42px;
+  }
+
+  .tak-numbers .tak-ticks {
+    gap: 4px;
+  }
+}
+
+/* The smallest phones. */
+@media (max-width: 350px) {
+  .tak-story li {
+    padding-block: 12px;
+  }
+}

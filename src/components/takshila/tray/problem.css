@@ -1,0 +1,540 @@
+/* ---------- The seesaw ---------- */
+.tak-seesaw {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  padding-top: 28px;
+}
+
+/* The beam, with what sits on it. */
+.tak-seesaw > div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 0 120px;
+  align-items: end;
+  border-bottom: 4px solid var(--tak-ink);
+  border-radius: 0 0 2px 2px;
+  transform: rotate(calc(var(--lean) * 2.6deg));
+  transform-origin: 50% 100%;
+}
+
+.tak-seesaw h4 {
+  padding: 0 0 6px 4px;
+  color: var(--tak-soft);
+  font-size: 17px;
+}
+
+.tak-seesaw ul {
+  display: grid;
+  gap: 4px;
+}
+
+.tak-seesaw li > p,
+.tak-worries li {
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 11px 18px 10px;
+  border-radius: 8px;
+  background: var(--tak-tray);
+  color: var(--tak-ink);
+  line-height: 1.42;
+}
+
+.tak-seesaw ul > li + li h4 {
+  padding-top: 8px;
+}
+
+.tak-worries {
+  margin-bottom: 12px;
+}
+
+.tak-worries li {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--tak-pale);
+}
+
+.tak-worries li[data-on] {
+  background: var(--tak-ruby);
+  box-shadow: none;
+}
+
+.tak-worries button {
+  color: var(--tak-soft);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+/* The whole weight can be pressed, not only its words. */
+.tak-worries button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+
+.tak-worries li:has(button:focus-visible) {
+  outline: 2px solid var(--tak-ruby);
+  outline-offset: 3px;
+}
+
+.tak .tak-worries button:focus-visible {
+  outline: none;
+}
+
+.tak-worries a {
+  position: relative;
+  flex: none;
+  color: var(--tak-ruby);
+  font-size: 17px;
+  text-underline-offset: 3px;
+}
+
+.tak-worries li[data-on] :is(button, a) {
+  color: #ffffff;
+}
+
+.tak .tak-worries li[data-on] a:focus-visible {
+  outline-color: #ffffff;
+}
+
+.tak-seesaw > svg {
+  width: 64px;
+  height: 56px;
+  fill: none;
+  stroke: var(--tak-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.tak-seesaw > p {
+  padding-top: 32px;
+  color: var(--tak-ink);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.tak-seesaw > svg + p {
+  text-align: right;
+}
+
+.tak-seesaw > p:last-child {
+  grid-column: 1 / -1;
+  padding-top: 12px;
+  color: var(--tak-soft);
+  font-size: 19px;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .tak-worries li:hover:not([data-on]) {
+    box-shadow: inset 0 0 0 1px var(--tak-ruby);
+  }
+
+  .tak-worries li[data-on]:hover {
+    background: #7d0b26;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-seesaw > div {
+    transition: transform 0.7s var(--tak-ease);
+  }
+
+  .tak-worries li {
+    transition:
+      background-color 0.2s var(--tak-ease),
+      translate 0.35s var(--tak-ease);
+  }
+
+  .tak-worries li:not([data-on]) {
+    translate: 0 -6px;
+  }
+}
+
+@container (max-width: 900px) {
+  .tak-seesaw > div {
+    column-gap: 40px;
+  }
+
+  .tak-worries li {
+    display: block;
+  }
+
+  .tak-worries button {
+    display: block;
+    font-size: 19px;
+  }
+
+  /* A finger gets the whole lower half of the weight for the link. */
+  .tak-worries a::after {
+    content: '';
+    position: absolute;
+    inset: -4px -12px -10px;
+  }
+}
+
+@container (max-width: 600px) {
+  .tak-seesaw > div {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  .tak-seesaw li > p,
+  .tak-worries li {
+    padding: 11px 12px 10px;
+    font-size: 17px;
+    line-height: 1.24;
+  }
+
+  .tak-worries button {
+    font-size: 17px;
+  }
+
+  .tak-worries a {
+    display: inline-block;
+    padding-top: 6px;
+  }
+
+  .tak-seesaw > p {
+    font-size: 22px;
+  }
+}
+
+/* ---------- The audit ---------- */
+.tak-audit li {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  min-height: 118px;
+  border-top: 1px solid var(--tak-line);
+}
+
+.tak-audit li:last-child {
+  border-bottom: 1px solid var(--tak-line);
+}
+
+.tak-audit b {
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.tak-audit li[data-fine] {
+  min-height: 92px;
+}
+
+.tak-audit li[data-fine] b {
+  color: var(--tak-faint);
+}
+
+.tak-audit .tak-look {
+  flex: none;
+  width: 214px;
+}
+
+.tak-audit .tak-view {
+  border-radius: 10px;
+}
+
+.tak-audit li > span {
+  margin-left: auto;
+  color: var(--tak-ruby);
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.2;
+  text-align: right;
+}
+
+@container (max-width: 900px) {
+  .tak-audit b {
+    font-size: 42px;
+  }
+
+  .tak-audit .tak-look {
+    width: 150px;
+  }
+}
+
+@container (max-width: 700px) {
+  .tak-audit li,
+  .tak-audit li[data-fine] {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    min-height: 0;
+    padding: 18px 0;
+  }
+
+  .tak-audit .tak-look {
+    width: 118px;
+    margin-left: auto;
+  }
+
+  .tak-audit b {
+    font-size: 34px;
+  }
+
+  .tak-audit li > span {
+    width: 100%;
+    margin: 0;
+    font-size: 19px;
+    text-align: left;
+  }
+}
+
+/* ---------- Six rules ---------- */
+.tak-rules > div:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px 64px;
+  align-items: end;
+  min-height: 120px;
+}
+
+.tak-rules > div:first-child p:first-child {
+  max-width: 11em;
+  color: var(--tak-ink);
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.tak-rules > p {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 232px;
+  margin-top: 24px;
+}
+
+.tak-rules > p > i {
+  width: 4px;
+  height: 100%;
+  background: var(--tak-pale);
+  transform: scaleY(var(--tall));
+  transform-origin: bottom;
+}
+
+.tak-rules > p > i[data-lit] {
+  background: var(--tak-ruby);
+}
+
+.tak-rules .tak-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 2px solid var(--tak-ink);
+}
+
+.tak-rules [role='tab'] {
+  position: relative;
+  padding: 16px 12px 12px 0;
+  color: var(--tak-soft);
+  line-height: 1.2;
+  vertical-align: top;
+  align-self: start;
+  transition: color 0.15s var(--tak-ease);
+}
+
+.tak-rules [role='tab']::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: var(--tak-ruby);
+  opacity: 0;
+}
+
+.tak-rules [role='tab']:hover,
+.tak-rules [aria-selected='true'] {
+  color: var(--tak-ink);
+}
+
+.tak-rules [aria-selected='true']::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-rules > p > i {
+    transition:
+      transform 0.5s var(--tak-ease),
+      background-color 0.3s var(--tak-ease);
+    transition-delay: calc(var(--i) * 6ms);
+  }
+
+  .tak-part:not([data-seen]) .tak-rules > p > i {
+    transform: scaleY(0);
+  }
+}
+
+@container (max-width: 760px) {
+  .tak-rules > div:first-child {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: end;
+    min-height: 168px;
+  }
+
+  .tak-rules > div:first-child p:first-child {
+    font-size: 42px;
+  }
+
+  .tak-rules > p {
+    height: 180px;
+  }
+
+  .tak-rules > p > i {
+    width: 3px;
+  }
+
+  .tak-rules .tak-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 4px;
+  }
+}
+
+/* The chapters that follow, each with the top of its screen. The row pointed at opens, and more of the screen
+   comes into view. */
+.tak-ways {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 624px;
+}
+
+.tak-ways li {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.tak .tak-ways a {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  padding: 28px 0 0 32px;
+  border-radius: 20px;
+  background: var(--tak-tray);
+  color: var(--tak-text);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.tak-ways :is(b, a > span:nth-child(2)) {
+  display: block;
+  width: 36%;
+}
+
+.tak-ways b {
+  color: var(--tak-ink);
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.024em;
+}
+
+.tak-ways a > span:nth-child(2) {
+  margin-top: 10px;
+  text-wrap: balance;
+}
+
+.tak-way-shot {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 56%;
+}
+
+.tak-way-shot .tak-view {
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--tak-line);
+}
+
+.tak-way-shot .tak-phone {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 23%;
+}
+
+.tak .tak-ways a:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (hover: hover) {
+  .tak-ways li:is(:hover, :focus-within) {
+    flex-grow: 1.8;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-ways li {
+    transition: flex-grow 0.5s var(--tak-ease);
+  }
+}
+
+@container (max-width: 1000px) {
+  .tak-ways b {
+    font-size: 28px;
+  }
+
+  .tak-way-shot {
+    width: 54%;
+  }
+}
+
+@container (max-width: 760px) {
+  .tak-ways {
+    height: auto;
+  }
+
+  .tak-ways li:nth-child(n) {
+    flex: none;
+  }
+
+  .tak .tak-ways a {
+    height: 300px;
+    padding: 20px 20px 0;
+  }
+
+  .tak-ways :is(b, a > span:nth-child(2)) {
+    width: auto;
+  }
+
+  .tak-ways a > span:nth-child(2) {
+    margin-top: 6px;
+  }
+
+  .tak-way-shot {
+    position: relative;
+    display: block;
+    top: 0;
+    right: 0;
+    width: 128%;
+    margin-top: 20px;
+  }
+
+  .tak-way-shot .tak-phone {
+    right: 26%;
+    width: 27%;
+  }
+}
+
+/* The smallest phones. */
+@container (max-width: 300px) {
+  .tak-ways b {
+    font-size: 22px;
+  }
+}

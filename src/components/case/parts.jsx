@@ -297,7 +297,8 @@ export const Columns = ({ items }) => (
 
 // Sticks to the top of the window. On wide ones it is a menu down the left edge instead, see SideMenu.
 // It marks the chapter being read and how far into it the reader is, and ticks the ones they have read. Jumping past a chapter doesn't tick it.
-export const ChapterBar = ({ chapters }) => {
+// wheel: see SideMenu.
+export const ChapterBar = ({ chapters, wheel }) => {
   // A chapter's id, 'opening' above the first chapter, or nothing past the last one.
   const [active, setActive] = useState('opening');
   const [read, setRead] = useState([]);
@@ -380,7 +381,7 @@ export const ChapterBar = ({ chapters }) => {
           })}
         </ul>
       </nav>
-      <SideMenu chapters={chapters} active={active} />
+      <SideMenu chapters={chapters} active={active} wheel={wheel} />
     </>
   );
 };
@@ -483,7 +484,7 @@ export const Decisions = ({ data }) => (
 /* ---------- The end ---------- */
 
 // The next two projects, in the order of the home page. Each stands on its own colour, like it does there.
-const MoreProjects = ({ project }) => {
+export const MoreProjects = ({ project }) => {
   const at = PROJECTS.findIndex(p => p.id === project);
   const next = [1, 2].map(n => PROJECTS[(at + n) % PROJECTS.length]);
   return (

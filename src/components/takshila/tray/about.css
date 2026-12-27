@@ -1,0 +1,486 @@
+/* ---------- Three pairs of hands ---------- */
+.tak-hands {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 64px;
+  padding-bottom: 136px;
+}
+
+.tak-hands > li {
+  position: relative;
+  top: calc(var(--i) * 68px);
+  padding: 28px 28px 0 36px;
+  border-radius: 24px;
+  background: var(--tak-tray);
+}
+
+/* The pill on the edge gets stronger from hand to hand. */
+.tak-hands > li::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  left: -8px;
+  width: 16px;
+  height: 72px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tak-ruby) calc(24% + var(--i) * 38%), #ffffff);
+}
+
+.tak-hands h4 {
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.tak-hands p {
+  margin-top: 6px;
+  padding-right: 72px;
+}
+
+.tak .tak-hands img {
+  width: 100%;
+  margin-top: 20px;
+  border-radius: 0 0 16px 16px;
+}
+
+/* The piece, on a chip in the corner. */
+.tak-hands > li > span {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 108px;
+  border-radius: 42px;
+  background: #ffffff;
+  box-shadow: var(--tak-shade);
+  opacity: 0.55;
+  scale: 0.86;
+}
+
+.tak-hands > li[data-on] > span {
+  opacity: 1;
+  scale: 1;
+}
+
+.tak-pendant {
+  width: 48px;
+  fill: none;
+  stroke: var(--tak-ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tak-pendant[data-stage='0'] {
+  stroke: var(--tak-soft);
+  stroke-dasharray: 1 5;
+}
+
+.tak-pendant[data-stage='0'] path:last-child {
+  display: none;
+}
+
+.tak-pendant[data-stage='2'] {
+  stroke: #8a641b;
+}
+
+.tak-pendant[data-stage='2'] :is(circle, path:nth-of-type(2)) {
+  fill: #dcb25a;
+}
+
+.tak-elbow {
+  position: absolute;
+  top: 60px;
+  right: -64px;
+  width: 64px;
+  height: 80px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--tak-ink);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+
+.tak-elbow path:first-child {
+  stroke-dasharray: 1 6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-hands > li > span {
+    transition:
+      opacity 0.3s var(--tak-ease),
+      scale 0.45s var(--tak-ease);
+  }
+}
+
+/* ---------- Three doors ---------- */
+.tak-doors {
+  display: flex;
+  gap: 16px;
+  height: calc((100cqw - 32px) * 0.4088 + 72px);
+}
+
+.tak-doors > button {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.tak-doors > button[aria-selected='true'] {
+  flex-grow: 4.4;
+}
+
+.tak-door {
+  position: relative;
+  display: block;
+  height: 100%;
+  background: var(--tak-tray);
+}
+
+.tak .tak-door .tak-view {
+  width: calc((100cqw - 32px) * 0.6876);
+  border-radius: 0;
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+.tak-doors > [aria-selected='true'] .tak-view {
+  opacity: 1;
+  filter: none;
+}
+
+/* The name, along the bottom. */
+.tak-door > span:last-child {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  height: 72px;
+  padding: 23px 20px 0;
+  overflow: hidden;
+  background: var(--tak-tray);
+  white-space: nowrap;
+}
+
+.tak-door b {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.tak-door > span:last-child > span {
+  color: var(--tak-soft);
+  opacity: 0;
+}
+
+[aria-selected='true'] > .tak-door > span:last-child > span {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-doors > button {
+    transition: flex-grow 0.55s var(--tak-ease);
+  }
+
+  .tak-door .tak-view {
+    transition:
+      opacity 0.3s var(--tak-ease),
+      filter 0.3s var(--tak-ease);
+  }
+
+  .tak-door > span:last-child > span {
+    transition: opacity 0.2s var(--tak-ease);
+  }
+}
+
+/* ---------- Everyone around it ---------- */
+.tak-rings {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 72px;
+  align-items: center;
+}
+
+/* Large names to pick from. The one picked says a little more. */
+.tak-names {
+  display: grid;
+}
+
+.tak-names > button {
+  border-top: 1px solid var(--tak-line);
+}
+
+.tak-names > button:last-child {
+  border-bottom: 1px solid var(--tak-line);
+}
+
+.tak-names > button > span {
+  display: block;
+  padding: 18px 0;
+}
+
+.tak-names b {
+  display: block;
+  color: var(--tak-soft);
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  transition: color 0.15s var(--tak-ease);
+}
+
+.tak-names b + span {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: var(--tak-text);
+  line-height: 1.3;
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.tak-names :is([aria-selected='true'], button:hover) b {
+  color: var(--tak-ink);
+}
+
+.tak-names [aria-selected='true'] b {
+  font-weight: 400;
+}
+
+.tak-names [aria-selected='true'] b + span {
+  height: auto;
+  margin-top: 6px;
+  opacity: 1;
+}
+
+.tak-rings-map {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.tak-rings-map > i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  height: var(--size);
+  border: 1px solid var(--tak-pale);
+  border-radius: 50%;
+  background: #ffffff;
+  translate: -50% -50%;
+  transition:
+    background-color 0.2s var(--tak-ease),
+    border-color 0.2s var(--tak-ease);
+}
+
+.tak-rings-map > i[data-on] {
+  border-color: var(--tak-ruby);
+  background: var(--tak-blush);
+}
+
+.tak-rings-map > ul {
+  color: var(--tak-soft);
+  font-size: 15px;
+  line-height: 1.12;
+  text-align: center;
+  pointer-events: none;
+}
+
+.tak-rings-map > ul[data-on] {
+  color: var(--tak-ink);
+}
+
+.tak-rings-map > ul[data-on] li {
+  -webkit-text-stroke-color: var(--tak-blush);
+}
+
+/* The lines of the rings stop at the names. */
+.tak-rings-map li {
+  position: absolute;
+  -webkit-text-stroke: 6px #ffffff;
+  paint-order: stroke fill;
+  width: 104px;
+  padding-top: 14px;
+  translate: -50% -50%;
+  transition: color 0.2s var(--tak-ease);
+}
+
+.tak-rings-map li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tak-pale);
+  transition: background-color 0.2s var(--tak-ease);
+}
+
+.tak-rings-map ul[data-on] li::before {
+  background: var(--tak-ruby);
+}
+
+.tak-rings-map .tak-logo {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  margin: 0;
+  translate: -50% -50%;
+}
+
+/* ---------- Smaller windows ---------- */
+@container (max-width: 960px) {
+  .tak-hands {
+    gap: 32px;
+    padding-bottom: 96px;
+  }
+
+  .tak-hands > li {
+    top: calc(var(--i) * 48px);
+    padding: 24px 20px 0 28px;
+  }
+
+  .tak-elbow {
+    display: none;
+  }
+
+  .tak-door > span:last-child {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .tak-door b {
+    font-size: 19px;
+  }
+
+  .tak-rings {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .tak-names > button > span {
+    padding: 14px 0;
+  }
+}
+
+/* Three rows: what they do on the left, the drawing on the right. */
+@container (max-width: 760px) {
+  .tak-hands {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 0;
+  }
+
+  .tak-hands > li {
+    top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+    column-gap: 12px;
+    padding: 20px 16px 0 28px;
+  }
+
+  .tak-hands p {
+    padding: 0;
+  }
+
+  .tak-hands > li > span {
+    position: static;
+    grid-row: 2;
+    width: 56px;
+    height: 72px;
+    margin: 16px 0 20px;
+  }
+
+  .tak-hands .tak-pendant {
+    width: 32px;
+  }
+
+  .tak .tak-hands img {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    align-self: end;
+    margin: 0;
+  }
+
+  /* The doors open downwards. */
+  .tak-doors {
+    flex-direction: column;
+    gap: 8px;
+    height: auto;
+  }
+
+  .tak-doors > button,
+  .tak-doors > button[aria-selected='true'] {
+    flex: none;
+    height: 72px;
+    border-radius: 16px;
+  }
+
+  .tak-doors > button[aria-selected='true'] {
+    height: calc(59.5cqw + 84px);
+  }
+
+  .tak .tak-door .tak-view {
+    width: 100cqw;
+  }
+
+  .tak-door > span:last-child {
+    display: block;
+    padding-top: 22px;
+    white-space: normal;
+  }
+
+  .tak-door > span:last-child > span {
+    display: block;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+
+  .tak-doors > [aria-selected='true'] > .tak-door > span:last-child {
+    height: 84px;
+    padding-top: 14px;
+  }
+
+  .tak-doors > [aria-selected='false'] .tak-view {
+    display: none;
+  }
+}
+
+/* Only the ring that is picked says who is on it. */
+@container (max-width: 560px) {
+  .tak-rings-map li {
+    width: 92px;
+  }
+
+  .tak-rings-map > ul:not([data-on]) li {
+    color: transparent;
+    -webkit-text-stroke-width: 0;
+  }
+}
+
+/* The smallest phones. */
+@container (max-width: 300px) {
+  .tak-rings-map {
+    width: auto;
+    margin-inline: -16px;
+  }
+
+  .tak-rings-map li {
+    width: 92px;
+    letter-spacing: -0.01em;
+  }
+
+  .tak-rings-map .tak-logo {
+    width: 100px;
+    height: 18px;
+  }
+}

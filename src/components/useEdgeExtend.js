@@ -5,7 +5,10 @@ import { useEffect } from 'react';
 // bands, so the background a scene already has (a UI's cream, the crystals around the ring)
 // carries on to the edges of the screen and the whole screen reads as the film.
 // mode 'flat': each band continues the film's edge colour point by point (no stretched detail).
-const useEdgeExtend = (videoRef, canvasRef, active = true, mode = 'extend') => {
+// mode 'fade': the film fades out at its edges into one plain colour, its background there. For films where
+// things cross the edges, which would smear.
+// across, down: the share of the film that has to be in view. The rest may lie outside the window.
+const useEdgeExtend = (videoRef, canvasRef, active = true, mode = 'extend', [across, down] = [1, 1]) => {
   useEffect(() => {
     if (!active) return undefined;
     const canvas = canvasRef.current;
@@ -13,7 +16,7 @@ const useEdgeExtend = (videoRef, canvasRef, active = true, mode = 'extend') => {
     // the video's edges, gently smoothed along their length so the bands are soft fields of
     // the edge colours rather than streaks
     const edge = document.createElement('canvas');
-    const ectx = edge.getContext('2d');
+    const ectx = edge.getContext('2d', { willReadFrequently: mode === 'fade' });
     const soft = document.createElement('canvas');
     const sctx = soft.getContext('2d');
     const mask = document.createElement('canvas');
@@ -39,6 +42,20 @@ const useEdgeExtend = (videoRef, canvasRef, active = true, mode = 'extend') => {
       ctx.fillStyle = g;
       ctx.fillRect(rx, ry, rw, rh);
     };
+    // The background at one edge of the film: a colour lighter than most of that edge, so a dark thing that
+    // crosses it doesn't count. It follows the film with a short delay, so nothing flashes.
+    const grounds = {};
+    let last = 0;
+    const ground = (side, pace, ...box) => {
+      const { data } = ectx.getImageData(...box);
+      const dots = [];
+      for (let i = 0; i < data.length; i += 4) dots.push([data[i], data[i + 1], data[i + 2]]);
+      dots.sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2]);
+      const now = dots[Math.floor(dots.length * 0.7)];
+      grounds[side] = grounds[side] ? grounds[side].map((v, i) => v + (now[i] - v) * pace) : now;
+      return `rgb(${grounds[side].map(Math.round).join(' ')})`;
+    };
+    let shade = '';
     let raf = 0;
 
     const fit = () => {
@@ -55,7 +72,7 @@ const useEdgeExtend = (videoRef, canvasRef, active = true, mode = 'extend') => {
       const H = canvas.height;
       const vw = video.videoWidth;
       const vh = video.videoHeight;
-      const s = Math.min(W / vw, H / vh);
+      const s = Math.min(W / (vw * across), H / (vh * down));
       const w = vw * s;
       const h = vh * s;
       const x = (W - w) / 2;
@@ -66,6 +83,33 @@ const useEdgeExtend = (videoRef, canvasRef, active = true, mode = 'extend') => {
         ectx.drawImage(video, 0, 0, edge.width, edge.height);
         const ew = edge.width;
         const eh = edge.height;
+        if (mode === 'fade') {
+          const tall = y > 0.5;
+          if (tall || x > 0.5) {
+            const time = performance.now();
+            const pace = 1 - Math.exp((last - time) / 80);
+            last = time;
+            const near = tall ? ground('top', pace, 0, 0, ew, 1) : ground('left', pace, 0, 0, 1, eh);
+            const far = tall ? ground('bottom', pace, 0, eh - 1, ew, 1) : ground('right', pace, ew - 1, 0, 1, eh);
+            ctx.fillStyle = near;
+            ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = far;
+            if (tall) ctx.fillRect(0, H / 2, W, H / 2);
+            else ctx.fillRect(W / 2, 0, W / 2, H);
+          }
+          // Where the film stands inside its element, in percent of it.
+          const from = tall ? 50 - (50 * h * down) / H : 50 - (50 * w * across) / W;
+          const mask =
+            tall || x > 0.5
+              ? `linear-gradient(${tall ? 'to bottom' : 'to right'}, transparent ${from}%, #000 ${from + 7}%, #000 ${93 - from}%, transparent ${100 - from}%)`
+              : 'none';
+          if (mask !== shade) {
+            shade = mask;
+            video.style.maskImage = mask;
+            video.style.webkitMaskImage = mask;
+          }
+          return;
+        }
         if (mode === 'flat') {
           // each band continues the colour of the film's edge right beside it; further out it
           // eases into a softened version of that edge, so thin lines don't streak
@@ -74,6 +118,11 @@ const useEdgeExtend = (videoRef, canvasRef, active = true, mode = 'extend') => {
           sctx.drawImage(edge, 0, 0, soft.width, soft.height);
           const sw = soft.width;
           const sh = soft.height;
+          // only the very edge counts: nothing further in may tint the bands
+          sctx.drawImage(edge, 0, 0, ew, 1, 0, 0, sw, 2);
+          sctx.drawImage(edge, 0, eh - 1, ew, 1, 0, sh - 2, sw, 2);
+          sctx.drawImage(edge, 0, 0, 1, eh, 0, 0, 3, sh);
+          sctx.drawImage(edge, ew - 1, 0, 1, eh, sw - 3, 0, 3, sh);
           const band = (src, sx, sy, sW, sH, dx, dy, dw, dh, gx0, gy0, gx1, gy1) => {
             ctx.drawImage(edge, ...src, dx, dy, dw, dh);
             // the soft edge, faded in from the film outward through a mask
@@ -131,7 +180,7 @@ const useEdgeExtend = (videoRef, canvasRef, active = true, mode = 'extend') => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', fit);
     };
-  }, [videoRef, canvasRef, active, mode]);
+  }, [videoRef, canvasRef, active, mode, across, down]);
 };
 
 export default useEdgeExtend;

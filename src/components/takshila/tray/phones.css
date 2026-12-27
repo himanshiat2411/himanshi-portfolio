@@ -1,0 +1,183 @@
+.tak-every {
+  display: grid;
+  grid-template-columns: 326px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  gap: 0 52px;
+}
+
+.tak-every > [role='tabpanel'] {
+  grid-row: 1 / 4;
+  touch-action: pan-y;
+}
+
+.tak-every .tak-phone > div {
+  background-repeat: no-repeat;
+}
+
+.tak-every-name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  align-content: flex-start;
+  min-height: 65px;
+  color: var(--tak-soft);
+}
+
+.tak .tak-every-name b {
+  flex-basis: 100%;
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.tak-every-name span + span {
+  color: var(--tak-ruby);
+}
+
+.tak-every > ul {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 6px 5px;
+  margin-top: 16px;
+  cursor: pointer;
+}
+
+.tak-every li {
+  position: relative;
+  aspect-ratio: 80 / 173;
+  border-radius: 4px;
+  background-image: var(--sheet);
+  background-size: var(--size);
+  box-shadow: 0 0 0 1px rgba(26, 17, 19, 0.08);
+  transition: opacity 0.15s var(--tak-ease);
+}
+
+.tak-every li[data-off] {
+  opacity: 0.2;
+}
+
+.tak-every li[aria-selected='true'] {
+  z-index: 1;
+  outline: 3px solid var(--tak-ruby);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .tak-every li:hover {
+    z-index: 2;
+    scale: 1.5;
+    box-shadow: 0 6px 16px -4px rgba(26, 17, 19, 0.5);
+  }
+}
+
+/* Each one starts as a tick, and opens into its screen. */
+@media (prefers-reduced-motion: no-preference) {
+  .tak-every li {
+    transition:
+      opacity 0.15s var(--tak-ease),
+      scale 0.15s var(--tak-ease),
+      clip-path 0.6s calc(200ms + var(--late) * 14ms) var(--tak-ease);
+  }
+
+  .tak-part:not([data-seen]) .tak-every li {
+    clip-path: inset(0 46%);
+  }
+}
+
+.tak-every .tak-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-top: 12px;
+}
+
+.tak-every [role='tab'] {
+  padding: 4px 0;
+  color: var(--tak-soft);
+  font-size: 17px;
+  line-height: 1.3;
+  transition: color 0.15s var(--tak-ease);
+}
+
+.tak-every [role='tab']:hover {
+  color: var(--tak-ink);
+}
+
+.tak-every [role='tab'][aria-selected='true'] {
+  color: var(--tak-ruby);
+}
+
+@container (min-width: 1160px) {
+  .tak-every {
+    grid-template-columns: 372px minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 960px) {
+  .tak-every {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .tak-every > * {
+    order: 3;
+  }
+
+  .tak-every > [role='tabpanel'] {
+    grid-row: auto;
+    width: min(72cqw, 300px);
+    margin: 0 auto;
+    order: 0;
+  }
+
+  .tak-every-name {
+    justify-content: center;
+    margin-top: 24px;
+    order: 1;
+    text-align: center;
+  }
+
+  /* One strip, pulled along under the phone. */
+  .tak-every > ul {
+    grid-auto-columns: 44px;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    gap: 6px;
+    margin: 12px calc(50% - 50vw) 0;
+    padding: 8px calc(50vw - 22px);
+    overflow-x: auto;
+    order: 2;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+
+  .tak-every > ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tak-every li {
+    clip-path: none !important;
+    scroll-snap-align: center;
+  }
+
+  .tak-every .tak-tabs {
+    flex-wrap: nowrap;
+    gap: 20px;
+    margin: 8px calc(50% - 50vw) 0;
+    padding: 0 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tak-every .tak-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tak-every [role='tab'] {
+    flex: none;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

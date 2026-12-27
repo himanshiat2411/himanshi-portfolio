@@ -1,0 +1,871 @@
+/* ---------- The ten ---------- */
+.tak-field > div {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  padding: 24px 0 28px;
+  border-top: 1px solid var(--tak-line);
+}
+
+.tak-field dt {
+  padding-top: 4px;
+  line-height: 1.3;
+}
+
+.tak-field dt b {
+  display: block;
+}
+
+.tak-field dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 36px;
+  color: var(--tak-ink);
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+@media (hover: hover) {
+  .tak-field dd span {
+    transition: color 0.15s var(--tak-ease);
+  }
+
+  .tak-field:hover > div:not(:hover) dd span {
+    color: #b5abaf;
+  }
+}
+
+/* ---------- How close they come ---------- */
+.tak-threats {
+  --step: 16%;
+  --start: 14%;
+}
+
+.tak-flags {
+  height: 312px;
+}
+
+.tak-flags > button {
+  position: static;
+}
+
+.tak-flags > button > span {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--start) + var(--gap) * var(--step));
+  height: calc(var(--row) * 52px);
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--tak-pale);
+  color: var(--tak-soft);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition:
+    border-color 0.15s var(--tak-ease),
+    color 0.15s var(--tak-ease);
+}
+
+/* Two at the same distance stand next to each other. */
+.tak-flags > button:nth-child(4) > span {
+  margin-left: 14px;
+}
+
+.tak-flags > button[aria-selected='true'] > span {
+  border-color: var(--tak-ruby);
+  color: var(--tak-ink);
+}
+
+.tak .tak-flags > button:focus-visible {
+  outline: none;
+}
+
+.tak-flags > button:focus-visible > span {
+  outline: 2px solid var(--tak-ruby);
+  outline-offset: 4px;
+}
+
+.tak-threats > p {
+  position: relative;
+  height: 24px;
+  border-top: 2px solid var(--tak-pale);
+}
+
+.tak-threats .tak-logo {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  margin: 0;
+}
+
+/* How far it is from Takshila to the one picked. */
+.tak-threats-line {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--tak-ruby);
+  transform: scaleX(calc((var(--start) + var(--gap) * var(--step)) / 100%));
+  transform-origin: left;
+}
+
+.tak-threats-note {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 64px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+.tak-threats-note p:first-child {
+  max-width: 620px;
+  min-height: 2.4em;
+  color: var(--tak-ink);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.tak-threats-note p:last-child {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: var(--tak-soft);
+}
+
+/* ---------- Eight lenses ---------- */
+.tak-string {
+  position: relative;
+  display: flex;
+  height: 492px;
+}
+
+/* The string they hang on. */
+.tak-string::before {
+  content: '';
+  position: absolute;
+  top: 192px;
+  right: 0;
+  left: 0;
+  border-top: 1px solid var(--tak-ink);
+}
+
+.tak-string li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.tak-string li[data-on] {
+  flex: 0 0 416px;
+}
+
+.tak-string button {
+  position: absolute;
+  top: 160px;
+  left: 50%;
+  width: 92px;
+  translate: -50% 0;
+  text-align: center;
+}
+
+.tak-string button > i {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border: 1px solid var(--tak-ink);
+  border-radius: 50%;
+  background: #ffffff;
+  transition:
+    background-color 0.15s var(--tak-ease),
+    scale 0.15s var(--tak-ease);
+}
+
+.tak-string button:hover > i {
+  background: var(--tak-blush);
+}
+
+.tak-string button:active > i {
+  scale: 0.96;
+}
+
+.tak-string button > span {
+  display: block;
+  color: var(--tak-text);
+  font-size: 17px;
+  line-height: 1.15;
+}
+
+.tak-string li[data-on] > button {
+  top: 44px;
+  z-index: 1;
+  width: 220px;
+  color: #ffffff;
+}
+
+.tak-string li[data-on] > button > i {
+  display: none;
+}
+
+.tak-string li[data-on] > button > span {
+  color: #ffffff;
+}
+
+.tak .tak-string li[data-on] > button:focus-visible {
+  outline-color: #ffffff;
+}
+
+.tak-string li > div {
+  position: absolute;
+  inset: 0;
+}
+
+.tak-string li > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  width: 384px;
+  height: 384px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--tak-ruby);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.tak-string strong {
+  color: #ffffff;
+  font-size: 128px;
+  font-weight: 200;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+}
+
+.tak-string strong[data-long] {
+  font-size: 72px;
+}
+
+.tak-string strong small {
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.tak-string .tak-ticks i,
+.tak-part:not([data-seen]) .tak-string .tak-ticks i {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.tak-string .tak-ticks i[data-lit] {
+  background: #ffffff;
+}
+
+.tak-string div p {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: 260px;
+  text-wrap: balance;
+}
+
+.tak-string svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.tak-string li > div > p {
+  display: block;
+  max-width: 384px;
+  margin: 20px auto 0;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-string li {
+    transition: flex-basis 0.45s var(--tak-ease);
+  }
+
+  .tak-string li > div > div {
+    animation: tak-stone 0.45s var(--tak-ease);
+  }
+
+  @keyframes tak-stone {
+    from {
+      opacity: 0;
+      scale: 0.7;
+    }
+  }
+}
+
+/* ---------- The sheets ---------- */
+.tak-sheets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.tak-sheets .tak-view {
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--tak-line);
+  aspect-ratio: 4 / 3.4;
+}
+
+.tak-sheets p {
+  margin-top: 14px;
+  line-height: 1.3;
+}
+
+.tak-sheets b {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .tak-sheets .tak-look {
+    transition: translate 0.25s var(--tak-ease);
+  }
+
+  .tak-sheets .tak-look:hover {
+    translate: 0 -4px;
+  }
+}
+
+/* ---------- Who has what ---------- */
+.tak-matrix table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.tak-matrix :is(th, td) {
+  padding: 0;
+  font-weight: 400;
+}
+
+.tak-matrix thead td:first-child {
+  width: 332px;
+}
+
+.tak-matrix thead td:last-child {
+  width: 136px;
+}
+
+.tak-matrix thead span {
+  display: inline-block;
+  height: 128px;
+  margin-bottom: 4px;
+  color: var(--tak-text);
+  line-height: 1;
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+.tak-matrix tbody :is(th, td) {
+  height: 60px;
+  border-top: 1px solid var(--tak-line);
+}
+
+.tak-matrix tbody th {
+  color: var(--tak-ink);
+  line-height: 1.2;
+  text-align: left;
+}
+
+.tak-matrix tbody td {
+  text-align: center;
+}
+
+.tak-matrix tbody td:last-child {
+  color: var(--tak-ruby);
+  text-align: right;
+}
+
+.tak-matrix [data-mark] {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--tak-pale);
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.tak-matrix [data-mark='Y'] {
+  border-color: var(--tak-ink);
+  background: var(--tak-ink);
+}
+
+.tak-matrix [data-mark='P'] {
+  border-color: var(--tak-ink);
+  background: linear-gradient(90deg, var(--tak-ink) 50%, transparent 50%);
+}
+
+.tak-matrix table:not([data-all]) tr:not([data-gap]):has(th[scope='row']) {
+  display: none;
+}
+
+.tak-matrix > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.tak-matrix ul {
+  display: flex;
+  gap: 24px;
+}
+
+.tak-matrix li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.tak-matrix li [data-mark] {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Six feelings ---------- */
+.tak-levels {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tak-levels li {
+  display: grid;
+  align-content: start;
+  line-height: 1.25;
+}
+
+.tak-levels strong {
+  margin: 0 0 20px -3px;
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+}
+
+/* Fifty lines are the full five. */
+.tak-levels i {
+  --lines: 0 2px, transparent 2px 6px;
+
+  position: relative;
+  height: 300px;
+  margin-bottom: 18px;
+  background: repeating-linear-gradient(0deg, var(--tak-line) var(--lines));
+}
+
+.tak-levels i::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--value) * 20%);
+  background: repeating-linear-gradient(0deg, var(--tak-ink) var(--lines));
+}
+
+.tak-levels [data-on] i::after {
+  background: repeating-linear-gradient(0deg, var(--tak-ruby) var(--lines));
+}
+
+.tak-levels [data-on] :is(strong, b, span) {
+  color: var(--tak-ruby);
+}
+
+.tak-levels-scale {
+  margin-top: 28px;
+  color: var(--tak-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-levels i::after {
+    transition: clip-path 0.9s var(--tak-ease);
+    transition-delay: calc(var(--i) * 70ms);
+  }
+
+  .tak-part:not([data-seen]) .tak-levels i::after {
+    clip-path: inset(100% 0 0);
+  }
+}
+
+/* ---------- What to build ---------- */
+.tak-build {
+  position: relative;
+  padding: 0 0 44px 44px;
+}
+
+.tak-build ul {
+  display: grid;
+  grid-template-rows: var(--rows);
+  grid-template-columns: var(--cols);
+  gap: 8px;
+  height: 540px;
+}
+
+.tak-build li {
+  min-width: 0;
+  min-height: 0;
+}
+
+.tak-build button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--tak-tray);
+}
+
+.tak-build b {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.tak-build button > span {
+  position: absolute;
+  bottom: 24px;
+  left: 28px;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  color: var(--tak-text);
+  line-height: 1.3;
+  transform-origin: left bottom;
+}
+
+.tak-build [aria-pressed='true'] > span {
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+}
+
+.tak-build [data-lead] {
+  background: var(--tak-ruby);
+}
+
+.tak-build [data-lead] :is(b, span) {
+  color: #ffffff;
+}
+
+/* Each axis runs along its side, with an arrow at the far end. */
+.tak-build > p {
+  position: absolute;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  line-height: 24px;
+}
+
+.tak-build > p::after {
+  content: '';
+  flex: 1;
+  height: 11px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='11' fill='none' stroke='%231a1113' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1l5 4.5-5 4.5'/%3E%3C/svg%3E")
+      right no-repeat,
+    linear-gradient(var(--tak-ink), var(--tak-ink)) center / calc(100% - 2px) 1px no-repeat;
+}
+
+.tak-build > p:first-child {
+  bottom: 44px;
+  left: 0;
+  width: 540px;
+  transform: rotate(-90deg) translateY(100%);
+  transform-origin: left bottom;
+}
+
+.tak-build > p:last-child {
+  right: 0;
+  bottom: 0;
+  left: 44px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tak-build ul {
+    transition:
+      grid-template-columns 0.5s var(--tak-ease),
+      grid-template-rows 0.5s var(--tak-ease);
+  }
+}
+
+/* ---------- Smaller windows ---------- */
+@container (max-width: 1024px) {
+  .tak-threats {
+    --start: 7%;
+  }
+
+  /* The logo goes under the line. */
+  .tak-threats > p {
+    height: 44px;
+  }
+
+  .tak-threats .tak-logo {
+    top: 14px;
+    bottom: auto;
+    width: 94px;
+    height: 17px;
+  }
+
+  /* The string hangs down, and the lens that is picked opens under its name. */
+  .tak-string {
+    display: block;
+    height: auto;
+  }
+
+  .tak-string::before {
+    top: 30px;
+    right: auto;
+    bottom: 30px;
+    left: 22px;
+    border-top: 0;
+    border-left: 1px solid var(--tak-ink);
+  }
+
+  .tak-string button,
+  .tak-string li[data-on] > button {
+    position: relative;
+    top: 0;
+    left: 0;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+    min-height: 60px;
+    translate: none;
+    text-align: left;
+  }
+
+  .tak-string button > i,
+  .tak-string li[data-on] > button > i {
+    display: block;
+    flex: none;
+    width: 45px;
+    height: 45px;
+    margin: 0;
+  }
+
+  .tak-string li[data-on] > button > i {
+    border-color: var(--tak-ruby);
+    background: var(--tak-ruby);
+  }
+
+  .tak-string button > span,
+  .tak-string li[data-on] > button > span {
+    color: var(--tak-ink);
+    font-size: 22px;
+  }
+
+  .tak-string li > div {
+    position: static;
+    padding: 4px 0 20px 61px;
+  }
+
+  .tak-string li > div > div {
+    align-items: flex-start;
+    width: auto;
+    height: auto;
+    padding: 28px 24px;
+    border-radius: 20px;
+    text-align: left;
+  }
+
+  .tak-string li > div > p {
+    max-width: none;
+    margin-top: 12px;
+    text-align: left;
+  }
+}
+
+@container (max-width: 960px) {
+  .tak-field > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .tak-matrix thead td:first-child {
+    width: 220px;
+  }
+
+  .tak-matrix thead td:last-child {
+    width: 104px;
+  }
+
+  .tak-levels i {
+    height: 220px;
+  }
+}
+
+@container (max-width: 760px) {
+  .tak-field dd {
+    gap: 2px 20px;
+    font-size: 34px;
+  }
+
+  .tak-threats {
+    --step: 10%;
+    --start: 7%;
+  }
+
+  .tak-flags {
+    height: 276px;
+  }
+
+  .tak-flags > button > span {
+    height: calc(var(--row) * 46px);
+    padding-left: 10px;
+    font-size: 22px;
+  }
+
+  .tak-threats .tak-logo {
+    width: 89px;
+    height: 16px;
+  }
+
+  .tak-threats-note {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tak-threats-note p:first-child {
+    min-height: 4.8em;
+    font-size: 22px;
+  }
+
+  .tak-sheets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+
+  .tak-matrix thead td:first-child {
+    width: 118px;
+  }
+
+  .tak-matrix :is(thead, tbody) td:last-child {
+    display: none;
+  }
+
+  .tak-matrix {
+    font-size: 17px;
+  }
+
+  .tak-matrix thead span {
+    height: 116px;
+  }
+
+  .tak-matrix [data-mark] {
+    width: 15px;
+    height: 15px;
+  }
+
+  .tak-matrix tr[data-gap] th {
+    color: var(--tak-ruby);
+  }
+
+  .tak-matrix ul {
+    gap: 16px;
+  }
+
+  .tak-levels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 12px;
+  }
+
+  .tak-levels strong {
+    margin-bottom: 16px;
+    font-size: 42px;
+  }
+
+  .tak-levels i {
+    height: 150px;
+    margin-bottom: 12px;
+  }
+
+  .tak-levels li {
+    font-size: 17px;
+  }
+
+  .tak-build {
+    padding: 0 0 36px 32px;
+  }
+
+  .tak-build ul {
+    height: 480px;
+    grid-template-columns: var(--cols);
+  }
+
+  .tak-build button {
+    border-radius: 16px;
+  }
+
+  .tak-build b {
+    top: 16px;
+    left: 16px;
+    font-size: 22px;
+  }
+
+  .tak-build button > span,
+  .tak-build [aria-pressed='true'] > span {
+    right: 12px;
+    bottom: 16px;
+    left: 16px;
+    width: auto;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+
+  .tak-build [aria-pressed='false'] > span {
+    display: none;
+  }
+
+  .tak-build > p {
+    font-size: 17px;
+  }
+
+  .tak-build > p:first-child {
+    bottom: 36px;
+    width: 480px;
+  }
+
+  .tak-build > p:last-child {
+    left: 32px;
+  }
+}
+
+/* The smallest phones. */
+@container (max-width: 300px) {
+  .tak-threats {
+    --step: 8%;
+  }
+
+  .tak-flags > button > span {
+    font-size: 19px;
+  }
+}

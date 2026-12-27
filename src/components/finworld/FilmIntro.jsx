@@ -13,7 +13,9 @@ import './FilmIntro.css';
 // (the tall cut on portrait screens like phones), then lifts away to reveal the page. Browsers only allow sound after a click, which arriving
 // from the Selected work tile is; if sound is still blocked the film plays muted with a
 // "Sound on" button. Clicking anywhere (or Skip intro) ends it early.
-const FilmIntro = ({ film = finworldFilm, portrait = finworldPortrait, background, coverUntil = 0, flatBands = false }) => {
+// safe: for a wide film with more of its scene around it than has to be seen, the share of it, across and
+// down, that has to be in view. The rest fills windows of other shapes.
+const FilmIntro = ({ film = finworldFilm, portrait = finworldPortrait, background, coverUntil = 0, flatBands = false, fades = false, safe }) => {
   const videoRef = useRef(null);
   const [done, setDone] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -22,10 +24,12 @@ const FilmIntro = ({ film = finworldFilm, portrait = finworldPortrait, backgroun
   // full-bleed opener; after that the whole frame is shown.
   const [cover, setCover] = useState(coverUntil > 0);
   const bandsRef = useRef(null);
+  const [tall] = useState(() => window.matchMedia('(orientation: portrait)').matches);
+  const fit = tall ? undefined : safe;
   // flatBands: each band takes the colour of the film's edge beside it, point by point (for films
   // on plain backgrounds), instead of extending the edges with a fade
-  useEdgeExtend(videoRef, bandsRef, !done, flatBands ? 'flat' : 'extend');
-  const [src] = useState(() => (window.matchMedia('(orientation: portrait)').matches ? portrait : film));
+  // fades: the film fades out at its edges into its background
+  useEdgeExtend(videoRef, bandsRef, !done, fades ? 'fade' : flatBands ? 'flat' : 'extend', fit);
 
   // Lift away (no transition, so no transitionend, with reduced motion: just close).
   const finish = () =>
@@ -82,8 +86,9 @@ const FilmIntro = ({ film = finworldFilm, portrait = finworldPortrait, backgroun
       <canvas ref={bandsRef} className="film-bands" aria-hidden="true" />
       <video
         ref={videoRef}
-        src={src}
-        className={cover ? 'is-cover' : undefined}
+        src={tall ? portrait : film}
+        className={cover ? 'is-cover' : fit ? 'is-safe' : undefined}
+        style={fit && { '--across': fit[0], '--down': fit[1] }}
         onTimeUpdate={e => cover && e.currentTarget.currentTime >= coverUntil && setCover(false)}
         playsInline
         preload="auto"

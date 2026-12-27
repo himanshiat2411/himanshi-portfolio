@@ -6,15 +6,17 @@ const files = import.meta.glob(
     '../../assets/{takshila,finworld,earnings-desk,grub-n-grab,sylus}/**/*.webp',
     // The slides of the first versions of these case studies.
     '!../../assets/{finworld,grub-n-grab}/[0-9]*.webp',
-    '!../../assets/finworld/intro/**'
+    '!../../assets/finworld/intro/**',
+    // The phone screens have their own list, see src/components/takshila/tray/base.jsx.
+    '!../../assets/takshila/phone/**'
   ],
   { eager: true, import: 'default' }
 );
 
 const SIZES = {
   'takshila': {
-    'thumb-device': [1624, 1120],
     'thumb-cards': [1624, 1120],
+    'thumb-device': [1624, 1120],
     'before-community': [1440, 666],
     'before-edit': [1440, 666],
     'before-orders': [1440, 666],
@@ -37,7 +39,7 @@ const SIZES = {
     'studio/price': [1440, 900],
     'bag': [1440, 900],
     'checkout-old': [605, 869],
-    'home-christmas': [513, 342],
+    'home-christmas': [1440, 960],
     'christmas-ring': [840, 542],
     'iterations/home-4': [1440, 960],
     'festive-ring': [840, 610],
@@ -84,8 +86,19 @@ const SIZES = {
     'outcome-orders': [900, 675],
     'outcome-shop': [900, 675],
     'outcome-team': [900, 675],
+    'photo/bench': [960, 540],
+    'photo/earrings-1': [736, 737],
+    'photo/earrings-2': [736, 1104],
+    'photo/earrings-3': [736, 1307],
+    'photo/hand': [897, 1600],
+    'photo/necklace': [1000, 1333],
+    'photo/ring': [1672, 941],
+    'photo/stones': [960, 540],
     'product-page-new': [1440, 3375],
     'product-page-old': [1440, 3503],
+    'prompter-expert': [620, 402],
+    'prompter-none': [620, 502],
+    'prompter-stuck': [620, 486],
     'prompt-expert': [620, 530],
     'prompt-none': [620, 530],
     'prompt-stuck': [620, 530],
@@ -117,8 +130,6 @@ const SIZES = {
     'user-designer': [880, 820]
   },
   'finworld': {
-    'thumb-back': [1624, 1120],
-    'thumb-device': [1624, 1120],
     'iterations/dashboard-1': [1440, 1024],
     'iterations/dashboard-2': [1440, 1024],
     'iterations/dashboard-3': [1440, 1024],
@@ -131,6 +142,8 @@ const SIZES = {
     'kit/status-legend': [528, 42],
     'kit/stepper': [840, 66],
     'live': [1800, 1000],
+    'thumb-back': [1624, 1120],
+    'thumb-device': [1624, 1120],
     'screens/dashboard': [1800, 1280],
     'screens/home': [1800, 1280],
     'screens/map': [1800, 1280],
