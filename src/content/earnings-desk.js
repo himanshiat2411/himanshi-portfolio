@@ -219,13 +219,15 @@ export const RESEARCH = {
   slide: 'Checked by',
   first: { name: 'Tools analysts use', heading: 'One idea to borrow from each, and one gap in each' },
   tools: {
-    has: 'Borrowed',
+    has: 'The original',
+    used: 'How I used it',
     lacks: 'Not there, so I added it',
+    source: 'A still from a public video of the tool',
     items: [
-      { id: 'bloomberg', name: 'Bloomberg', has: 'Result, forecast and surprise side by side', lacks: 'An owner for each company' },
-      { id: 'alphasense', name: 'AlphaSense', has: 'Watchlists, and a desk made of cards', lacks: 'A mark for what was checked' },
-      { id: 'daloopa', name: 'Daloopa', has: 'Every number links to its document', lacks: 'Who verified the number' },
-      { id: 'hebbia', name: 'Hebbia', has: 'AI agents that prepare the work', lacks: 'A person checking the agents' }
+      { id: 'bloomberg', name: 'Bloomberg', has: 'Result, forecast and surprise side by side', used: 'Revenue, forecast and surprise on one row', lacks: 'An owner for each company' },
+      { id: 'alphasense', name: 'AlphaSense', has: 'Watchlists, and a desk made of cards', used: 'My companies and what to check, as cards', lacks: 'A mark for what was checked' },
+      { id: 'daloopa', name: 'Daloopa', has: 'Every number links to its document', used: 'Each number opens the table it came from', lacks: 'Who verified the number' },
+      { id: 'hebbia', name: 'Hebbia', has: 'AI agents that prepare the work', used: 'Agents pull the numbers and compare them with forecasts', lacks: 'A person checking the agents' }
     ]
   },
   mistakes: {

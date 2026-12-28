@@ -495,14 +495,13 @@ export const TESTING = {
 // What I would track once the app is live. Nothing here was measured.
 export const METRICS = {
   heading: 'Five numbers I’d track first once it’s live',
-  hint: 'Nothing is measured yet, so the tags are blank. Turn one over to see what it would answer',
-  ways: { up: 'Should go up', down: 'Should go down' },
+  hint: 'The app isn’t live yet, so nothing is measured',
   items: [
-    { way: 'up', name: 'Verification completion', text: 'The step most likely to make people quit' },
-    { way: 'up', name: 'Self-fixed errors', text: 'Do the six errors help?' },
-    { way: 'down', name: 'Time to first listing', text: 'Is one form enough?' },
-    { way: 'up', name: 'Listings that end in a deal', text: 'Within 14 days' },
-    { way: 'down', name: 'Reports per 100 deals', text: 'Is every profile a real student?' }
+    { name: 'Verification completion', text: 'The step most likely to make people quit' },
+    { name: 'Self-fixed errors', text: 'Do the six errors help?' },
+    { name: 'Time to first listing', text: 'Is one form enough?' },
+    { name: 'Listings that end in a deal', text: 'Within 14 days' },
+    { name: 'Reports per 100 deals', text: 'Is every profile a real student?' }
   ],
   more: {
     label: 'What each number is, and why it matters',

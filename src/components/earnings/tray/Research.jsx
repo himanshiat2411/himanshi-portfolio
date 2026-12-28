@@ -1,11 +1,26 @@
 import { useState } from 'react';
 
 import { RESEARCH } from '../../../content/earnings-desk';
-import { flag, Look, Panel, Part, Tabs, Ticks } from './base';
+import { ringed } from '../../case/images';
+import { flag, Look, Panel, Part, Tabs, Ticks, usePic } from './base';
 
 const { tools, mistakes, findings, question } = RESEARCH;
 
 /* ---------- Four tools ---------- */
+
+// The part of each original that I borrowed, [x, y, width, height] in the picture's own pixels.
+const MARKS = {
+  bloomberg: [[806, 138, 250, 250]],
+  alphasense: [
+    [47, 82, 194, 630],
+    [252, 140, 1020, 362]
+  ],
+  daloopa: [
+    [6, 308, 166, 42],
+    [856, 352, 50, 24]
+  ],
+  hebbia: [[62, 414, 286, 140]]
+};
 
 // Where each idea ended up in my app, and where each gap was filled.
 const VIEWS = {
@@ -14,7 +29,7 @@ const VIEWS = {
     { name: 'board', box: [1455, 366, 505, 269] }
   ],
   alphasense: [
-    { name: 'desk', box: [376, 398, 1600, 852] },
+    { name: 'desk', box: [384, 462, 920, 490] },
     { name: 'verified', box: [700, 546, 580, 309] }
   ],
   daloopa: [
@@ -30,13 +45,26 @@ const VIEWS = {
 const Tools = () => {
   const [at, setAt] = useState(0);
   const tool = tools.items[at];
+  const { width, height } = usePic()(`tools/${tool.id}`);
   return (
     <Part data={RESEARCH.first}>
       <Tabs id="tools" label={RESEARCH.first.name} items={tools.items} at={at} onPick={setAt} hovers className="desk-tools">
         {t => t.name}
       </Tabs>
-      <Panel id="tools" at={at} className="desk-pair" key={tool.id}>
-        {['has', 'lacks'].map((side, i) => (
+      <Panel id="tools" at={at} className="desk-took" key={tool.id}>
+        <figure>
+          <Look name={`tools/${tool.id}`} alt={`${tool.name}: ${tool.has}`}>
+            {MARKS[tool.id].map(m => (
+              <i key={m.join()} style={ringed(m, [0, 0, width, height])} />
+            ))}
+          </Look>
+          <figcaption>
+            <small>{tools.has}</small>
+            <strong>{tool.has}</strong>
+            <small>{tools.source}</small>
+          </figcaption>
+        </figure>
+        {['used', 'lacks'].map((side, i) => (
           <figure key={side}>
             <Look {...VIEWS[tool.id][i]} alt={tool[side]} />
             <figcaption>
