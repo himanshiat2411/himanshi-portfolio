@@ -60,7 +60,7 @@ const FEED = [
   [498, 1325, 440, 478]
 ];
 
-// Say what you have, and see who wants it.
+// Say what you have, and see who wants it. Pointing at a thing, or tapping it, picks it too.
 const Match = () => {
   const [at, setAt] = useState(0);
   const item = match.items[at];
@@ -74,7 +74,7 @@ const Match = () => {
         <Panel id="match" at={at}>
           <ul>
             {match.items.map((m, i) => (
-              <li key={m.id} data-on={flag(i === at)}>
+              <li key={m.id} data-on={flag(i === at)} onPointerEnter={e => e.pointerType === 'mouse' && setAt(i)} onClick={() => setAt(i)}>
                 <View name="screens/swaps" box={FEED[i]} />
               </li>
             ))}

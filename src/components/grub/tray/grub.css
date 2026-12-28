@@ -1452,7 +1452,8 @@
 
   .grub-match li {
     opacity: 0.34;
-    transition: opacity 0.25s var(--tr-ease);
+    cursor: pointer;
+    transition: opacity 0.2s var(--tr-ease);
   }
 
   .grub-match li[data-on] {
@@ -1467,6 +1468,17 @@
 
   .grub-match li[data-on] .tr-view {
     box-shadow: 0 0 0 3px var(--tr-main);
+  }
+
+  /* The card lifts inside its place, so the pointer never falls off its edge. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .grub-match .tr-view {
+      transition: translate 0.25s var(--tr-ease);
+    }
+
+    .grub-match li:hover .tr-view {
+      translate: 0 -4px;
+    }
   }
 
   .grub-match [role='tabpanel'] > p {
