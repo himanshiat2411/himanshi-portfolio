@@ -30,16 +30,16 @@
   touch-action: pan-y;
 }
 
-.tak-loupe .tak-view {
+.tak-loupe .tr-view {
   position: absolute;
   top: 7.2cqw;
   left: 0;
   width: 77cqw;
   border-radius: 1.4cqw;
-  box-shadow: 0 0 0 1px var(--tak-line), var(--tak-shade);
+  box-shadow: 0 0 0 1px var(--tr-line), var(--tr-shade);
 }
 
-.tak-loupe .tak-view + .tak-view {
+.tak-loupe .tr-view + .tr-view {
   top: 6.4cqw;
   left: 39cqw;
   width: 61cqw;
@@ -52,7 +52,7 @@
   width: 29cqw;
   aspect-ratio: 1;
   overflow: hidden;
-  border: 3px solid var(--tak-ink);
+  border: 3px solid var(--tr-ink);
   border-radius: 50%;
   background: #ffffff;
   box-shadow: 0 0 0 1px #ffffff inset, 0 24px 40px -16px rgba(26, 17, 19, 0.5);
@@ -76,8 +76,8 @@
   gap: 4px;
   width: 100%;
   padding: 18px 0 16px;
-  border-top: 1px solid var(--tak-line);
-  color: var(--tak-soft);
+  border-top: 1px solid var(--tr-line);
+  color: var(--tr-soft);
 }
 
 .tak-inspect [role='tab']:first-child {
@@ -85,33 +85,33 @@
 }
 
 .tak-inspect [role='tab'] b {
-  color: var(--tak-ink);
+  color: var(--tr-ink);
   font-size: 56px;
   font-weight: 200;
   line-height: 1;
   letter-spacing: -0.045em;
-  transition: color 0.15s var(--tak-ease);
+  transition: color 0.15s var(--tr-ease);
 }
 
 .tak-inspect :is([aria-selected='true'], [role='tab']:hover) b {
-  color: var(--tak-ruby);
+  color: var(--tr-main);
 }
 
 .tak-inspect [role='tab'] span {
-  color: var(--tak-ink);
+  color: var(--tr-ink);
   line-height: 1.3;
 }
 
 .tak-inspect small {
-  color: var(--tak-soft);
+  color: var(--tr-soft);
   font-size: 17px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .tak-loupe:not([data-held]) {
     transition:
-      --loupe-x 0.8s var(--tak-ease),
-      --loupe-y 0.8s var(--tak-ease);
+      --loupe-x 0.8s var(--tr-ease),
+      --loupe-y 0.8s var(--tr-ease);
   }
 }
 
@@ -120,7 +120,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .tak-inspect .tak-tabs {
+  .tak-inspect .tr-tabs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 24px;
@@ -167,11 +167,11 @@
   font-weight: 300;
   line-height: 1;
   letter-spacing: -0.03em;
-  transition: color 0.3s var(--tak-ease);
+  transition: color 0.3s var(--tr-ease);
 }
 
 .tak-places:not([data-now]) > div:nth-child(2) h4 {
-  color: var(--tak-faint);
+  color: var(--tr-faint);
 }
 
 .tak-places ul {
@@ -183,8 +183,8 @@
 .tak-places li {
   padding: 11px 18px 10px;
   border-radius: 10px;
-  background: var(--tak-tray);
-  color: var(--tak-ink);
+  background: var(--tr-tray);
+  color: var(--tr-ink);
   font-size: 22px;
   line-height: 1.2;
 }
@@ -192,15 +192,15 @@
 .tak-places li[data-moves] {
   position: relative;
   z-index: 2;
-  background: var(--tak-ruby);
+  background: var(--tr-main);
   color: #ffffff;
 }
 
-.tak-places > div > .tak-view {
+.tak-places > div > .tr-view {
   align-self: start;
   margin-top: 20px;
   filter: grayscale(1);
-  box-shadow: 0 0 0 1px var(--tak-line);
+  box-shadow: 0 0 0 1px var(--tr-line);
 }
 
 /* An empty lot, until the shop is there. */
@@ -214,7 +214,7 @@
   content: '';
   position: absolute;
   inset: 0 132px 0 0;
-  border: 2px dashed var(--tak-pale);
+  border: 2px dashed var(--tr-pale);
   border-radius: 14px;
   opacity: 1;
 }
@@ -226,33 +226,33 @@
   width: 188px;
 }
 
-.tak-places :is(.tak-look, .tak-phone) {
+.tak-places :is(.tr-look, .tak-phone) {
   transition:
-    opacity 0.3s var(--tak-ease),
-    translate 0.7s var(--tak-ease),
+    opacity 0.3s var(--tr-ease),
+    translate 0.7s var(--tr-ease),
     visibility 0.3s;
 }
 
-.tak-places .tak-look .tak-view {
-  box-shadow: 0 0 0 1px var(--tak-line), var(--tak-shade);
+.tak-places .tr-look .tr-view {
+  box-shadow: 0 0 0 1px var(--tr-line), var(--tr-shade);
 }
 
 .tak-places[data-now] .tak-phone {
   transition-delay: 0.08s;
 }
 
-.tak-places:not([data-now]) :is(.tak-look, .tak-phone) {
+.tak-places:not([data-now]) :is(.tr-look, .tak-phone) {
   visibility: hidden;
   opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tak-places:not([data-now]) :is(.tak-look, .tak-phone) {
+  .tak-places:not([data-now]) :is(.tr-look, .tak-phone) {
     translate: 0 48px;
   }
 }
 
-.tak-places .tak-switch {
+.tak-places .tr-switch {
   position: absolute;
   top: 0;
   right: 0;
@@ -265,7 +265,7 @@
     padding-bottom: 72px;
   }
 
-  .tak-places > div:first-child > .tak-view {
+  .tak-places > div:first-child > .tr-view {
     aspect-ratio: 1000 / 300;
   }
 
@@ -282,7 +282,7 @@
     width: 34cqw;
   }
 
-  .tak-places .tak-switch {
+  .tak-places .tr-switch {
     position: static;
     justify-self: start;
     order: -1;
@@ -314,10 +314,10 @@
   grid-column: 2;
 }
 
-.tak-apart > div > .tak-view {
+.tak-apart > div > .tr-view {
   border-radius: 8px;
-  box-shadow: 0 0 0 1px var(--tak-line), var(--tak-shade);
-  transition: opacity 0.2s var(--tak-ease);
+  box-shadow: 0 0 0 1px var(--tr-line), var(--tr-shade);
+  transition: opacity 0.2s var(--tr-ease);
 }
 
 /* The gaps the parts left. */
@@ -325,7 +325,7 @@
   position: absolute;
   border: 1px dashed #a79ca0;
   border-radius: 4px;
-  background: var(--tak-tray);
+  background: var(--tr-tray);
 }
 
 .tak-apart > ul {
@@ -352,27 +352,27 @@
   font-weight: 300;
   line-height: 1.12;
   letter-spacing: -0.02em;
-  transition: color 0.15s var(--tak-ease);
+  transition: color 0.15s var(--tr-ease);
 }
 
 .tak-apart li[data-on] > button > b {
-  color: var(--tak-ruby);
+  color: var(--tr-main);
 }
 
 .tak-apart li > button > span:last-child {
-  color: var(--tak-soft);
+  color: var(--tr-soft);
   font-size: 17px;
   line-height: 1.3;
 }
 
-.tak-apart li > button .tak-view {
+.tak-apart li > button .tr-view {
   border-radius: 10px;
-  box-shadow: 0 0 0 1px var(--tak-line), var(--tak-shade);
+  box-shadow: 0 0 0 1px var(--tr-line), var(--tr-shade);
 }
 
-.tak-apart li > button .tak-view img,
+.tak-apart li > button .tr-view img,
 .tak-apart li > button {
-  transition: opacity 0.2s var(--tak-ease);
+  transition: opacity 0.2s var(--tr-ease);
 }
 
 .tak-apart[data-on] li:not([data-on]) > button {
@@ -394,26 +394,26 @@
 }
 
 .tak-apart li > div > span:first-child {
-  color: var(--tak-soft);
+  color: var(--tr-soft);
 }
 
-.tak-apart li > div .tak-view {
+.tak-apart li > div .tr-view {
   border-radius: 10px;
 }
 
 .tak-apart li > div p {
-  color: var(--tak-ink);
+  color: var(--tr-ink);
   font-size: 22px;
   line-height: 1.28;
 }
 
 .tak-apart li > div p:last-child {
-  color: var(--tak-soft);
+  color: var(--tr-soft);
   font-size: 17px;
   line-height: 1.35;
 }
 
-.tak-apart li > div .tak-view + p {
+.tak-apart li > div .tr-view + p {
   margin-top: 8px;
 }
 
@@ -425,20 +425,20 @@
   justify-content: flex-end;
 }
 
-.tak-apart[data-on] :is(.tak-leads path:not([data-on]), div > .tak-view:has([data-from])) {
+.tak-apart[data-on] :is(.tr-leads path:not([data-on]), div > .tr-view:has([data-from])) {
   opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .tak-apart li > div {
-    animation: tak-in 0.2s var(--tak-ease);
+    animation: tr-in 0.2s var(--tr-ease);
   }
 
-  .tak-apart .tak-leads {
-    transition: opacity 0.4s 0.6s var(--tak-ease);
+  .tak-apart .tr-leads {
+    transition: opacity 0.4s 0.6s var(--tr-ease);
   }
 
-  .tak-part:not([data-seen]) .tak-leads {
+  .tr-part:not([data-seen]) .tr-leads {
     opacity: 0;
   }
 }
@@ -451,7 +451,7 @@
   }
 
   .tak-apart > div:first-child,
-  .tak-apart .tak-leads {
+  .tak-apart .tr-leads {
     display: none;
   }
 
@@ -472,7 +472,7 @@
     height: auto;
     margin-top: 16px;
     padding-top: 16px;
-    border-top: 2px solid var(--tak-ruby);
+    border-top: 2px solid var(--tr-main);
     translate: none;
   }
 }
@@ -488,23 +488,23 @@
   position: relative;
   overflow: hidden;
   border-radius: 14px;
-  box-shadow: 0 0 0 1px var(--tak-line);
+  box-shadow: 0 0 0 1px var(--tr-line);
 }
 
-.tak-scrub .tak-look[hidden] {
+.tak-scrub .tr-look[hidden] {
   display: none;
 }
 
-.tak-scrub .tak-view {
+.tak-scrub .tr-view {
   aspect-ratio: 2 / 1;
   border-radius: 0;
 }
 
-.tak .tak-scrub .tak-look:hover img {
+.tak .tak-scrub .tr-look:hover img {
   scale: none;
 }
 
-.tak-scrub .tak-tabs {
+.tak-scrub .tr-tabs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 20px;
@@ -516,8 +516,8 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 18px 16px 0 0;
-  border-top: 2px solid var(--tak-line);
-  color: var(--tak-soft);
+  border-top: 2px solid var(--tr-line);
+  color: var(--tr-soft);
   font-size: 17px;
   line-height: 1.3;
 }
@@ -527,12 +527,12 @@
   position: absolute;
   inset: -2px 0 auto;
   height: 6px;
-  background: var(--tak-ruby);
+  background: var(--tr-main);
 }
 
 .tak-scrub [role='tab'] b {
   margin-bottom: 4px;
-  color: var(--tak-soft);
+  color: var(--tr-soft);
   font-size: 28px;
   font-weight: 300;
   line-height: 1.1;
@@ -540,17 +540,17 @@
 }
 
 .tak-scrub [role='tab']:is([aria-selected='true'], :hover) b {
-  color: var(--tak-ink);
+  color: var(--tr-ink);
 }
 
 .tak-scrub [role='tab'] i {
   margin-right: 10px;
-  color: var(--tak-ruby);
+  color: var(--tr-main);
   font-style: normal;
 }
 
 .tak-scrub em {
-  color: var(--tak-ruby);
+  color: var(--tr-main);
   font-style: normal;
 }
 
@@ -565,7 +565,7 @@
 }
 
 @container (max-width: 760px) {
-  .tak-scrub .tak-tabs {
+  .tak-scrub .tr-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px 0;
   }
@@ -574,7 +574,7 @@
     font-size: 22px;
   }
 
-  .tak-scrub .tak-view {
+  .tak-scrub .tr-view {
     aspect-ratio: 1440 / 960;
   }
 }
@@ -601,11 +601,11 @@
   gap: var(--gap);
   padding: var(--gap);
   border-radius: 99px;
-  background: var(--tak-tray);
+  background: var(--tr-tray);
 }
 
 .tak-race li[data-after] > span {
-  background: var(--tak-blush);
+  background: var(--tr-wash);
 }
 
 .tak-race i {
@@ -613,7 +613,7 @@
   height: var(--bead);
   border-radius: 50%;
   background: #ffffff;
-  transition: background-color 0.15s var(--tak-ease);
+  transition: background-color 0.15s var(--tr-ease);
 }
 
 .tak-race i[data-in] {
@@ -625,7 +625,7 @@
 }
 
 .tak-race [data-after] i[data-in] {
-  background: var(--tak-ruby);
+  background: var(--tr-main);
 }
 
 .tak-race [data-after] i[data-in][data-maybe] {
@@ -633,7 +633,7 @@
 }
 
 .tak-race p {
-  color: var(--tak-soft);
+  color: var(--tr-soft);
 }
 
 .tak-race p b {
@@ -646,10 +646,10 @@
 }
 
 .tak-race [data-after] b {
-  color: var(--tak-ruby);
+  color: var(--tr-main);
 }
 
-.tak-race .tak-button {
+.tak-race .tr-button {
   margin-top: 28px;
 }
 
@@ -686,9 +686,9 @@
   margin-top: 88px;
 }
 
-.tak-changed .tak-look .tak-view {
+.tak-changed .tr-look .tr-view {
   filter: grayscale(1);
-  box-shadow: 0 0 0 1px var(--tak-line);
+  box-shadow: 0 0 0 1px var(--tr-line);
 }
 
 .tak-changed > i {
@@ -717,24 +717,24 @@
 }
 
 .tak-changed > div:first-child h4 {
-  color: var(--tak-soft);
+  color: var(--tr-soft);
 }
 
 .tak-changed > div > p {
   margin-top: 6px;
-  color: var(--tak-soft);
+  color: var(--tr-soft);
   font-size: 17px;
 }
 
 .tak-changed > div > p + p {
   margin-top: 16px;
-  color: var(--tak-ink);
+  color: var(--tr-ink);
   font-size: 19px;
 }
 
 .tak-changed > div > p + p + p {
   margin-top: 4px;
-  color: var(--tak-soft);
+  color: var(--tr-soft);
 }
 
 @container (max-width: 1000px) {
@@ -759,7 +759,7 @@
     margin-top: 56px;
   }
 
-  .tak-changed .tak-look .tak-view {
+  .tak-changed .tr-look .tr-view {
     aspect-ratio: 605 / 420;
   }
 

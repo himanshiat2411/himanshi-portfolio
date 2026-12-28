@@ -303,7 +303,7 @@ const Race = ({ rows, words }) => {
           </li>
         ))}
       </ul>
-      <button type="button" className="tak-button" onClick={press}>
+      <button type="button" className="tr-button" onClick={press}>
         {!pressed || n >= most ? words.start : n < fewest ? words.next : words.late}
       </button>
     </div>

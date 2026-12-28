@@ -88,7 +88,7 @@ const Ring = () => {
     place();
     let waiting;
     const enter = () => {
-      if (document.querySelector('.fwfilm:not(.is-leaving)')) return;
+      if (document.querySelector(':is(.fwfilm, .video-intro):not(.is-leaving)')) return;
       clearInterval(waiting);
       const start = performance.now();
       const step = now => {
@@ -194,8 +194,8 @@ const Hero = () => {
   const [numbers, counted] = useSeen();
   const [story, told] = useSeen();
   return (
-    <header className="tak-hero">
-      <div className="tak-hero-top">
+    <header className="tr-hero">
+      <div className="tr-hero-top">
         <h1>
           <span className="tak-logo">{HERO.title}</span>
           <span className="cs-unseen">: </span>
@@ -213,20 +213,20 @@ const Hero = () => {
 
       <Ring />
 
-      <div className="tak-hero-words">
+      <div className="tr-hero-words">
         {HERO.summary.map(t => (
           <p key={t}>
             <Rich text={t} />
           </p>
         ))}
         {HERO.actions.map(a => (
-          <JumpLink key={a.to} to={a.to.slice(1)} className="tak-button">
+          <JumpLink key={a.to} to={a.to.slice(1)} className="tr-button">
             {a.label}
           </JumpLink>
         ))}
       </div>
 
-      <ul ref={numbers} className="tak-numbers" data-seen={flag(counted)}>
+      <ul ref={numbers} className="tr-numbers" data-seen={flag(counted)}>
         {HERO.numbers.map((n, i) => {
           const [figure, unit] = n.value.split(' ');
           return (

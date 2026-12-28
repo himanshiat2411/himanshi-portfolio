@@ -39,7 +39,7 @@ export const PROJECTS = [
     role: 'Solo designer',
     when: '48-hour design exercise, 2026',
     did: 'Put the source beside every number the AI reads, so people can check it',
-    minutes: 11,
+    minutes: 10,
     color: '#141414',
     headline: 'Every AI number checked before the market opens'
   },

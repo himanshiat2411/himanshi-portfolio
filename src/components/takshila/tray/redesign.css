@@ -3,7 +3,7 @@
   position: relative;
 }
 
-.tak-screens .tak-switch {
+.tak-screens .tr-switch {
   position: absolute;
   top: -92px;
   right: 0;
@@ -26,25 +26,25 @@
   width: 100%;
   overflow: hidden;
   border-radius: 14px;
-  box-shadow: 0 0 0 1px var(--tak-line);
+  box-shadow: 0 0 0 1px var(--tr-line);
 }
 
-.tak-screens .tak-view {
+.tak-screens .tr-view {
   border-radius: 0;
 }
 
-.tak-screens button > .tak-view:first-child {
+.tak-screens button > .tr-view:first-child {
   filter: grayscale(1);
 }
 
 /* The new screen comes up over the old one. */
-.tak-screens button > .tak-view + .tak-view {
+.tak-screens button > .tr-view + .tr-view {
   position: absolute;
   inset: 0;
   clip-path: inset(100% 0 0 0);
 }
 
-.tak-screens [data-on] button > .tak-view + .tak-view {
+.tak-screens [data-on] button > .tr-view + .tr-view {
   clip-path: inset(0);
 }
 
@@ -59,13 +59,13 @@
 .tak-screens li > p {
   max-width: 19em;
   margin-top: 4px;
-  color: var(--tak-soft);
+  color: var(--tr-soft);
   font-size: 17px;
   line-height: 1.3;
 }
 
 .tak-screens li {
-  transition: opacity 0.3s var(--tak-ease);
+  transition: opacity 0.3s var(--tr-ease);
 }
 
 .tak-screens li[data-only] {
@@ -74,27 +74,27 @@
 
 /* A look under the edge says that there is something to press. */
 @media (hover: hover) {
-  .tak-screens [data-on] button:hover > .tak-view + .tak-view {
+  .tak-screens [data-on] button:hover > .tr-view + .tr-view {
     clip-path: inset(0 0 34% 0);
   }
 
-  .tak-screens li:not([data-on]) button:hover > .tak-view + .tak-view {
+  .tak-screens li:not([data-on]) button:hover > .tr-view + .tr-view {
     clip-path: inset(66% 0 0 0);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tak-screens button > .tak-view + .tak-view {
-    transition: clip-path 0.5s var(--tak-ease);
+  .tak-screens button > .tr-view + .tr-view {
+    transition: clip-path 0.5s var(--tr-ease);
   }
 
-  .tak-screens[data-wave] button > .tak-view + .tak-view {
-    transition: clip-path 0.7s calc(var(--i) * 80ms) var(--tak-ease);
+  .tak-screens[data-wave] button > .tr-view + .tr-view {
+    transition: clip-path 0.7s calc(var(--i) * 80ms) var(--tr-ease);
   }
 }
 
 @container (max-width: 860px) {
-  .tak-screens .tak-switch {
+  .tak-screens .tr-switch {
     position: static;
     margin-bottom: 24px;
   }
@@ -134,7 +134,7 @@
   height: 600px;
   overflow: hidden;
   border-radius: 14px;
-  box-shadow: 0 0 0 1px var(--tak-line);
+  box-shadow: 0 0 0 1px var(--tr-line);
 }
 
 .tak-feed > div:first-child > div {
@@ -142,32 +142,32 @@
   will-change: transform;
 }
 
-.tak-feed .tak-view {
+.tak-feed .tr-view {
   border-radius: 0;
   background: none;
 }
 
-.tak-feed .tak-view > span {
+.tak-feed .tr-view > span {
   position: absolute;
   top: 51%;
   left: 57%;
-  color: var(--tak-ruby);
+  color: var(--tr-main);
   font-size: 22px;
   line-height: 1.2;
   translate: 0 -50%;
 }
 
-.tak-feed .tak-view > :is(.tak-mark, span) {
+.tak-feed .tr-view > :is(.tr-mark, span) {
   opacity: 0;
-  transition: opacity 0.3s var(--tak-ease);
+  transition: opacity 0.3s var(--tr-ease);
 }
 
-.tak-feed [data-end] .tak-view > :is(.tak-mark, span) {
+.tak-feed [data-end] .tr-view > :is(.tr-mark, span) {
   opacity: 1;
 }
 
 .tak-feed > div:last-child p {
-  color: var(--tak-ink);
+  color: var(--tr-ink);
   font-size: 34px;
   font-weight: 300;
   line-height: 1.1;
@@ -176,7 +176,7 @@
 }
 
 .tak-feed > div:last-child p:first-child {
-  color: var(--tak-faint);
+  color: var(--tr-faint);
 }
 
 .tak-feed > div:last-child > i {
@@ -199,7 +199,7 @@
 
 .tak-feed > div:last-child > i ~ p + p + p {
   margin-top: 4px;
-  color: var(--tak-soft);
+  color: var(--tr-soft);
 }
 
 @container (max-width: 860px) {
@@ -216,7 +216,7 @@
     font-size: 28px;
   }
 
-  .tak-feed .tak-view > span {
+  .tak-feed .tr-view > span {
     font-size: 17px;
   }
 }
@@ -227,7 +227,7 @@
   gap: 12px;
   padding: 12px;
   border-radius: 24px;
-  background: var(--tak-tray);
+  background: var(--tr-tray);
 }
 
 .tak-kit > ul:first-child {
@@ -260,7 +260,7 @@
 }
 
 .tak-kit button[data-light] {
-  color: var(--tak-ink);
+  color: var(--tr-ink);
 }
 
 .tak .tak-kit button:focus-visible {
@@ -321,7 +321,7 @@
 
 .tak-kit li > p {
   padding: 8px 4px 4px;
-  color: var(--tak-ink);
+  color: var(--tr-ink);
   font-size: 17px;
   line-height: 1.3;
 }
@@ -356,12 +356,12 @@
 
 .tak-kit > ul:last-child p span {
   display: block;
-  color: var(--tak-soft);
+  color: var(--tr-soft);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .tak-kit > ul:first-child li {
-    transition: flex-grow 0.35s var(--tak-ease);
+    transition: flex-grow 0.35s var(--tr-ease);
   }
 
   .tak-kit > ul:first-child li:hover {
@@ -419,7 +419,7 @@
   width: 100%;
   overflow: visible;
   fill: none;
-  stroke: var(--tak-ink);
+  stroke: var(--tr-ink);
   stroke-width: 2;
 }
 
@@ -427,25 +427,25 @@
   stroke: #a79ca0;
   stroke-linecap: round;
   stroke-dasharray: 0 7;
-  transition: stroke 0.15s var(--tak-ease);
+  transition: stroke 0.15s var(--tr-ease);
 }
 
 .tak-journey path[data-on] {
-  stroke: var(--tak-ruby);
+  stroke: var(--tr-main);
   stroke-dasharray: none;
 }
 
 .tak-journey circle {
   fill: #ffffff;
-  transition: fill 0.15s var(--tak-ease);
+  transition: fill 0.15s var(--tr-ease);
 }
 
 .tak-journey circle[data-on] {
-  fill: var(--tak-ink);
+  fill: var(--tr-ink);
 }
 
 .tak-journey circle[data-bead] {
-  fill: var(--tak-ruby);
+  fill: var(--tr-main);
   stroke: none;
 }
 
@@ -457,16 +457,16 @@
   padding: 8px 14px 7px;
   border-radius: 10px;
   background: #ffffff;
-  color: var(--tak-soft);
+  color: var(--tr-soft);
   line-height: 1.25;
   white-space: nowrap;
   translate: -50% 0;
   transition:
-    background-color 0.15s var(--tak-ease),
-    color 0.15s var(--tak-ease);
+    background-color 0.15s var(--tr-ease),
+    color 0.15s var(--tr-ease);
 }
 
-.tak-journey .tak-tabs {
+.tak-journey .tr-tabs {
   position: static;
 }
 
@@ -481,11 +481,11 @@
 }
 
 .tak-journey [role='tab']:hover {
-  color: var(--tak-ink);
+  color: var(--tr-ink);
 }
 
 .tak-journey [role='tab'][aria-selected='true'] {
-  background: var(--tak-ruby);
+  background: var(--tr-main);
   color: #ffffff;
 }
 
@@ -500,21 +500,21 @@
 }
 
 .tak .tak-journey h4 {
-  color: var(--tak-soft);
+  color: var(--tr-soft);
   font-size: 28px;
   font-weight: 300;
   line-height: 1.12;
   letter-spacing: -0.02em;
-  transition: color 0.15s var(--tak-ease);
+  transition: color 0.15s var(--tr-ease);
 }
 
 .tak .tak-journey li[data-on] h4 {
-  color: var(--tak-ink);
+  color: var(--tr-ink);
 }
 
 .tak-journey li p {
   margin-top: 6px;
-  color: var(--tak-soft);
+  color: var(--tr-soft);
   font-size: 17px;
   line-height: 1.32;
 }
@@ -526,12 +526,12 @@
 
 .tak-journey > div:last-child p {
   max-width: 760px;
-  color: var(--tak-ink);
+  color: var(--tr-ink);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .tak-journey > div:last-child {
-    animation: tak-in 0.3s var(--tak-ease);
+    animation: tr-in 0.3s var(--tr-ease);
   }
 }
 
@@ -551,7 +551,7 @@
     gap: 20px;
     margin: 0;
     padding-left: 28px;
-    border-left: 2px solid var(--tak-pale);
+    border-left: 2px solid var(--tr-pale);
   }
 
   .tak-journey li {
@@ -565,17 +565,17 @@
     left: -36px;
     width: 14px;
     height: 14px;
-    border: 2px solid var(--tak-ink);
+    border: 2px solid var(--tr-ink);
     border-radius: 50%;
     background: #ffffff;
   }
 
   .tak-journey li[data-on]::before {
-    background: var(--tak-ruby);
-    border-color: var(--tak-ruby);
+    background: var(--tr-main);
+    border-color: var(--tr-main);
   }
 
-  .tak-journey .tak-tabs {
+  .tak-journey .tr-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -585,12 +585,12 @@
   .tak-journey [role='tab']:nth-child(n) {
     position: static;
     min-height: 44px;
-    background: var(--tak-tray);
+    background: var(--tr-tray);
     translate: none;
   }
 
   .tak-journey [role='tab'][aria-selected='true'] {
-    background: var(--tak-ruby);
+    background: var(--tr-main);
   }
 
   .tak-journey > div:last-child {
@@ -612,7 +612,7 @@
   align-items: center;
   height: 28px;
   margin-bottom: 12px;
-  color: var(--tak-ink);
+  color: var(--tr-ink);
 }
 
 .tak-handoff svg {
@@ -624,7 +624,7 @@
 }
 
 .tak-order > p svg {
-  color: var(--tak-ruby);
+  color: var(--tr-main);
 }
 
 .tak-order > div {
@@ -677,8 +677,8 @@
   background: #2b1016;
   color: #ffffff;
   transition:
-    background-color 0.3s var(--tak-ease),
-    scale 0.3s var(--tak-ease);
+    background-color 0.3s var(--tr-ease),
+    scale 0.3s var(--tr-ease);
 }
 
 .tak-order li:last-child i {
@@ -721,8 +721,8 @@
   align-items: center;
   width: 100%;
   min-height: 60px;
-  border-bottom: 1px solid var(--tak-line);
-  color: var(--tak-ink);
+  border-bottom: 1px solid var(--tr-line);
+  color: var(--tr-ink);
   font-size: 28px;
   font-weight: 300;
   letter-spacing: -0.02em;
@@ -737,23 +737,23 @@
   border-radius: 50%;
   color: transparent;
   transition:
-    background-color 0.15s var(--tak-ease),
-    border-color 0.15s var(--tak-ease);
+    background-color 0.15s var(--tr-ease),
+    border-color 0.15s var(--tr-ease);
 }
 
 .tak-handoff button:hover i {
-  border-color: var(--tak-ruby);
+  border-color: var(--tr-main);
 }
 
 .tak-handoff button[aria-pressed='true'] i {
-  border-color: var(--tak-ruby);
-  background: var(--tak-ruby);
+  border-color: var(--tr-main);
+  background: var(--tr-main);
   color: #ffffff;
 }
 
 .tak-handoff > div:nth-child(3) p {
   margin-top: 20px;
-  color: var(--tak-soft);
+  color: var(--tr-soft);
   font-size: 17px;
   line-height: 1.32;
 }
@@ -777,8 +777,8 @@
 
 .tak-handoff > div:last-child li {
   padding-top: 16px;
-  border-top: 2px solid var(--tak-ruby);
-  color: var(--tak-ink);
+  border-top: 2px solid var(--tr-main);
+  color: var(--tr-ink);
   font-size: 34px;
   font-weight: 300;
   line-height: 1.1;

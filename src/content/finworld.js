@@ -1,14 +1,34 @@
 // All copy for the Finworld case study (/work/finworld), in page order. Edit text here. The page is put
-// together in src/pages/Finworld.jsx, which also says where the numbered notes sit on the screens.
+// together in src/pages/Finworld.jsx, and every chapter's figures are in src/components/finworld/tray/.
 // What shows on the page is a few words at a time. `more` holds the longer version: it sits in a closed
 // row under the part it belongs to. **Double stars** mark the few words a skimming reader should catch.
+
+// The spreadsheet on the import screens, row by row. The page counts with it.
+export const FILE = {
+  name: 'Financials_Q1_2024.xlsx',
+  columns: ['Date', 'Revenue', 'Cost', 'Profit', 'Margin %', 'Region', 'Category'],
+  rows: [
+    ['01-01-2024', 188449.78, 142912.62, 45537.16, 24.16, 'West', 'SMB'],
+    ['02-01-2024', 297568.74, 206341.29, 91227.45, 30.66, 'East', 'Retail'],
+    ['03-01-2024', 180994.29, 142428.84, 38565.45, 21.31, 'South', 'SMB'],
+    ['04-01-2024', 468663.29, 296432.47, 172230.82, 36.75, 'South', 'SMB'],
+    ['05-01-2024', 219222, 149043.9, 70178.1, 32.01, 'North', 'Retail'],
+    ['06-01-2024', 130533.38, 80339.21, 50194.17, 38.45, 'East', 'SMB'],
+    ['07-01-2024', 268158.54, 161669.74, 106488.8, 39.71, 'North', 'Enterprise'],
+    ['08-01-2024', 264706.74, 196793.12, 67913.62, 25.66, 'South', 'SMB'],
+    ['09-01-2024', 452400.7, 245792.21, 206608.49, 45.67, 'North', 'SMB'],
+    ['10-01-2024', 256098.75, 177610.02, 78488.73, 30.65, 'West', 'Enterprise'],
+    ['11-01-2024', 116205.04, 58762.77, 57442.27, 49.43, 'East', 'Enterprise'],
+    ['12-01-2024', 104886.37, 68362.2, 36524.17, 34.82, 'North', 'Retail']
+  ]
+};
 
 export const HERO = {
   title: 'Finworld',
   headline: 'Turn a spreadsheet into answers, without writing a formula',
   summary: [
     'Finworld is a financial modeling tool for beginners and experts. It turns a spreadsheet into clear charts, **without getting lost in formulas**.',
-    'I designed it alone in a **55-hour design assignment** for a financial platform.'
+    'I designed it alone in a **55-\u2060hour design assignment** for a financial platform.'
   ],
   meta: [
     { label: 'My role', value: 'Solo product designer' },
@@ -19,7 +39,11 @@ export const HERO = {
     { label: 'Try the prototype', to: '#try-it' },
     { label: 'Open the live app', to: 'https://finworld-phi.vercel.app' }
   ],
-  alt: 'An imported spreadsheet in front of the Finworld dashboard, with charts for revenue, net profit and cash',
+  sheet: {
+    alt: 'An imported spreadsheet that turns into the Finworld dashboard, with charts for revenue, net profit and cash',
+    label: 'How much of the spreadsheet is shown as answers',
+    hint: 'Drag the corner'
+  },
   // The whole story, for someone who reads nothing else.
   story: [
     { label: 'The problem', text: 'Financial models are hard to read, share and learn' },
@@ -37,87 +61,49 @@ export const HERO = {
 
 // The bar that follows the reader down the page. Each id is a chapter below.
 export const CHAPTERS = [
-  { id: 'decisions', label: 'Decisions' },
-  { id: 'try-it', label: 'Prototype' },
-  { id: 'problem', label: 'Problem' },
+  { id: 'problem', label: 'The problem' },
   { id: 'one-task', label: 'One task' },
   { id: 'process', label: 'Process' },
   { id: 'design', label: 'Design' },
   { id: 'iterations', label: 'Iterations' },
   { id: 'ui-kit', label: 'UI kit' },
+  { id: 'try-it', label: 'Try it' },
   { id: 'testing', label: 'Testing' },
   { id: 'success-metrics', label: 'Success metrics' },
   { id: 'looking-back', label: 'Looking back' }
 ];
 
-/* ---------- 1. Decisions ---------- */
+/* ---------- 1. Problem ---------- */
 
-// Each links to the part of the design that explains it.
-export const DECISIONS = {
-  heading: 'Three choices that shaped Finworld, and three smaller ones',
-  big: [
-    {
-      id: 'one-dashboard',
-      to: 'dashboard',
-      title: 'One dashboard for beginners and experts',
-      text: 'Otherwise they would need two different tools'
-    },
-    {
-      id: 'answers-first',
-      to: 'dashboard',
-      title: 'Answers first: revenue, profit, cash',
-      text: 'Are we making money, and will the cash last?'
-    },
-    {
-      id: 'ai-beside',
-      to: 'nova',
-      title: 'AI in a panel beside the work',
-      text: 'In a new tab, it loses sight of the numbers'
-    }
-  ],
-  smallerHeading: 'Three smaller ones, all at import',
-  smaller: [
-    { text: 'A Map columns step', to: 'import' },
-    { text: 'Data issues flagged before modeling', to: 'import' },
-    { text: 'Save and continue later on every step', to: 'import' }
-  ]
-};
-
-/* ---------- 2. Prototype ---------- */
-
-export const TRY = {
-  heading: 'Click it, open it or watch it',
-  first: { name: 'Click through it', heading: 'The real screens, the way a user would see them' },
-  title: 'Finworld prototype',
-  live: {
-    name: 'Live app',
-    heading: 'A working first version, which I coded with AI tools',
-    alt: 'The live Finworld app: a dashboard with revenue, margin and profit charts, built from a template',
-    steps: ['Upload a spreadsheet', 'It builds the dashboard', 'Nova guides you along the way'],
-    link: { label: 'Open the live app', to: 'https://finworld-phi.vercel.app' },
-    more: {
-      label: 'What this version is for',
-      text: [
-        'I turned the whole idea into a working app, coding it with AI tools. Upload an Excel or CSV file and it builds the dashboard, and Nova, the AI helper, guides you along the way.',
-        'It is a basic first version, built to test that the ideas work.'
-      ]
-    }
-  },
-  film: {
-    name: 'Walkthrough video',
-    heading: 'I walk you through it in just under 4 minutes',
-    label: 'Narrated walkthrough of Finworld'
-  }
-};
-
-/* ---------- 3. Problem ---------- */
-
-// The three problems behind the project. Each part of the design below names which of these it solves.
 export const PROBLEM = {
   heading: 'Three problems, and two people who need opposite things',
-  first: {
+  wrong: {
     name: 'What goes wrong',
     heading: 'Financial models are hard to read, learn and share',
+    hint: 'Press a cell to look behind it',
+    // front and back: what is in the cell, and what is behind it. The numbers come from FILE.
+    items: [
+      {
+        name: 'Clarity',
+        text: 'Formulas hide inside cells',
+        label: 'Profit, all rows',
+        front: '1021399.23',
+        back: '=SUM(B2:B13)-SUM(C2:C13)'
+      },
+      {
+        name: 'Learning',
+        text: 'Too steep for beginners',
+        label: 'Margin in the North',
+        front: '=SUMIFS(D2:D13,F2:F13,"North")/SUMIFS(B2:B13,F2:F13,"North")',
+        back: '40.2%'
+      },
+      {
+        name: 'Teamwork',
+        text: 'Copies clash, so nothing gets reused',
+        label: 'One file',
+        files: ['Financials_Q1_2024.xlsx', 'Financials_Q1_2024 (1).xlsx', 'Financials_Q1_2024 final.xlsx', 'Financials_Q1_2024 final 2.xlsx']
+      }
+    ],
     more: {
       label: 'The three problems in full',
       items: [
@@ -127,16 +113,12 @@ export const PROBLEM = {
       ]
     }
   },
-  items: [
-    { id: 'clarity', name: 'Clarity', text: 'Formulas hide inside cells' },
-    { id: 'learning', name: 'Learning', text: 'Too steep for beginners' },
-    { id: 'teamwork', name: 'Teamwork', text: 'Copies clash, so nothing gets reused' }
-  ],
   // The two people the design had to serve at once.
   users: {
     name: 'Users',
     heading: 'One product for two people at opposite ends',
-    middle: 'Finworld',
+    label: 'How much room each of them gets',
+    hint: 'Drag the border. Most tools make room for one and squeeze the other',
     ends: [
       { name: 'Riya, the Explorer', text: 'Junior investment analyst' },
       { name: 'Aryan, the Builder', text: 'Senior financial analyst' }
@@ -149,11 +131,12 @@ export const PROBLEM = {
   }
 };
 
-/* ---------- 4. One task ---------- */
+/* ---------- 2. One task ---------- */
 
 // One real task, start to end, so the reader sees what the product is for.
 export const TASK = {
   heading: 'Riya asks one question, and gets an answer in four steps',
+  label: 'The four steps of the task',
   question: { from: 'Riya', text: 'Will the company’s cash last 6 months?' },
   steps: [
     { id: 'upload', name: 'Upload', text: 'She drops in last quarter’s spreadsheet' },
@@ -163,10 +146,11 @@ export const TASK = {
   ]
 };
 
-/* ---------- 5. Process ---------- */
+/* ---------- 3. Process ---------- */
 
 export const PROCESS = {
   heading: 'With no real users, every screen went back to two people on paper',
+  part: { name: '55 hours, alone', heading: 'Five steps, and where they looped back' },
   stages: [
     { name: 'Problems', text: 'Three problems with financial models: clarity, learning, teamwork' },
     { name: 'Users', text: 'Riya the Explorer and Aryan the Builder, with opposite needs' },
@@ -176,43 +160,61 @@ export const PROCESS = {
   ],
   // from, to: stages, counted from 0. A planned loop hasn't happened yet, so its line is dotted.
   loops: [
-    { from: 3, to: 1 },
-    { from: 4, to: 0, planned: true }
+    {
+      from: 3,
+      to: 1,
+      name: 'Design, back to Users',
+      text: 'Every screen went back to Riya and Aryan: does a beginner see the answer, and does an expert keep control?'
+    },
+    {
+      from: 4,
+      to: 0,
+      planned: true,
+      name: 'Next loop, planned',
+      text: 'Check the three problems with 3 real analysts, then test import with real, messy files.'
+    }
   ],
   more: {
-    label: 'Where it looped back, and why',
+    label: 'Why the loops ran on paper',
     text: [
       'A 55-hour solo sprint with no real users to test with. So the loops ran against my two users on paper, and the next one is planned with real analysts.'
-    ],
-    items: [
-      { name: 'Design, back to Users', text: 'Every screen went back to Riya and Aryan: does a beginner see the answer, and does an expert keep control?' },
-      { name: 'Next loop', text: 'Check the three problems with 3 real analysts, then test import with real, messy files.' }
     ]
   }
 };
 
-/* ---------- 6. Design ---------- */
+/* ---------- 4. Design ---------- */
 
-// Each part: its screens, the problem it solves (an id from PROBLEM above), and the decision behind it.
-// `notes` are the smaller decisions, numbered on the screens.
+// Each part: something to try, its real screen, and the decision behind it: what tools usually do, what
+// Finworld does, why, and what that costs. `notes` are the smaller decisions, tied to the screen by lines.
 export const DESIGN = {
   heading: 'Four tools, one design language',
+  // The names of the four sides of a decision.
+  sides: { before: 'Usually', now: 'In Finworld', why: 'Why', cost: 'The cost' },
   importing: {
     id: 'import',
     name: 'Import',
     heading: 'Mistakes are caught at import, before they reach a chart',
-    solves: 'clarity',
-    screens: [{ id: 'map', name: 'Map columns', text: 'Each column in the file, matched to a Finworld field' }],
+    // What happens to three charts when two columns are matched the wrong way round.
+    match: {
+      file: 'Your file',
+      fields: 'Finworld field',
+      columns: [
+        { name: 'Revenue', field: 'Revenue' },
+        { name: 'Total Cost', field: 'Cost of Goods Sold' }
+      ],
+      bars: ['Revenue', 'Cost', 'Profit'],
+      swap: 'Match them the wrong way',
+      back: 'Match them right',
+      right: 'Matched right, the file shows a profit',
+      wrong: 'Swapped, the same file shows a loss'
+    },
+    screen: { id: 'map', name: 'Map columns', text: 'Each column in the file, matched to a Finworld field' },
     first: {
       heading: 'The two steps before it',
-      screens: [
-        { id: 'upload', name: 'Upload', text: 'A file, a cloud drive or a database' },
-        { id: 'preview', name: 'Preview', text: 'Bad numbers and gaps, flagged' }
-      ],
-      notes: [
-        { text: 'Tips sit beside the drop zone' },
-        { text: 'Save and continue later, on every step' },
-        { text: 'Problems show before anything is built' }
+      items: [
+        { name: 'Upload', text: 'A file, a cloud drive or a database, with tips beside the drop zone' },
+        { name: 'Preview', text: 'Bad numbers and gaps, flagged before anything is built' },
+        { name: 'On every step', text: 'Save and continue later' }
       ]
     },
     decision: {
@@ -238,8 +240,24 @@ export const DESIGN = {
     id: 'dashboard',
     name: 'Dashboard',
     heading: 'Beginners see answers, experts keep control',
-    solves: 'learning',
-    screens: [{ id: 'dashboard', name: 'Dashboard', text: 'Key numbers on top, what drives them on the left' }],
+    // The numbers of the live app, and how far each one can be moved.
+    play: {
+      question: 'Are we making money?',
+      yes: 'Yes, {n} after tax',
+      no: 'No, we lose {n}',
+      inputs: [
+        { id: 'price', name: 'Price per unit', value: 1200, min: 400, max: 2000, step: 50 },
+        { id: 'units', name: 'Units sold', value: 5000, min: 500, max: 9500, step: 250, count: true }
+      ],
+      fold: 'Advanced inputs',
+      advanced: [
+        { id: 'variable', name: 'Variable cost per unit', value: 600, min: 100, max: 1500, step: 50 },
+        { id: 'fixed', name: 'Fixed cost', value: 800000, min: 0, max: 3000000, step: 100000 },
+        { id: 'tax', name: 'Tax rate', value: 25, min: 0, max: 40, step: 5, percent: true }
+      ],
+      bars: { revenue: 'Revenue', costs: 'Costs', net: 'Net profit' }
+    },
+    screen: { id: 'dashboard', name: 'Dashboard', text: 'Key numbers on top, what drives them on the left' },
     notes: [
       { text: 'Revenue, profit and cash come first' },
       { text: 'Change an input, and the charts follow' }
@@ -263,8 +281,29 @@ export const DESIGN = {
     id: 'model',
     name: 'Financial model',
     heading: 'Anyone can trace where a number comes from',
-    solves: 'clarity',
-    screens: [{ id: 'model', name: 'Model Analysis', text: 'Inputs, calculations and outputs, with the formula editor below' }],
+    // from: the blocks a block is worked out from. The values are worked out from the dashboard's inputs.
+    trace: {
+      hint: 'Press a block to trace it',
+      groups: ['Inputs', 'Calculations', 'Output'],
+      blocks: [
+        { id: 'price', group: 0, name: 'Price per unit' },
+        { id: 'units', group: 0, name: 'Units sold' },
+        { id: 'variable', group: 0, name: 'Variable cost per unit' },
+        { id: 'fixed', group: 0, name: 'Fixed cost' },
+        { id: 'tax', group: 0, name: 'Tax rate' },
+        { id: 'margin', group: 1, name: 'Gross margin', from: ['price', 'variable'], formula: '(Price per unit − Variable cost per unit) ÷ Price per unit' },
+        { id: 'revenue', group: 1, name: 'Total revenue', from: ['price', 'units'], formula: 'Price per unit × Units sold' },
+        {
+          id: 'ebitda',
+          group: 1,
+          name: 'EBITDA',
+          from: ['revenue', 'units', 'variable', 'fixed'],
+          formula: 'Total revenue − Variable cost per unit × Units sold − Fixed cost'
+        },
+        { id: 'net', group: 2, name: 'Net profit', from: ['ebitda', 'tax'], formula: 'EBITDA × (1 − Tax rate)' }
+      ]
+    },
+    screen: { id: 'model', name: 'Model Analysis', text: 'Inputs, calculations and outputs, with the formula editor below' },
     notes: [
       { text: 'Data sources stay in a list, to reuse in other models' },
       { text: 'The audit trail shows who changed what' }
@@ -286,7 +325,20 @@ export const DESIGN = {
     id: 'nova',
     name: 'AI helper',
     heading: 'Nova suggests, and people decide',
-    solves: 'learning',
+    suggest: {
+      cell: 'Net profit margin',
+      empty: 'Not calculated',
+      value: '27.5%',
+      who: 'Nova',
+      text: 'Net profit ÷ Total revenue',
+      used: 'Uses ₹16,50,000 and ₹60,00,000',
+      apply: 'Apply',
+      dismiss: 'Dismiss',
+      applied: 'You applied it',
+      dismissed: 'You dismissed it, so nothing changed',
+      undo: 'Undo'
+    },
+    placesHeading: 'It sits beside the numbers, on every screen',
     screens: [
       { id: 'upload', name: 'During import', text: 'Tips for this step' },
       { id: 'model', name: 'In the model', text: 'Calculations to try' },
@@ -308,11 +360,12 @@ export const DESIGN = {
   }
 };
 
-/* ---------- 7. Iterations ---------- */
+/* ---------- 5. Iterations ---------- */
 
-// Every version is a frame from my Figma file. The ring on each is placed in src/pages/Finworld.jsx.
+// Every version is a frame from my Figma file. Where the ring on each stands is in Iterations.jsx.
 export const ITERATIONS = {
   heading: 'The dashboard took four versions, the home page three',
+  history: 'Version history',
   dashboard: {
     name: 'Dashboard',
     heading: 'From a wall of charts to three numbers first',
@@ -336,12 +389,16 @@ export const ITERATIONS = {
   }
 };
 
-/* ---------- 8. UI kit ---------- */
+/* ---------- 6. UI kit ---------- */
 
-// Real components cropped from the final screens, colours from those screens and the coded prototype,
-// and contrast ratios measured on the exported designs.
+// Real components cropped from the final screens, and colours from those screens and the coded prototype.
 export const KIT = {
-  heading: 'The parts all four tools share, cropped from the final screens',
+  heading: 'The parts all four tools share',
+  colour: { name: 'Colours', heading: 'Pick two, and see if people can read them' },
+  sides: ['Text', 'Behind it'],
+  sample: 'Net profit ₹16,50,000',
+  levels: ['Too hard to read', 'Large text only', 'Passes AA', 'Passes AAA'],
+  parts: { name: 'Components', heading: 'Cropped from the final screens' },
   colors: [
     { name: 'Finworld blue', hex: '#2266FF', use: 'Primary buttons, sidebar, links' },
     { name: 'Ink', hex: '#1D2134', use: 'Headings and text' },
@@ -350,19 +407,19 @@ export const KIT = {
     { name: 'Success green', hex: '#269C74', use: 'Mapped, positive change' },
     { name: 'Line', hex: '#E5E7EB', use: 'Borders, dividers' }
   ],
-  // span: how much of a row of six it takes. half: half a row is enough in a narrow window.
   components: [
-    { img: 'buttons', label: 'Secondary and primary buttons', span: 3, half: true },
-    { img: 'search', label: 'Search', span: 3, half: true },
-    { img: 'stepper', label: 'Step tabs', span: 4, wide: true },
-    { img: 'progress-bars', label: 'Progress bars', span: 2, half: true },
-    { img: 'mapping-rows', label: 'Column mapping row', span: 3.5, wide: true },
-    { img: 'status-legend', label: 'Status legend', span: 2.5, half: true }
+    { img: 'stepper', label: 'Step tabs' },
+    { img: 'progress-bars', label: 'Progress bars' },
+    { img: 'mapping-rows', label: 'Column mapping row' },
+    { img: 'buttons', label: 'Secondary and primary buttons' },
+    { img: 'search', label: 'Search' },
+    { img: 'status-legend', label: 'Status legend' }
   ],
+  // The three pairs the screens use, as places in the list of colours. White comes last.
   contrast: [
-    { what: 'Headings and text', pair: ['#1D2134', '#FFFFFF'], ratio: '15.9:1', result: 'Passes AAA' },
-    { what: 'Helper text', pair: ['#6B7280', '#FFFFFF'], ratio: '4.8:1', result: 'Passes AA' },
-    { what: 'Blue buttons', pair: ['#FFFFFF', '#2266FF'], ratio: '4.8:1', result: 'Passes AA' }
+    { what: 'Headings and text', pair: [1, 6] },
+    { what: 'Helper text', pair: [2, 6] },
+    { what: 'Blue buttons', pair: [6, 0] }
   ],
   more: {
     label: 'The accessibility checks I ran',
@@ -374,7 +431,34 @@ export const KIT = {
   }
 };
 
-/* ---------- 9. Testing ---------- */
+/* ---------- 7. Try it ---------- */
+
+export const TRY = {
+  heading: 'Click it, open it or watch it',
+  first: { name: 'Prototype', heading: 'The real screens, the way a user would see them' },
+  title: 'Finworld prototype',
+  live: {
+    name: 'Live app',
+    heading: 'A working first version, which I coded with AI tools',
+    alt: 'The live Finworld app: a dashboard with revenue, margin and profit charts, built from a template',
+    steps: ['Upload a spreadsheet', 'It builds the dashboard', 'Nova guides you along the way'],
+    link: { label: 'Open the live app', to: 'https://finworld-phi.vercel.app' },
+    more: {
+      label: 'What this version is for',
+      text: [
+        'I turned the whole idea into a working app, coding it with AI tools. Upload an Excel or CSV file and it builds the dashboard, and Nova, the AI helper, guides you along the way.',
+        'It is a basic first version, built to test that the ideas work.'
+      ]
+    }
+  },
+  film: {
+    name: 'Walkthrough video',
+    heading: 'I walk you through it in just under 4 minutes',
+    label: 'Narrated walkthrough of Finworld'
+  }
+};
+
+/* ---------- 8. Testing ---------- */
 
 export const TESTING = {
   heading: 'Not tested yet, so here is the plan',
@@ -391,38 +475,61 @@ export const TESTING = {
       ]
     }
   },
-  who: [
-    { n: 5, name: 'junior analysts' },
-    { n: 3, name: 'senior analysts' }
-  ],
-  goals: [
-    { time: '3 min', name: 'From a file to an answer', text: 'Will the cash last 6 months?' },
-    { n: 4, of: 5, name: '4 of 5 beginners', text: 'Import without help' },
-    { n: 3, group: 2, name: 'The experts', text: 'Find the advanced settings alone' }
-  ],
-  // What I would track once the product is live. Nothing here was measured.
-  metrics: {
-    name: 'What to measure',
-    heading: 'Five numbers to watch once it’s live',
-    items: [
-      { way: 'down', metric: 'Time to first dashboard', text: 'Under 3 minutes is the promise' },
-      { way: 'up', metric: 'Import without help', text: 'Does the Map columns step work?' },
-      { way: 'up', metric: 'Beginner activation', text: 'A real question answered on day one' },
-      { way: 'up', metric: 'Nova apply rate', text: 'Is the AI helper useful?' },
-      { way: 'up', metric: 'Model reuse', text: 'Fewer copied files' }
+  // The results sheet, still empty. fits: the goals that count for this group.
+  sheet: {
+    who: [
+      { n: 5, name: 'Junior', fits: [0, 1] },
+      { n: 3, name: 'Senior', fits: [0, 2] }
     ],
-    more: {
-      label: 'What each number is, and why it matters',
-      text: ['There were no real users in the sprint, so these are the numbers I would track first, each tied to a decision above.'],
-      items: [
-        { name: 'Time to first dashboard', text: 'Minutes from file upload to the first chart. The core promise: a spreadsheet becomes answers, with a target of under 3 minutes.' },
-        { name: 'Import without help', text: 'Imports that finish the Map columns step with no errors or support. Tests the Map columns step and flagging data issues before modeling.' },
-        { name: 'Beginner activation', text: 'New users like Riya who answer a real question in their first session. Checks that one dashboard works for beginners as well as experts.' },
-        { name: 'Nova apply rate', text: 'Nova suggestions applied, compared with dismissed. Shows whether the AI helper is useful while people stay in control.' },
-        { name: 'Model reuse', text: 'Models built from saved data sources or shared with a teammate. Tests the teamwork problem: fewer copied files and clashing versions.' }
-      ]
-    }
+    goals: [
+      { name: 'Can tell if the cash lasts 6 months', goal: '3 min' },
+      { name: 'Imports without help', goal: '4 of 5' },
+      { name: 'Finds the advanced settings alone', goal: '3 of 3' }
+    ],
+    total: 'Goal',
+    empty: 'Not tested yet'
   }
+};
+
+/* ---------- 9. Success metrics ---------- */
+
+// What I would track once the product is live. Nothing here was measured. way: where each number should go.
+export const METRICS = {
+  heading: 'Five numbers to watch once it’s live',
+  part: { name: 'What to measure', heading: 'Each one checks a decision above' },
+  items: [
+    {
+      way: 'down',
+      name: 'Time to first dashboard',
+      text: 'Under 3 minutes is the promise',
+      full: 'Minutes from file upload to the first chart. The core promise: a spreadsheet becomes answers, with a target of under 3 minutes.'
+    },
+    {
+      way: 'up',
+      name: 'Import without help',
+      text: 'Does the Map columns step work?',
+      full: 'Imports that finish the Map columns step with no errors or support. Tests the Map columns step and flagging data issues before modeling.'
+    },
+    {
+      way: 'up',
+      name: 'Beginner activation',
+      text: 'A real question answered on day one',
+      full: 'New users like Riya who answer a real question in their first session. Checks that one dashboard works for beginners as well as experts.'
+    },
+    {
+      way: 'up',
+      name: 'Nova apply rate',
+      text: 'Is the AI helper useful?',
+      full: 'Nova suggestions applied, compared with dismissed. Shows whether the AI helper is useful while people stay in control.'
+    },
+    {
+      way: 'up',
+      name: 'Model reuse',
+      text: 'Fewer copied files',
+      full: 'Models built from saved data sources or shared with a teammate. Tests the teamwork problem: fewer copied files and clashing versions.'
+    }
+  ],
+  note: 'There were no real users in the sprint, so these are the numbers I would track first.'
 };
 
 /* ---------- 10. Looking back ---------- */

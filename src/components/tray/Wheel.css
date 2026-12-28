@@ -1,0 +1,74 @@
+/* The wheel of slides behind the chapter list. Its middle is far off the left edge of the window, so only its
+   rim shows, and every slide is turned round that middle. */
+.tr-wheel {
+  --middle: -400px;
+  --out: 1064px;
+
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 39;
+  display: none;
+  width: calc(var(--middle) + var(--out));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease-out;
+}
+
+.tr-wheel[data-open] {
+  opacity: 1;
+  transition-duration: 0.25s;
+}
+
+.tr-wheel-disc {
+  position: absolute;
+  top: calc(50% - var(--out));
+  left: calc(var(--middle) - var(--out));
+  width: calc(var(--out) * 2);
+  height: calc(var(--out) * 2);
+  border-radius: 50%;
+  background: var(--tr-disc);
+}
+
+.tr-wheel[data-open] .tr-wheel-disc {
+  pointer-events: auto;
+}
+
+.tr-wheel-slide {
+  position: absolute;
+  z-index: calc(20 - max(var(--i) - var(--turn), var(--turn) - var(--i)));
+  top: calc(50% - 107px);
+  left: calc(50% + 640px);
+  width: 380px;
+  transform: rotate(calc((var(--i) - var(--turn)) * 13.2deg));
+  transform-origin: -640px 50%;
+  cursor: pointer;
+}
+
+.tr-wheel-slide .tr-slide {
+  border-radius: 12px;
+  box-shadow: 0 -10px 28px -6px rgb(0 0 0 / 0.24);
+}
+
+@media (min-width: 1440px) {
+  .tr-wheel {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tr-wheel-disc {
+    transition: transform 0.18s ease-out;
+  }
+
+  .tr-wheel:not([data-open]) .tr-wheel-disc {
+    transform: rotate(-5deg);
+  }
+
+  .tr-wheel[data-open] .tr-wheel-disc {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tr-wheel-slide {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}

@@ -5,7 +5,7 @@
   gap: 48px;
   align-items: start;
   padding: 24px 0 28px;
-  border-top: 1px solid var(--tak-line);
+  border-top: 1px solid var(--tr-line);
 }
 
 .tak-field dt {
@@ -21,7 +21,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 36px;
-  color: var(--tak-ink);
+  color: var(--tr-ink);
   font-size: 42px;
   font-weight: 300;
   line-height: 1.08;
@@ -30,7 +30,7 @@
 
 @media (hover: hover) {
   .tak-field dd span {
-    transition: color 0.15s var(--tak-ease);
+    transition: color 0.15s var(--tr-ease);
   }
 
   .tak-field:hover > div:not(:hover) dd span {
@@ -58,16 +58,16 @@
   left: calc(var(--start) + var(--gap) * var(--step));
   height: calc(var(--row) * 52px);
   padding: 0 0 0 14px;
-  border-left: 2px solid var(--tak-pale);
-  color: var(--tak-soft);
+  border-left: 2px solid var(--tr-pale);
+  color: var(--tr-soft);
   font-size: 28px;
   font-weight: 300;
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
   transition:
-    border-color 0.15s var(--tak-ease),
-    color 0.15s var(--tak-ease);
+    border-color 0.15s var(--tr-ease),
+    color 0.15s var(--tr-ease);
 }
 
 /* Two at the same distance stand next to each other. */
@@ -76,8 +76,8 @@
 }
 
 .tak-flags > button[aria-selected='true'] > span {
-  border-color: var(--tak-ruby);
-  color: var(--tak-ink);
+  border-color: var(--tr-main);
+  color: var(--tr-ink);
 }
 
 .tak .tak-flags > button:focus-visible {
@@ -85,14 +85,14 @@
 }
 
 .tak-flags > button:focus-visible > span {
-  outline: 2px solid var(--tak-ruby);
+  outline: 2px solid var(--tr-main);
   outline-offset: 4px;
 }
 
 .tak-threats > p {
   position: relative;
   height: 24px;
-  border-top: 2px solid var(--tak-pale);
+  border-top: 2px solid var(--tr-pale);
 }
 
 .tak-threats .tak-logo {
@@ -109,7 +109,7 @@
   left: 0;
   width: 100%;
   height: 2px;
-  background: var(--tak-ruby);
+  background: var(--tr-main);
   transform: scaleX(calc((var(--start) + var(--gap) * var(--step)) / 100%));
   transform-origin: left;
 }
@@ -125,7 +125,7 @@
 .tak-threats-note p:first-child {
   max-width: 620px;
   min-height: 2.4em;
-  color: var(--tak-ink);
+  color: var(--tr-ink);
   font-size: 28px;
   font-weight: 300;
   line-height: 1.2;
@@ -136,7 +136,7 @@
   display: flex;
   gap: 14px;
   align-items: center;
-  color: var(--tak-soft);
+  color: var(--tr-soft);
 }
 
 /* ---------- Eight lenses ---------- */
@@ -153,7 +153,7 @@
   top: 192px;
   right: 0;
   left: 0;
-  border-top: 1px solid var(--tak-ink);
+  border-top: 1px solid var(--tr-ink);
 }
 
 .tak-string li {
@@ -180,16 +180,16 @@
   width: 64px;
   height: 64px;
   margin: 0 auto 14px;
-  border: 1px solid var(--tak-ink);
+  border: 1px solid var(--tr-ink);
   border-radius: 50%;
   background: #ffffff;
   transition:
-    background-color 0.15s var(--tak-ease),
-    scale 0.15s var(--tak-ease);
+    background-color 0.15s var(--tr-ease),
+    scale 0.15s var(--tr-ease);
 }
 
 .tak-string button:hover > i {
-  background: var(--tak-blush);
+  background: var(--tr-wash);
 }
 
 .tak-string button:active > i {
@@ -198,7 +198,7 @@
 
 .tak-string button > span {
   display: block;
-  color: var(--tak-text);
+  color: var(--tr-text);
   font-size: 17px;
   line-height: 1.15;
 }
@@ -237,7 +237,7 @@
   height: 384px;
   margin: 0 auto;
   border-radius: 50%;
-  background: var(--tak-ruby);
+  background: var(--tr-main);
   color: #ffffff;
   font-size: 22px;
   line-height: 1.2;
@@ -262,12 +262,12 @@
   letter-spacing: 0;
 }
 
-.tak-string .tak-ticks i,
-.tak-part:not([data-seen]) .tak-string .tak-ticks i {
+.tak-string .tr-ticks i,
+.tr-part:not([data-seen]) .tak-string .tr-ticks i {
   background: rgba(255, 255, 255, 0.34);
 }
 
-.tak-string .tak-ticks i[data-lit] {
+.tak-string .tr-ticks i[data-lit] {
   background: #ffffff;
 }
 
@@ -295,11 +295,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .tak-string li {
-    transition: flex-basis 0.45s var(--tak-ease);
+    transition: flex-basis 0.45s var(--tr-ease);
   }
 
   .tak-string li > div > div {
-    animation: tak-stone 0.45s var(--tak-ease);
+    animation: tak-stone 0.45s var(--tr-ease);
   }
 
   @keyframes tak-stone {
@@ -318,10 +318,10 @@
   margin-top: 24px;
 }
 
-.tak-sheets .tak-view {
+.tak-sheets .tr-view {
   border-radius: 6px;
   background: #ffffff;
-  box-shadow: 0 0 0 1px var(--tak-line);
+  box-shadow: 0 0 0 1px var(--tr-line);
   aspect-ratio: 4 / 3.4;
 }
 
@@ -335,11 +335,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .tak-sheets .tak-look {
-    transition: translate 0.25s var(--tak-ease);
+  .tak-sheets .tr-look {
+    transition: translate 0.25s var(--tr-ease);
   }
 
-  .tak-sheets .tak-look:hover {
+  .tak-sheets .tr-look:hover {
     translate: 0 -4px;
   }
 }
@@ -368,7 +368,7 @@
   display: inline-block;
   height: 128px;
   margin-bottom: 4px;
-  color: var(--tak-text);
+  color: var(--tr-text);
   line-height: 1;
   text-align: left;
   vertical-align: bottom;
@@ -379,11 +379,11 @@
 
 .tak-matrix tbody :is(th, td) {
   height: 60px;
-  border-top: 1px solid var(--tak-line);
+  border-top: 1px solid var(--tr-line);
 }
 
 .tak-matrix tbody th {
-  color: var(--tak-ink);
+  color: var(--tr-ink);
   line-height: 1.2;
   text-align: left;
 }
@@ -393,7 +393,7 @@
 }
 
 .tak-matrix tbody td:last-child {
-  color: var(--tak-ruby);
+  color: var(--tr-main);
   text-align: right;
 }
 
@@ -401,19 +401,19 @@
   display: inline-block;
   width: 22px;
   height: 22px;
-  border: 1.5px solid var(--tak-pale);
+  border: 1.5px solid var(--tr-pale);
   border-radius: 50%;
   vertical-align: middle;
 }
 
 .tak-matrix [data-mark='Y'] {
-  border-color: var(--tak-ink);
-  background: var(--tak-ink);
+  border-color: var(--tr-ink);
+  background: var(--tr-ink);
 }
 
 .tak-matrix [data-mark='P'] {
-  border-color: var(--tak-ink);
-  background: linear-gradient(90deg, var(--tak-ink) 50%, transparent 50%);
+  border-color: var(--tr-ink);
+  background: linear-gradient(90deg, var(--tr-ink) 50%, transparent 50%);
 }
 
 .tak-matrix table:not([data-all]) tr:not([data-gap]):has(th[scope='row']) {
@@ -473,7 +473,7 @@
   position: relative;
   height: 300px;
   margin-bottom: 18px;
-  background: repeating-linear-gradient(0deg, var(--tak-line) var(--lines));
+  background: repeating-linear-gradient(0deg, var(--tr-line) var(--lines));
 }
 
 .tak-levels i::after {
@@ -481,29 +481,29 @@
   position: absolute;
   inset: auto 0 0;
   height: calc(var(--value) * 20%);
-  background: repeating-linear-gradient(0deg, var(--tak-ink) var(--lines));
+  background: repeating-linear-gradient(0deg, var(--tr-ink) var(--lines));
 }
 
 .tak-levels [data-on] i::after {
-  background: repeating-linear-gradient(0deg, var(--tak-ruby) var(--lines));
+  background: repeating-linear-gradient(0deg, var(--tr-main) var(--lines));
 }
 
 .tak-levels [data-on] :is(strong, b, span) {
-  color: var(--tak-ruby);
+  color: var(--tr-main);
 }
 
 .tak-levels-scale {
   margin-top: 28px;
-  color: var(--tak-soft);
+  color: var(--tr-soft);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .tak-levels i::after {
-    transition: clip-path 0.9s var(--tak-ease);
+    transition: clip-path 0.9s var(--tr-ease);
     transition-delay: calc(var(--i) * 70ms);
   }
 
-  .tak-part:not([data-seen]) .tak-levels i::after {
+  .tr-part:not([data-seen]) .tak-levels i::after {
     clip-path: inset(100% 0 0);
   }
 }
@@ -534,7 +534,7 @@
   height: 100%;
   overflow: hidden;
   border-radius: 20px;
-  background: var(--tak-tray);
+  background: var(--tr-tray);
 }
 
 .tak-build b {
@@ -554,7 +554,7 @@
   display: grid;
   gap: 2px;
   width: max-content;
-  color: var(--tak-text);
+  color: var(--tr-text);
   line-height: 1.3;
   transform-origin: left bottom;
 }
@@ -567,7 +567,7 @@
 }
 
 .tak-build [data-lead] {
-  background: var(--tak-ruby);
+  background: var(--tr-main);
 }
 
 .tak-build [data-lead] :is(b, span) {
@@ -590,7 +590,7 @@
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='11' fill='none' stroke='%231a1113' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1l5 4.5-5 4.5'/%3E%3C/svg%3E")
       right no-repeat,
-    linear-gradient(var(--tak-ink), var(--tak-ink)) center / calc(100% - 2px) 1px no-repeat;
+    linear-gradient(var(--tr-ink), var(--tr-ink)) center / calc(100% - 2px) 1px no-repeat;
 }
 
 .tak-build > p:first-child {
@@ -610,8 +610,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .tak-build ul {
     transition:
-      grid-template-columns 0.5s var(--tak-ease),
-      grid-template-rows 0.5s var(--tak-ease);
+      grid-template-columns 0.5s var(--tr-ease),
+      grid-template-rows 0.5s var(--tr-ease);
   }
 }
 
@@ -645,7 +645,7 @@
     bottom: 30px;
     left: 22px;
     border-top: 0;
-    border-left: 1px solid var(--tak-ink);
+    border-left: 1px solid var(--tr-ink);
   }
 
   .tak-string button,
@@ -672,13 +672,13 @@
   }
 
   .tak-string li[data-on] > button > i {
-    border-color: var(--tak-ruby);
-    background: var(--tak-ruby);
+    border-color: var(--tr-main);
+    background: var(--tr-main);
   }
 
   .tak-string button > span,
   .tak-string li[data-on] > button > span {
-    color: var(--tak-ink);
+    color: var(--tr-ink);
     font-size: 22px;
   }
 
@@ -784,7 +784,7 @@
   }
 
   .tak-matrix tr[data-gap] th {
-    color: var(--tak-ruby);
+    color: var(--tr-main);
   }
 
   .tak-matrix ul {

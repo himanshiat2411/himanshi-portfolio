@@ -1,11 +1,6 @@
-import { useEffect } from 'react';
-
-import filmPortrait from '../assets/takshila/film/explainer-portrait.mp4';
-import film from '../assets/takshila/film/explainer.mp4';
+import filmPortrait from '../assets/takshila/film/intro-portrait.mp4';
+import film from '../assets/takshila/film/intro.mp4';
 import mark from '../assets/takshila/wordmark.svg';
-import BackToTop from '../components/BackToTop';
-import { ChapterBar, MoreProjects } from '../components/case/parts';
-import { ViewerProvider } from '../components/case/Shot';
 import FilmIntro from '../components/finworld/FilmIntro';
 import About from '../components/takshila/tray/About';
 import Buying from '../components/takshila/tray/Buying';
@@ -19,9 +14,9 @@ import Phones from '../components/takshila/tray/Phones';
 import Problem from '../components/takshila/tray/Problem';
 import Redesign from '../components/takshila/tray/Redesign';
 import Research from '../components/takshila/tray/Research';
+import { ART, SAYS } from '../components/takshila/tray/slides';
 import Studio from '../components/takshila/tray/Studio';
-import { Chapter } from '../components/takshila/tray/slides';
-import Wheel from '../components/takshila/tray/Wheel';
+import Tray from '../components/tray/Tray';
 import { CHAPTERS, HERO } from '../content/takshila';
 import { PHONES } from '../content/takshilaPhones';
 
@@ -43,39 +38,21 @@ const PARTS = {
   'looking-back': LookingBack
 };
 
-// The part of the wide opening film that every window shows. The film goes on a little on all sides.
-const SAFE = [1280 / 1520, 720 / 800];
-
 // Takshila case study (/work/takshila). The words are in src/content/takshila.js and takshilaPhones.js, and
 // the figures in src/components/takshila/tray/, one file for each chapter.
-const Takshila = () => {
-  useEffect(() => {
-    const previous = document.title;
-    document.title = `${HERO.title} | Himanshi`;
-    return () => {
-      document.title = previous;
-    };
-  }, []);
-
-  return (
-    <ViewerProvider>
-      <FilmIntro film={film} portrait={filmPortrait} background="#260a11" fades safe={SAFE} />
-      <article className="cs-page tak" data-project="takshila" style={{ '--mark': `url(${mark})` }}>
-        <Hero />
-        <ChapterBar chapters={STORY} wheel={Wheel} />
-        {STORY.map(c => {
-          const Parts = PARTS[c.id];
-          return (
-            <Chapter key={c.id} chapter={c}>
-              <Parts />
-            </Chapter>
-          );
-        })}
-        <MoreProjects project="takshila" />
-        <BackToTop />
-      </article>
-    </ViewerProvider>
-  );
-};
+const Takshila = () => (
+  <Tray
+    project="takshila"
+    look="tak"
+    title={HERO.title}
+    intro={<FilmIntro film={film} portrait={filmPortrait} background="#1a0b0e" coverUntil={6.3} />}
+    style={{ '--mark': `url(${mark})` }}
+    hero={<Hero />}
+    chapters={STORY}
+    art={ART}
+    says={SAYS}
+    parts={PARTS}
+  />
+);
 
 export default Takshila;

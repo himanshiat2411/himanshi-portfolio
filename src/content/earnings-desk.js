@@ -1,7 +1,7 @@
 // All copy for the Earnings Season Desk case study (/work/earnings-season-desk), in page order. Edit text
-// here. The page is put together in src/pages/EarningsDesk.jsx, which also says where the numbered notes sit
-// on the screens, and its own figures are in src/components/earnings/. What shows on the page is a few words
-// at a time. `more` holds the longer version: it sits in a closed row under the part it belongs to.
+// here. The page is put together in src/pages/EarningsDesk.jsx, and every chapter's figures are in
+// src/components/earnings/tray/. What shows on the page is a few words at a time. `more` holds the longer
+// version: it sits in a closed row under the part it belongs to.
 // **Double stars** mark the few words a skimming reader should catch.
 
 const PROTOTYPE = { label: 'Open the prototype', to: 'https://earnings-desk-cyan.vercel.app' };
@@ -18,8 +18,36 @@ export const HERO = {
     { label: 'Timeline', value: '48 hours' },
     { label: 'Type', value: 'Design exercise' }
   ],
-  actions: [PROTOTYPE],
-  alt: 'The Earnings Desk app asking an analyst to check one number, in front of the board of companies',
+  actions: [PROTOTYPE, { label: 'Follow one morning', to: '#one-morning' }],
+  // The mistake the whole app is built around. The page does the sums with these numbers.
+  mistake: {
+    label: 'Operating margin',
+    unchecked: 'The AI’s number',
+    checked: 'Checked by a person',
+    forecast: 12.5,
+    profit: 966,
+    revenue: 9200,
+    charge: 140,
+    forecastLabel: 'Forecast',
+    gap: 'points below the forecast',
+    drag: 'Highlight the note the AI missed',
+    hint: 'Drag the highlighter',
+    paper: {
+      company: 'VoltTech',
+      kind: 'Press release, page 3',
+      title: 'Profit and loss, ₹ crore',
+      columns: ['Q3 FY26', 'Q2 FY26', 'Q3 FY25'],
+      rows: [
+        ['Revenue from operations', '9,200', '9,650', '9,480'],
+        ['Other income', '85', '70', '66'],
+        ['Total expenses (note 4)', '8,234', '8,420', '8,060'],
+        ['Operating profit', '966', '1,230', '1,420'],
+        ['Finance costs', '112', '108', '96'],
+        ['Profit before tax', '939', '1,192', '1,390']
+      ],
+      note: 'Note 4: Total expenses include a one-time restructuring charge of ₹140 crore for closing the Pune plant.'
+    }
+  },
   // The whole story, for someone who reads nothing else.
   story: [
     { label: 'The problem', text: 'Nobody can see which numbers a person has checked' },
@@ -37,78 +65,24 @@ export const HERO = {
 
 // The bar that follows the reader down the page. Each id is a chapter below.
 export const CHAPTERS = [
-  { id: 'decisions', label: 'Decisions' },
-  { id: 'try-it', label: 'Prototype' },
   { id: 'problem', label: 'Problem' },
   { id: 'research', label: 'Research' },
   { id: 'process', label: 'Process' },
   { id: 'one-morning', label: 'One morning' },
   { id: 'design', label: 'Design' },
   { id: 'iterations', label: 'Iterations' },
+  { id: 'try-it', label: 'Prototype' },
   { id: 'success-metrics', label: 'Success metrics' },
   { id: 'outcome', label: 'Outcome' }
 ];
 
-/* ---------- 1. Decisions ---------- */
-
-// Each links to the part of the design that explains it.
-export const DECISIONS = {
-  heading: 'Three choices that shaped the app, and three smaller ones',
-  big: [
-    {
-      id: 'at-the-source',
-      to: 'at-the-source',
-      title: 'Every AI number is checked at its source',
-      text: 'A wrong number looks as certain as a right one'
-    },
-    {
-      id: 'one-owner',
-      to: 'one-owner',
-      title: 'Every company has one owner',
-      text: 'Agreed in chats, some companies get nobody'
-    },
-    {
-      id: 'signed',
-      to: 'signed',
-      title: 'A person sets the view and signs it',
-      text: 'A good draft is easy to mistake for a decision'
-    }
-  ],
-  smallerHeading: 'Three smaller ones',
-  smaller: [
-    { text: 'The most urgent company on top', to: 'urgent-first' },
-    { text: 'Four keys, and no “approve all”', to: 'fast-checks' },
-    { text: 'Readers see who checked it', to: 'who-checked' }
-  ]
-};
-
-/* ---------- 2. Prototype ---------- */
-
-export const TRY = {
-  heading: 'Follow one company from its first result to a signed view',
-  steps: [
-    { id: 'assign', name: 'Priya', text: 'Team lead. She gives VoltTech an owner' },
-    { id: 'numbers', name: 'Karan', text: 'Analyst. He checks four numbers and signs' },
-    { id: 'views', name: 'David', text: 'Portfolio manager. He reads the signed view' }
-  ],
-  link: PROTOTYPE,
-  hint: 'Switch between the three at the top right',
-  more: {
-    label: 'What is made up, and how I built it',
-    text: ['It runs in the browser. The people, companies and numbers in it are all made up.'],
-    items: [
-      { name: 'Figma', text: 'Three versions of the wireframes' },
-      { name: 'Next.js and shadcn/ui', text: 'The working app, built with Claude Code' },
-      { name: 'GitHub', text: 'Where the code lives' },
-      { name: 'Vercel', text: 'Puts it online' }
-    ]
-  }
-};
-
-/* ---------- 3. Problem ---------- */
+/* ---------- 1. Problem ---------- */
 
 export const PROBLEM = {
   heading: 'Three hours between the results and the market',
+  // The first and the last minute of the morning. Every tick on the slide is one of them.
+  from: { time: '05:58', name: 'First result' },
+  to: { time: '09:15', name: 'Market opens' },
   first: {
     name: 'What goes wrong',
     heading: 'The work is scattered, gets missed and goes unchecked',
@@ -133,34 +107,42 @@ export const PROBLEM = {
       ]
     }
   },
-  items: [
-    { id: 'scattered', name: 'Scattered', text: 'Five places to open for every company' },
-    { id: 'missed', name: 'Missed', solves: 'missed companies', text: 'Two people on one company, nobody on the next' },
-    { id: 'unchecked', name: 'Unchecked', solves: 'unchecked numbers', text: 'AI misreads a table, and nobody notices' }
-  ],
-  // What an analyst opens today, and what the app puts in its place.
-  places: {
-    name: 'Sources',
-    heading: 'Five places become one page',
-    items: [
-      { name: 'PDF', text: 'The results' },
-      { name: 'Terminal', text: 'The forecasts' },
-      { name: 'Excel', text: 'The sums' },
-      { name: 'Team chat', text: 'The discussion' },
-      { name: 'Spreadsheet', text: 'The tracker' }
+  scattered: {
+    name: 'Scattered',
+    text: 'Five places to open for every company',
+    label: 'Where an analyst has to look',
+    ways: ['Today', 'In the app'],
+    places: [
+      { id: 'pdf', name: 'PDF', text: 'The results' },
+      { id: 'terminal', name: 'Terminal', text: 'The forecasts', rows: [['REVENUE', '10,000'], ['OP MARGIN', '12.5%'], ['EPS', '15.8']] },
+      { id: 'excel', name: 'Excel', text: 'The sums', rows: [['966', '9,200'], ['=A1/B1', '10.5%']] },
+      { id: 'chat', name: 'Team chat', text: 'The discussion', rows: ['Who has VoltTech?', 'Rahul, but he’s on leave'] },
+      { id: 'tracker', name: 'Spreadsheet', text: 'The tracker', rows: [['VoltTech', 'Rahul'], ['PharmaCo', 'Anita'], ['CompCo', 'Anita']] }
     ],
     one: { name: 'One page per company', text: 'Results, forecasts, checks, questions and a signature' }
   },
+  missed: {
+    name: 'Missed',
+    text: 'Two people on one company, nobody on the next',
+    companies: [
+      { name: 'PharmaCo', people: ['Karan', 'Anita'] },
+      { name: 'VoltTech', people: [] }
+    ]
+  },
+  unchecked: { name: 'Unchecked', text: 'AI misreads a table, and nobody notices', values: ['10.5%', '₹14.2', '9,200', '5%'], by: 'Checked by' },
   numbers: {
     name: 'The numbers',
     heading: 'The price moves on the surprise, not on the result',
     steps: [
-      { name: 'Brokers', text: 'Forecast the results' },
-      { name: 'Data providers', text: 'Average the forecasts' },
-      { name: 'The company', text: 'Publishes the real results' },
-      { name: 'The research team', text: 'Compares the two' },
-      { name: 'Portfolio managers', text: 'Buy, sell or hold' }
+      { id: 'brokers', name: 'Brokers', text: 'Forecast the results' },
+      { id: 'average', name: 'Data providers', text: 'Average the forecasts' },
+      { id: 'result', name: 'The company', text: 'Publishes the real results' },
+      { id: 'gap', name: 'The research team', text: 'Compares the two' },
+      { id: 'price', name: 'Portfolio managers', text: 'Buy, sell or hold' }
     ],
+    hint: 'Drag the real result',
+    label: 'The real result, when brokers expect 100',
+    says: { down: 'The price tends to fall', up: 'The price tends to rise', same: 'No surprise, so it barely moves' },
     wordsHeading: 'Four words you’ll meet again',
     words: [
       { id: 'consensus', name: 'Consensus', text: 'What brokers expect, on average' },
@@ -184,54 +166,15 @@ export const PROBLEM = {
   stakeholders: {
     name: 'Stakeholders',
     heading: 'The closer to the work, the more of the app they get',
-    centre: 'The work',
-    // From the centre outwards. x, y: the middle of each name, as a percentage of the drawing.
+    // From the closest to the work outwards.
     rings: [
-      {
-        id: 'team',
-        name: 'The team',
-        note: 'The full workspace',
-        people: [
-          { name: 'Team lead', x: 36.5, y: 40 },
-          { name: 'Analyst', x: 63.5, y: 40 }
-        ]
-      },
-      {
-        id: 'next',
-        name: 'Next to the team',
-        note: 'A short signed summary',
-        people: [
-          { name: 'Portfolio manager', x: 50, y: 23.5 },
-          { name: 'Covering colleague', x: 25, y: 59 },
-          { name: 'Analyst on a linked company', x: 75, y: 59 }
-        ]
-      },
-      {
-        id: 'firm',
-        name: 'Across the firm',
-        note: 'One record of who decided what',
-        people: [
-          { name: 'Compliance', x: 24, y: 25 },
-          { name: 'Data and IT', x: 76, y: 25 },
-          { name: 'Owner on leave', x: 18, y: 68 },
-          { name: 'Other readers', x: 82, y: 68 }
-        ]
-      },
-      {
-        id: 'outside',
-        name: 'Outside',
-        note: 'No screens, only a connection',
-        people: [
-          { name: 'Data providers', x: 50, y: 5 },
-          { name: 'Brokers', x: 8, y: 34 },
-          { name: 'Exchanges', x: 92, y: 34 },
-          { name: 'Companies', x: 12, y: 78 },
-          { name: 'News wires', x: 88, y: 78 }
-        ]
-      }
+      { id: 'team', name: 'The team', note: 'The full workspace', people: ['Team lead', 'Analyst'] },
+      { id: 'next', name: 'Next to the team', note: 'A short signed summary', people: ['Portfolio manager', 'Covering colleague', 'Analyst on a linked company'] },
+      { id: 'firm', name: 'Across the firm', note: 'One record of who decided what', people: ['Compliance', 'Data and IT', 'Owner on leave', 'Other readers'] },
+      { id: 'outside', name: 'Outside', note: 'No screens, only a connection', people: ['Data providers', 'Brokers', 'Exchanges', 'Companies', 'News wires'] }
     ],
     more: {
-      label: 'Everyone in each ring',
+      label: 'Everyone in each group',
       text: ['I placed everyone by how close they are to the work, because that decides what they need. The sources get no screens at all. The app connects to them.'],
       items: [
         { name: 'The team', text: 'The team lead and the analyst. The board, a desk of their own, the checks and publishing.' },
@@ -269,21 +212,21 @@ export const PROBLEM = {
   }
 };
 
-/* ---------- 4. Research ---------- */
+/* ---------- 2. Research ---------- */
 
 export const RESEARCH = {
   heading: 'Every tool shows the numbers, none shows who checked them',
+  slide: 'Checked by',
   first: { name: 'Tools analysts use', heading: 'One idea to borrow from each, and one gap in each' },
   tools: {
     has: 'Borrowed',
-    lacks: 'Not there',
+    lacks: 'Not there, so I added it',
     items: [
-      { name: 'Bloomberg', has: 'Result, forecast and surprise side by side', lacks: 'An owner for each company' },
-      { name: 'AlphaSense', has: 'Watchlists, and a desk made of cards', lacks: 'A mark for what was checked' },
-      { name: 'Daloopa', has: 'Every number links to its document', lacks: 'Who verified the number' },
-      { name: 'Hebbia', has: 'AI agents that prepare the work', lacks: 'A person checking the agents' }
-    ],
-    mine: { name: 'My app', has: 'All four ideas', lacks: 'All four gaps, filled' }
+      { id: 'bloomberg', name: 'Bloomberg', has: 'Result, forecast and surprise side by side', lacks: 'An owner for each company' },
+      { id: 'alphasense', name: 'AlphaSense', has: 'Watchlists, and a desk made of cards', lacks: 'A mark for what was checked' },
+      { id: 'daloopa', name: 'Daloopa', has: 'Every number links to its document', lacks: 'Who verified the number' },
+      { id: 'hebbia', name: 'Hebbia', has: 'AI agents that prepare the work', lacks: 'A person checking the agents' }
+    ]
   },
   mistakes: {
     name: 'AI mistakes',
@@ -291,8 +234,8 @@ export const RESEARCH = {
     chartLabel: 'Two tests on real company reports, 2021',
     note: 'Models have improved since',
     scores: [
-      { name: 'Finance experts', of10: 9, show: 'around 91%' },
-      { name: 'Best AI model', of10: 6, show: 'around 60%' }
+      { name: 'Finance experts', of100: 91, show: 'around 91%' },
+      { name: 'Best AI model', of100: 60, show: 'around 60%' }
     ],
     more: {
       label: 'What was hard for the AI',
@@ -305,38 +248,44 @@ export const RESEARCH = {
   findings: {
     name: 'Findings',
     heading: 'Five papers, and what each one changed in the app',
+    so: 'So in the app',
     items: [
-      { id: 'numbers', to: 'at-the-source', title: 'AI slips on sums and tables' },
-      { id: 'verified', to: 'at-the-source', title: 'People lean on AI less when they stop to think' },
-      { id: 'overview', to: 'draft', title: 'AI failed most questions on filings' },
-      { id: 'views', to: 'who-checked', title: 'Trust should match reliability' },
-      { id: 'source', to: 'at-the-source', title: 'AI should show how it got there' }
-    ],
-    more: {
-      label: 'The five papers in full',
-      items: [
-        {
-          name: 'FinQA and TAT-QA, 2021',
-          text: 'AI slips on sums, tables and the notes beside them. So numbers the AI is unsure about come first, with the source open beside them.'
-        },
-        {
-          name: 'FinanceBench, 2023',
-          text: 'Even a strong model got most questions about company filings wrong, or didn’t answer. So the AI never publishes anything.'
-        },
-        {
-          name: 'Buçinca and others, 2021',
-          text: 'People lean on AI less when the design makes them think first. So there is no “approve all” button, and a correction needs a reason.'
-        },
-        {
-          name: 'Lee and See, 2004',
-          text: 'Trust should match how reliable a system really is. So the AI’s work is called a draft, a person’s work is signed, and every step carries a name.'
-        },
-        {
-          name: 'Amershi and others, 2019',
-          text: 'Show how the AI got there, and make it easy to correct. So every number shows its working, the cells it used are outlined, and it can be corrected in place.'
-        }
-      ]
-    }
+      {
+        id: 'tables',
+        paper: 'FinQA and TAT-QA',
+        year: '2021',
+        title: 'AI slips on sums, tables and the notes beside them',
+        text: 'Numbers the AI is unsure about come first, with the source open beside them'
+      },
+      {
+        id: 'filings',
+        paper: 'FinanceBench',
+        year: '2023',
+        title: 'Even a strong model got most questions about company filings wrong, or didn’t answer',
+        text: 'The AI never publishes anything'
+      },
+      {
+        id: 'think',
+        paper: 'Buçinca and others',
+        year: '2021',
+        title: 'People lean on AI less when the design makes them think first',
+        text: 'There is no “approve all” button, and a correction needs a reason'
+      },
+      {
+        id: 'trust',
+        paper: 'Lee and See',
+        year: '2004',
+        title: 'Trust should match how reliable a system really is',
+        text: 'The AI’s work is called a draft, a person’s work is signed, and every step carries a name'
+      },
+      {
+        id: 'show',
+        paper: 'Amershi and others',
+        year: '2019',
+        title: 'Show how the AI got there, and make it easy to correct',
+        text: 'Every number shows its working, the cells it used are outlined, and it can be corrected in place'
+      }
+    ]
   },
   question: {
     name: 'The new question',
@@ -346,7 +295,7 @@ export const RESEARCH = {
   }
 };
 
-/* ---------- 5. Process ---------- */
+/* ---------- 3. Process ---------- */
 
 export const PROCESS = {
   heading: 'Three versions in 48 hours',
@@ -376,27 +325,21 @@ export const PROCESS = {
     { name: 'Review', text: 'Accessibility, layout, wording' },
     { name: 'Working app', text: 'Next.js and Claude Code' }
   ],
-  // from and to count the stages from 0.
-  loops: [
-    { from: 2, to: 0 },
-    { from: 3, to: 2 },
-    { from: 4, to: 0, planned: true }
+  // Each round of the drawing: the stages it goes through, counted from 0. The last one is still to come.
+  rounds: [
+    { name: 'Version 1', stops: [0, 1, 2] },
+    { name: 'Version 2', stops: [0, 2, 3] },
+    { name: 'Version 3', stops: [2, 4] },
+    { name: 'Next, with real analysts', stops: [0], planned: true }
   ],
   critique: {
     name: 'Working with AI',
     heading: 'I had to check the AI while I worked, just like Karan',
-    columns: [
-      {
-        heading: 'What I took out',
-        sign: 'cross',
-        items: ['Status dots that said nothing', 'Features the AI had invented']
-      },
-      {
-        heading: 'What I assumed',
-        sign: 'ask',
-        items: ['All the sources can be connected', 'The consensus comes from a licensed feed', 'The team calendar knows who is in']
-      }
-    ],
+    out: { heading: 'What I took out', items: ['Status dots that said nothing', 'Features the AI had invented'] },
+    assumed: {
+      heading: 'What I assumed',
+      items: ['All the sources can be connected', 'The consensus comes from a licensed feed', 'The team calendar knows who is in']
+    },
     more: {
       label: 'What replaced the dots, and the riskiest assumption',
       text: [
@@ -407,7 +350,7 @@ export const PROCESS = {
   }
 };
 
-/* ---------- 6. One morning ---------- */
+/* ---------- 4. One morning ---------- */
 
 export const MORNING = {
   heading: 'VoltTech is made up, and a hard case on purpose',
@@ -446,70 +389,56 @@ export const MORNING = {
   timeline: {
     name: 'The morning',
     heading: 'Read, checked and signed with two hours to spare',
-    // The share of the morning it took: 63 of the 197 minutes from 05:58 to 09:15.
-    clock: { from: '05:58', signed: '07:01', to: '09:15', used: 63, all: 197, start: 'Results', done: 'Signed', spare: '2 h 14 min to spare', end: 'Market opens' },
-    legs: [
-      {
-        who: 'Priya',
-        role: 'Team lead',
-        events: [
-          { time: '06:00', text: 'Sees VoltTech at the top' },
-          { time: '06:05', text: 'Gives it to Karan' }
-        ]
-      },
-      {
-        who: 'Karan',
-        role: 'Analyst',
-        // mark: the moment the whole app is built around.
-        events: [
-          { time: '06:10', text: 'Opens the AI’s draft' },
-          { time: '06:18', text: 'Catches its mistake', mark: true },
-          { time: '06:30', text: 'Pins a quote from the call' },
-          { time: '07:00', text: 'Signs the team’s view' }
-        ]
-      },
-      {
-        who: 'David and Anita',
-        role: 'Readers',
-        events: [{ time: '07:01', text: 'Read it' }]
-      }
-    ],
-    more: {
-      label: 'The morning, minute by minute',
-      items: [
-        { name: '05:58', text: 'VoltTech publishes its results. The app gathers the press release, the slides and the filing.' },
-        { name: '06:00', text: 'Priya sees it at the top of the board. It is the biggest surprise of the day, and nobody has it.' },
-        { name: '06:05', text: 'She gives it to Karan. One step, and his desk updates.' },
-        { name: '06:10', text: 'Karan reads the AI’s draft. He has never covered VoltTech before.' },
-        { name: '06:18', text: 'He catches a mistake. The AI missed a note under a table, and its margin is wrong.' },
-        { name: '06:30', text: 'The company holds its call. Karan pins a quote about weak demand in Europe.' },
-        { name: '07:00', text: 'He sets the team’s view and signs it.' },
-        { name: '07:01', text: 'David and Anita read it, with two hours and 14 minutes to spare.' },
-        { name: '09:15', text: 'The market opens.' }
-      ]
-    }
+    label: 'The time',
+    hint: 'Drag the clock',
+    spare: '2 h 14 min to spare',
+    signed: '07:01',
+    // mark: the moment the whole app is built around.
+    events: [
+      { time: '05:58', who: 'VoltTech', text: 'publishes its results', full: 'The app gathers the press release, the slides and the filing' },
+      { time: '06:00', who: 'Priya', text: 'sees VoltTech at the top', full: 'It is the biggest surprise of the day, and nobody has it' },
+      { time: '06:05', who: 'Priya', text: 'gives it to Karan', full: 'One step, and his desk updates' },
+      { time: '06:10', who: 'Karan', text: 'opens the AI’s draft', full: 'He has never covered VoltTech before' },
+      { time: '06:18', who: 'Karan', text: 'catches its mistake', full: 'The AI missed a note under a table, and its margin is wrong', mark: true },
+      { time: '06:30', who: 'Karan', text: 'pins a quote from the call', full: 'The company talks about weak demand in Europe' },
+      { time: '07:00', who: 'Karan', text: 'signs the team’s view', full: 'He sets it to neutral, and says why' },
+      { time: '07:01', who: 'David', text: 'reads it, and so does Anita', full: 'Two hours and 14 minutes before the market opens' }
+    ]
   }
 };
 
-/* ---------- 7. Design ---------- */
+/* ---------- 5. Design ---------- */
 
 export const DESIGN = {
   heading: 'The platform gathers, the AI prepares, the analyst decides',
+  // The names of the four sides of every decision below.
+  sides: { before: 'Before', instead: 'Instead of', now: 'Now', why: 'Why', cost: 'The cost' },
 
   urgent: {
     id: 'urgent-first',
     name: 'The board',
     heading: 'The most urgent company is on top',
-    solves: 'missed',
-    screens: [{ id: 'board', name: 'Earnings board, 06:00' }],
-    notes: [
-      { text: 'One black button, for the one urgent job' },
-      { text: 'The reasons, under every name' },
-      { text: '“Needs an owner” names the gap' }
-    ],
+    alt: 'Earnings board, 06:00',
+    notes: ['One black button, for the one urgent job', 'The reasons, under every name', '“Needs an owner” names the gap'],
+    sort: {
+      heading: 'Try to find the company with a problem',
+      ways: ['A to Z', 'By priority'],
+      label: 'How the board is sorted',
+      quiet: 'In line with the forecast',
+      more: '3 more in line with the forecast',
+      rows: [
+        { name: 'VoltTech', reason: 'Missed the forecast, cut its own, nobody has it', surprise: '−8.0%', priority: 8.6 },
+        { name: 'PharmaCo', reason: 'Beat the forecast, raised its own', surprise: '+6.0%', priority: 5.4 },
+        { name: 'CompCo', reason: 'Supplies VoltTech', surprise: '+0.8%', priority: 2.1 },
+        { name: 'Lumen Retail', reason: 'Retail', surprise: '+1.2%', priority: 1.6 },
+        { name: 'NorthGrid Power', reason: 'Utilities', surprise: '−0.9%', priority: 1.4 },
+        { name: 'Aster Foods' },
+        { name: 'Kavya Telecom' },
+        { name: 'Orbit Logistics' }
+      ]
+    },
     score: {
       heading: 'What its priority of 8.6 is made of',
-      total: 'Priority',
       parts: [
         { name: 'Size of the surprise', value: 4.1 },
         { name: 'Guidance cut', value: 2.5 },
@@ -537,15 +466,20 @@ export const DESIGN = {
     id: 'one-owner',
     name: 'The team',
     heading: 'Every company has one owner',
-    solves: 'missed',
-    screens: [
-      { id: 'team', name: 'Team and coverage' }
-    ],
-    notes: [
-      { text: 'Present, in a meeting or on leave' },
-      { text: 'How much each person already has' },
-      { text: 'One button covers whatever is left' }
-    ],
+    alt: 'Team and coverage',
+    notes: ['Present, in a meeting or on leave', 'How much each person already has', 'One button covers whatever is left'],
+    give: {
+      heading: 'You’re the lead, so who gets VoltTech?',
+      company: 'VoltTech',
+      label: 'Who gets VoltTech',
+      people: [
+        { name: 'Rahul', role: 'Consumer electronics', state: 'On leave until Thursday', has: 0, says: 'He knows it best, but the calendar says he’s away. The app won’t offer him' },
+        { name: 'Meera', role: 'Telecom and industrials', state: 'In a meeting until 07:00', has: 2, says: 'She’s in a meeting until 07:00, and it’s 06:05 now' },
+        { name: 'Anita', role: 'Healthcare', state: 'Present', has: 3, says: 'She’s here, but she already has three companies' },
+        { name: 'Karan', role: 'Consumer and retail', state: 'Present', has: 2, best: true, says: 'The app’s own pick: he knows the sector, has room for one more and is free now' }
+      ],
+      unit: 'companies'
+    },
     pair: [
       { id: 'assign', name: 'Assign cover', text: 'One step, and Rahul’s notes go with it' },
       { id: 'locked', name: 'Not your company', text: 'It stays closed, and says who to ask' }
@@ -570,12 +504,14 @@ export const DESIGN = {
     id: 'draft',
     name: 'The AI draft',
     heading: 'The AI goes first, and calls its work a draft',
-    screens: [{ id: 'overview', name: 'VoltTech overview, 06:10', text: '18 numbers, compared with 12 broker forecasts' }],
-    notes: [
-      { text: '“Draft, not yet verified”, with a source on every line' },
-      { text: 'It says when it isn’t sure' },
-      { text: 'The agents prepare, only a person publishes' }
-    ],
+    alt: 'VoltTech overview, 06:10',
+    notes: ['“Draft, not yet verified”, with a source on every line', 'It says when it isn’t sure', 'The agents prepare, only a person publishes'],
+    desk: {
+      id: 'desk',
+      name: 'Karan’s desk',
+      heading: 'The numbers the AI doubts are first in line',
+      text: 'His three companies, and twelve numbers to check'
+    },
     more: {
       label: 'What the AI does before Karan arrives',
       text: [
@@ -584,34 +520,17 @@ export const DESIGN = {
     }
   },
 
-  desk: {
-    id: 'desk',
-    name: 'Karan’s desk',
-    heading: 'The numbers the AI doubts are first in line',
-    screens: [{ id: 'desk', name: 'My desk', text: 'His three companies, and twelve numbers to check' }]
-  },
-
   source: {
     id: 'at-the-source',
     name: 'Checking the numbers',
     heading: 'Every AI number is checked at its source',
-    solves: 'unchecked',
-    screens: [{ id: 'numbers', name: 'Check numbers, 06:18', text: 'The AI’s number, beside the company’s own table' }],
+    alt: 'Check numbers, 06:18: the AI’s number beside the company’s own table',
     notes: [
-      { text: 'Two of the four are marked “Check first”' },
-      { text: 'The AI shows its sum, and the sum is right' },
-      { text: 'The exact cell is outlined' },
-      { text: 'The note it missed, a one-time ₹140 crore' }
+      'Two of the four are marked “Check first”',
+      'The AI shows its sum, and the sum is right',
+      'The exact cell is outlined',
+      'The note it missed, a one-time ₹140 crore'
     ],
-    margin: {
-      heading: 'One note, and the miss is four times smaller',
-      forecast: 12.5,
-      forecastName: 'Forecast',
-      rows: [
-        { name: 'The AI’s number', sum: '966 ÷ 9,200', value: 10.5, gap: '2.0 points below' },
-        { name: 'After the check', sum: '(966 + 140) ÷ 9,200', value: 12, gap: '0.5 points below', checked: true }
-      ]
-    },
     pair: [
       { id: 'correct', name: 'Correct', text: 'He picks the value that counts, and says why' },
       { id: 'verified', name: 'Verified', text: 'Both numbers stay, with the reason and his name' }
@@ -637,14 +556,26 @@ export const DESIGN = {
     id: 'fast-checks',
     name: 'Shortcuts',
     heading: 'Checking is fast, never automatic',
-    solves: 'unchecked',
+    hint: 'Press the keys, here or on your keyboard',
+    label: 'Four numbers to check',
     keys: [
       { key: 'J', name: 'Next number' },
       { key: 'K', name: 'Previous number' },
-      { key: 'V', name: 'Verify', checked: true },
+      { key: 'V', name: 'Verify' },
       { key: 'C', name: 'Correct' }
     ],
     missing: { name: 'Approve all', text: 'Left out on purpose' },
+    numbers: [
+      { name: 'Operating margin', value: '10.5%', unsure: true, source: '966 ÷ 9,200. Note 4 adds a one-time ₹140 crore', right: '12.0%' },
+      { name: 'Earnings per share', value: '₹14.2', unsure: true, source: 'The careful count, with 2.8% more shares' },
+      { name: 'Revenue', value: '₹9,200 crore', source: 'Revenue from operations, first line of the table' },
+      { name: 'Growth this year', value: '5%', source: '“Full-year growth guidance cut to 5% from 12%”' }
+    ],
+    states: { unsure: 'Check first', open: 'Quick check', verified: 'Verified', corrected: 'Corrected' },
+    // What it says when all four are done, with the margin corrected and without.
+    end: { good: '4 of 4 checked, so the view can be signed', bad: 'All verified, but the margin is wrong. Go back and read its source' },
+    again: 'Start again',
+    fine: 'This one is right as it is',
     decision: {
       instead: 'One button that approves everything',
       now: 'Four keys, and one decision per number',
@@ -669,14 +600,8 @@ export const DESIGN = {
     id: 'signed',
     name: 'Signing the view',
     heading: 'A person sets the view and signs it',
-    solves: 'unchecked',
-    screens: [{ id: 'publish', name: 'Set view and publish, 07:00', text: 'VoltTech goes from positive to neutral' }],
-    notes: [
-      { text: 'The view, and how sure he is' },
-      { text: 'The reason, shown to every reader' },
-      { text: 'Four checks before the button works' },
-      { text: 'A summary for each kind of reader' }
-    ],
+    alt: 'Set view and publish, 07:00: VoltTech goes from positive to neutral',
+    notes: ['The view, and how sure he is', 'The reason, shown to every reader', 'Four checks before the button works', 'A summary for each kind of reader'],
     decision: {
       instead: 'The AI publishes its own summary',
       now: 'The AI writes it, and a person signs it',
@@ -697,14 +622,8 @@ export const DESIGN = {
     id: 'who-checked',
     name: 'Reading the view',
     heading: 'Readers see who checked it',
-    solves: 'unchecked',
-    screens: [{ id: 'views', name: 'Today’s views, 07:01', text: 'David reads it in ten seconds' }],
-    notes: [
-      { text: 'What changed comes first' },
-      { text: 'Verified and signed, with a name' },
-      { text: 'He can ask Karan from here' },
-      { text: 'The whole morning, with times' }
-    ],
+    alt: 'Today’s views, 07:01: David reads it in ten seconds',
+    notes: ['What changed comes first', 'Verified and signed, with a name', 'He can ask Karan from here', 'The whole morning, with times'],
     decision: {
       before: 'No sign of what was checked',
       now: 'One record, from the first result to the signature',
@@ -731,28 +650,21 @@ export const DESIGN = {
       { id: 'desk', name: 'Your desk, your order', text: 'Analysts drag the cards where they want them' }
     ],
     more: {
-      label: 'Why ₹14.2 and not ₹14.6',
+      label: 'Why ₹14.2 and not ₹14.6, and the four rules behind every screen',
       text: [
         'Earnings per share can be counted in two ways. The AI uses the more careful one, ₹14.2 instead of ₹14.6, because the company now has 2.8% more shares. The analyst checks that choice too.'
+      ],
+      items: [
+        { name: 'Urgent things first', text: 'The most surprising result is always at the top.' },
+        { name: 'Ownership you can see', text: 'Everyone knows who has each company, and who is away.' },
+        { name: 'AI prepares, a person decides', text: 'The AI pulls out numbers, compares and drafts. Only a named person verifies and publishes.' },
+        { name: 'One record per company', text: 'What was reported, what the team concluded and who decided it, all in one place.' }
       ]
     }
-  },
-
-  more: {
-    label: 'The four rules behind every screen',
-    items: [
-      { name: 'Urgent things first', text: 'The most surprising result is always at the top.' },
-      { name: 'Ownership you can see', text: 'Everyone knows who has each company, and who is away.' },
-      {
-        name: 'AI prepares, a person decides',
-        text: 'The AI pulls out numbers, compares and drafts. Only a named person verifies and publishes.'
-      },
-      { name: 'One record per company', text: 'What was reported, what the team concluded and who decided it, all in one place.' }
-    ]
   }
 };
 
-/* ---------- 8. Iterations ---------- */
+/* ---------- 6. Iterations ---------- */
 
 // The wireframes are from Figma, in the order I drew them. What each review point was is written there too.
 export const ITERATIONS = {
@@ -760,19 +672,21 @@ export const ITERATIONS = {
   board: {
     name: 'The board',
     heading: 'From four big boxes to one clear job',
-    last: 'Built',
+    label: 'Versions of the board',
+    drag: 'How much of the wireframe is shown',
+    hint: 'Drag the line between the two',
     note: 'The orange dots are my own notes in Figma',
     items: [
       { id: 'iterations/board-1', name: 'Four big boxes', text: 'Counts on top, and a small table under them' },
       { id: 'iterations/board-2', name: 'A menu and a search', text: 'Easier to move around, but no button for the gap' },
-      { id: 'iterations/board-3', name: 'One banner', text: 'It names the gap, and the button closes it' },
-      { id: 'board', name: 'The app', text: 'And a reason under every company' }
-    ]
+      { id: 'iterations/board-3', name: 'One banner', text: 'It names the gap, and the button closes it' }
+    ],
+    last: { id: 'board', name: 'The app', text: 'And a reason under every company' }
   },
   numbers: {
     name: 'Checking a number',
     heading: 'From a lonely note to the company’s own table',
-    last: 'Built',
+    label: 'Versions of the check',
     items: [
       { id: 'version-1', name: 'Just the note', text: 'You can read it, but not the table it belongs to' },
       { id: 'version-2', name: 'The real table', text: 'The exact cell is outlined beside the number' },
@@ -794,10 +708,12 @@ export const ITERATIONS = {
       ]
     }
   },
-  // Each is drawn before and after in src/components/earnings/figures.jsx, by id.
+  // Each is drawn in both versions in src/components/earnings/tray/Iterations.jsx, by id.
   review: {
     name: 'What the review changed',
     heading: 'Six fixes between version 2 and version 3',
+    label: 'Which version is shown',
+    ways: ['Version 2', 'Version 3'],
     items: [
       { id: 'button', name: 'The main job gets a button' },
       { id: 'align', name: 'Numbers line up' },
@@ -831,16 +747,57 @@ export const ITERATIONS = {
   }
 };
 
+/* ---------- 7. Prototype ---------- */
+
+export const TRY = {
+  heading: 'Follow one company from its first result to a signed view',
+  steps: [
+    { id: 'assign', name: 'Priya', text: 'Team lead. She gives VoltTech an owner' },
+    { id: 'numbers', name: 'Karan', text: 'Analyst. He checks four numbers and signs' },
+    { id: 'views', name: 'David', text: 'Portfolio manager. He reads the signed view' }
+  ],
+  link: PROTOTYPE,
+  hint: 'Switch between the three at the top right',
+  more: {
+    label: 'What is made up, and how I built it',
+    text: ['It runs in the browser. The people, companies and numbers in it are all made up.'],
+    items: [
+      { name: 'Figma', text: 'Three versions of the wireframes' },
+      { name: 'Next.js and shadcn/ui', text: 'The working app, built with Claude Code' },
+      { name: 'GitHub', text: 'Where the code lives' },
+      { name: 'Vercel', text: 'Puts it online' }
+    ]
+  }
+};
+
+/* ---------- 8. Success metrics ---------- */
+
+export const METRICS = {
+  heading: 'Five things I’d watch on a real results morning',
+  items: [
+    {
+      way: 'down',
+      name: 'Companies without an owner',
+      text: 'How many are left at 06:15, and again at 09:15. Each one is a surprise nobody is looking at'
+    },
+    { way: 'down', name: 'Time to a signed view', text: 'From the result landing to the signed view. After 09:15 it is too late to act on' },
+    { way: 'up', name: 'Mistakes caught', text: 'Which AI numbers people correct, and why. It shows whether checking works, and what the AI misreads' },
+    { way: 'same', name: 'Time per number', text: 'How long people look before they press V. If it drops to a second, they have stopped reading' },
+    { way: 'up', name: 'Trust', text: 'Whether portfolio managers act on a view without asking around. That is what the signature is for' }
+  ],
+  ways: { down: 'Should go down', up: 'Should go up', same: 'Should stay the same' }
+};
+
 /* ---------- 9. Outcome ---------- */
 
 export const OUTCOME = {
   heading: 'It works end to end, but no analyst has tried it yet',
   first: {
     name: 'For each person',
-    heading: 'What each of the four needs, and what they get',
+    heading: 'What the design is meant to do for the four it started with',
     more: {
       label: 'What each of them gets, in full',
-      text: ['This is what the design is meant to do for the four people it started with. **I haven’t tested it with real analysts yet**, so there are no results to show.'],
+      text: ['This is what the design is meant to do. **I haven’t tested it with real analysts yet**, so there are no results to show.'],
       items: [
         { name: 'Priya', text: 'Gives every big result an owner in one step, and never to someone who is away.' },
         { name: 'Karan', text: 'Checks a company he doesn’t know, with the riskiest numbers first and the source beside them.' },
@@ -849,47 +806,22 @@ export const OUTCOME = {
       ]
     }
   },
-  needs: 'Needs',
-  gets: 'Gets',
   people: [
-    { name: 'Priya', needs: 'An owner for every result', gets: 'One step, and never someone who is away' },
-    { name: 'Karan', needs: 'To check fast', gets: 'The riskiest numbers first, source beside them' },
-    { name: 'Anita', needs: 'To hear it early', gets: 'What it means for her, in the team’s summary' },
-    { name: 'David', needs: 'A reason to believe it', gets: 'A short answer with a name behind it' }
+    { name: 'Priya', text: 'An owner in one step, and never someone who is away' },
+    { name: 'Karan', text: 'The riskiest numbers first, with the source beside them' },
+    { name: 'Anita', text: 'What it means for her, in the team’s own summary' },
+    { name: 'David', text: 'A short answer with a name behind it' }
   ],
-  metrics: {
-    name: 'What to measure',
-    heading: 'Five things I’d watch on a real results morning',
-    items: [
-      { way: 'down', metric: 'Companies without an owner', text: 'Counted at 06:15, and again at 09:15' },
-      { way: 'down', metric: 'Time to a signed view', text: 'After 09:15 it is too late to act on' },
-      { way: 'up', metric: 'Mistakes caught', text: 'Which numbers people correct, and why' },
-      { way: 'same', metric: 'Time per number', text: 'One second means they stopped reading' },
-      { way: 'up', metric: 'Trust', text: 'Managers act on a view without asking around' }
-    ],
-    more: {
-      label: 'What each one tells me',
-      items: [
-        { name: 'Companies without an owner', text: 'How many are left at 06:15, and again at 09:15. Each one is a surprise nobody is looking at.' },
-        { name: 'Time to a signed view', text: 'From the result landing to the signed view. After 09:15 it is too late to act on.' },
-        { name: 'Mistakes caught', text: 'Which AI numbers people correct, and why. It shows whether checking works, and what the AI misreads.' },
-        { name: 'Time per number', text: 'How long people look before they press V. If it drops to a second, they have stopped reading.' },
-        { name: 'Trust', text: 'Whether portfolio managers act on a view without asking around. That is what the signature is for.' }
-      ]
-    }
-  },
   reflection: {
     name: 'Looking back',
     heading: 'Making AI fast was easy, making it checkable was the work',
     columns: [
       {
         heading: 'What I left out on purpose',
-        sign: 'minus',
         items: ['Following the company’s call live', 'Changing a view when news comes in', 'Looking back at the season to see who was right']
       },
       {
         heading: 'What I’d do differently',
-        sign: 'again',
         items: ['Show the storyboard to two analysts on day one', 'Watch them use it on a simulated morning', 'Find out early if the sources can be connected']
       }
     ],

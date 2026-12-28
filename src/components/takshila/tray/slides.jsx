@@ -1,27 +1,21 @@
 import { COMPETITORS, CHRISTMAS, LOOKING_BACK, METRICS, OUTCOME, PROBLEM, PRODUCT, REDESIGN, RESEARCH, STUDIO, BUYING } from '../../../content/takshila';
 import { PHONES } from '../../../content/takshilaPhones';
-import { flag, Phone, pic, Ticks, useSeen, View } from './base';
+import { Photo } from '../../tray/slides';
+import { Phone, Ticks, View } from './base';
 
-// Every chapter opens on a slide. The same slides, small, are on the wheel that opens beside the chapter list
-// (Wheel.jsx), so everything in them is sized by the slide's own width.
-
-const Photo = ({ name, focus }) => <img className="tak-slide-photo" src={pic(name).src} alt="" loading="lazy" draggable="false" style={{ objectPosition: focus }} />;
-
-const ART = {
+// What is on the slide that opens each chapter (see src/components/tray/slides.jsx), and what it says.
+export const ART = {
   product: () => <span className="tak-slide-mark" />,
 
   research: () => (
     <>
-      <span className="tak-slide-count">{RESEARCH.interviews.led.of}</span>
-      <span className="tak-slide-note">
+      <span className="tr-slide-count">{RESEARCH.interviews.led.of}</span>
+      <span className="tr-slide-note">
         <Ticks n={RESEARCH.interviews.led.of} />
         interviews
       </span>
     </>
   ),
-
-  // Only words, so on the page this card is as tall as they are.
-  competitors: () => null,
 
   problem: () => <Photo name="photo/stones" focus="58% 50%" />,
 
@@ -84,7 +78,7 @@ const ART = {
   'looking-back': () => null
 };
 
-const SAYS = {
+export const SAYS = {
   product: PRODUCT,
   research: RESEARCH,
   competitors: COMPETITORS,
@@ -97,34 +91,4 @@ const SAYS = {
   outcome: OUTCOME,
   'success-metrics': METRICS,
   'looking-back': LOOKING_BACK
-};
-
-// chapter: { id, label, title }. as: a real heading on the page, and plain text on the wheel.
-export const Slide = ({ chapter, as: Heading = 'span', seen = true }) => {
-  const Art = ART[chapter.id];
-  return (
-    <div className="tak-slide" data-slide={chapter.id} data-seen={flag(seen)}>
-      <div>
-        <Art />
-        <Heading className="tak-slide-words" id={Heading === 'span' ? undefined : `${chapter.id}-heading`}>
-          <span>{chapter.title || chapter.label}</span> {SAYS[chapter.id].heading}
-        </Heading>
-      </div>
-    </div>
-  );
-};
-
-export const Chapter = ({ chapter, children }) => {
-  const [ref, seen] = useSeen();
-  return (
-    <section className="tak-chapter" id={chapter.id} aria-labelledby={`${chapter.id}-heading`}>
-      <div ref={ref} className="tak-opener">
-        <Slide chapter={chapter} as="h2" seen={seen} />
-        {SAYS[chapter.id].text?.map(t => (
-          <p key={t}>{t}</p>
-        ))}
-      </div>
-      {children}
-    </section>
-  );
 };

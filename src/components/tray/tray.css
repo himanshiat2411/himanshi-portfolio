@@ -1,0 +1,855 @@
+/* The look every case study of this kind shares: white paper, one light sans in two greys, pale trays, and one
+   colour of the project's own. A project sets the values below, and gives its slides and figures their own styles.
+   Sizes on a slide are in cqw, a hundredth of the slide's own width, so a slide looks the same at any size. */
+.cs-page.tr {
+  /* Colours */
+  --tr-ink: #16181d;
+  --tr-text: #3d424c;
+  --tr-soft: #626874;
+  --tr-faint: #8b919d;
+  --tr-line: #e4e6ea;
+  --tr-pale: #cdd1d8;
+  --tr-tray: #f3f4f6;
+  --tr-main: #16181d;
+  --tr-wash: #eceef2;
+  --tr-night: #0e1014;
+  --tr-disc: #e7e9ec;
+
+  /* Type. The letters of a large line move closer together, by --tr-track. */
+  --tr-font: 'Inter';
+  --tr-thin: 300;
+  --tr-light: 300;
+  --tr-plain: 500;
+  --tr-track: -0.04em;
+  --tr-title: clamp(38px, 4.25vw, 72px);
+  --tr-figures: 76px;
+  --tr-name: 36px;
+  --tr-side: 30px;
+  --tr-open: 24px;
+  --tr-lead: 19px;
+  --tr-size: 17px;
+  --tr-small: 15px;
+  --tr-words: 4.9cqw;
+
+  --tr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tr-shade: 0 1px 2px rgb(0 0 0 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.24);
+  --tr-wide: 1080px;
+
+  padding: 104px max(24px, calc((100% - var(--tr-wide)) / 2)) 96px;
+  color: var(--tr-text);
+  font-family: var(--tr-font), var(--font-sans);
+  font-size: var(--tr-size);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+@media (max-width: 640px) {
+  .cs-page.tr {
+    --tr-title: 36px;
+    --tr-figures: 48px;
+    --tr-name: 28px;
+    --tr-side: 28px;
+    --tr-open: 20px;
+    --tr-size: 16px;
+    --tr-words: 8.6cqw;
+  }
+}
+
+@media (max-width: 380px) {
+  .cs-page.tr {
+    --tr-title: 31px;
+    --tr-figures: 38px;
+  }
+}
+
+/* Captions are short, so their lines share the words evenly. */
+.tr :where(.tr-hero, .tr-figure) :is(p, li, dd, figcaption, button) {
+  text-wrap: balance;
+}
+
+.tr .tr-more :is(p, li, dd) {
+  text-wrap: pretty;
+}
+
+/* Beside the chapter list, the page starts 20px after its longest name. In percent, so a scroll bar counts too. */
+@media (min-width: 1440px) {
+  .cs-page.tr {
+    --tr-wide: calc(100% - 392px);
+  }
+}
+
+@media (min-width: 1520px) {
+  .cs-page.tr {
+    --tr-wide: min(100% - 448px, 1240px);
+  }
+}
+
+.tr :is(b, strong) {
+  color: var(--tr-ink);
+  font-weight: 500;
+}
+
+/* Labels that lead a line keep the page's typeface. */
+.tr :where(em) {
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+.tr :is(dt, dd, figcaption) {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Links in a text. The lists of chapters keep their own colours. */
+.tr :is(p, li) > a:where(:not(.cs-bar *, .cs-side *)) {
+  color: var(--tr-main);
+}
+
+.tr :where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.tr :is(a, button, summary, [tabindex='0'], input):focus-visible {
+  outline: 2px solid var(--tr-main);
+  outline-offset: 4px;
+}
+
+/* The chapter list, the chapter bar and the end of the page stay what they are on every case study. */
+.tr :is(.cs-side, .cs-bar) {
+  font-family: var(--font-sans);
+}
+
+.tr .cs-more :is(h2, h3) {
+  font-family: inherit;
+  font-weight: 400;
+}
+
+.tr .cs-film button {
+  font-family: inherit;
+}
+
+.tr-button {
+  display: inline-block;
+  padding: 14px 22px 13px;
+  border-radius: 10px;
+  background: var(--tr-main);
+  color: #ffffff;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 0.15s var(--tr-ease),
+    scale 0.15s var(--tr-ease);
+}
+
+.tr .tr-button {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.tr .tr-button:hover {
+  background: color-mix(in srgb, var(--tr-main) 84%, #000000);
+}
+
+.tr .tr-button:active {
+  scale: 0.96;
+}
+
+/* ---------- Ticks ---------- */
+.tr-ticks {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  height: 30px;
+}
+
+.tr-ticks i {
+  flex: none;
+  width: 2px;
+  height: 20px;
+  background: var(--tr-pale);
+}
+
+.tr-ticks i[data-lit] {
+  background: var(--tr-main);
+}
+
+.tr-ticks i[data-tall] {
+  height: 30px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tr-ticks i {
+    transform-origin: bottom;
+    transition:
+      transform 0.45s var(--tr-ease),
+      background-color 0.3s var(--tr-ease);
+    transition-delay: calc(var(--i) * 14ms);
+  }
+
+  :is(.tr-part, .tr-numbers, .tr-slide):not([data-seen]) .tr-ticks i {
+    background: var(--tr-pale);
+    transform: scaleY(0.4);
+  }
+}
+
+/* ---------- A part of a picture ---------- */
+.tr-view {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+  border-radius: 14px;
+  background: var(--tr-tray);
+}
+
+.tr .tr-view img {
+  position: absolute;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+/* A picture that opens grows a little under the pointer. */
+.tr-look {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: zoom-in !important;
+}
+
+.tr-mark {
+  position: absolute;
+  border: 2px solid var(--tr-main);
+  border-radius: 8px;
+}
+
+.tr-zoom {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.tr-zoom > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform-origin: 0 0;
+}
+
+.tr .tr-zoom img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+/* The ring keeps its weight however close the picture is. */
+.tr-zoom .tr-mark {
+  border-width: calc(3px / var(--zoom));
+  border-radius: calc(12px / var(--zoom));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tr-look .tr-view img {
+    transition: scale 0.45s var(--tr-ease);
+  }
+
+  .tr-zoom > span {
+    transition: transform 0.7s var(--tr-ease);
+  }
+
+  .tr-zoom .tr-mark {
+    animation: tr-in 0.3s 0.5s var(--tr-ease) both;
+  }
+
+  @keyframes tr-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media (hover: hover) {
+  .tr-look:hover .tr-view img {
+    scale: 1.02;
+  }
+}
+
+/* ---------- Dotted lines from one thing to another ---------- */
+.tr-leads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--tr-faint) 80%, #ffffff);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0 6;
+  pointer-events: none;
+}
+
+.tr-leads path {
+  transition: stroke 0.15s var(--tr-ease);
+}
+
+.tr-leads path[data-on] {
+  stroke: var(--tr-main);
+}
+
+/* ---------- Opening ---------- */
+.tr-hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 32px 64px;
+  align-items: start;
+}
+
+.tr-hero h1 {
+  color: var(--tr-ink);
+  font-size: var(--tr-title);
+  font-weight: var(--tr-light);
+  line-height: 1;
+  letter-spacing: var(--tr-track);
+  text-wrap: balance;
+}
+
+.tr-hero-top dl {
+  display: grid;
+  gap: 12px;
+  padding-top: 52px;
+  font-size: var(--tr-small);
+  line-height: 1.3;
+}
+
+.tr-hero-top dt {
+  color: var(--tr-soft);
+}
+
+.tr-hero-top dd {
+  color: var(--tr-ink);
+}
+
+.tr-hero-words {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 24px 48px;
+  align-items: start;
+  margin-top: 88px;
+  font-size: var(--tr-lead);
+  line-height: 1.32;
+}
+
+.tr .tr-hero-words .tr-button {
+  font-size: var(--tr-size);
+}
+
+.tr-hero-actions {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+
+.tr .tr-button[data-quiet] {
+  background: none;
+  color: var(--tr-ink);
+  box-shadow: inset 0 0 0 1px var(--tr-pale);
+}
+
+.tr .tr-button[data-quiet]:hover {
+  background: var(--tr-tray);
+}
+
+/* The four numbers. */
+.tr-numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 24px;
+  margin-top: 88px;
+}
+
+.tr-numbers li {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.tr-numbers strong {
+  margin-left: -4px;
+  font-size: var(--tr-figures);
+  font-weight: var(--tr-light);
+  line-height: 0.9;
+  letter-spacing: calc(var(--tr-track) * 1.33);
+}
+
+.tr-numbers small {
+  font-size: var(--tr-lead);
+  letter-spacing: 0;
+}
+
+/* ---------- Slides ---------- */
+.tr-chapter {
+  margin-top: 176px;
+}
+
+.tr-slide {
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--tr-tray);
+}
+
+.tr-slide > div {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: var(--tr-ink);
+  font-size: 1.8cqw;
+  line-height: 1.25;
+}
+
+.tr .tr-slide-words {
+  position: absolute;
+  top: 3.6cqw;
+  left: 3.8cqw;
+  width: 62cqw;
+  color: inherit;
+  font-size: var(--tr-words);
+  font-weight: var(--tr-light);
+  line-height: 1;
+  letter-spacing: calc(var(--tr-track) * 0.93);
+  text-wrap: balance;
+}
+
+.tr-slide-words > span {
+  display: block;
+  margin-bottom: 1.6cqw;
+  font-size: 2cqw;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Only words: on the page this card is as tall as they are, and on the wheel it is a slide like the others. */
+.tr-opener > .tr-slide[data-plain] {
+  aspect-ratio: auto;
+}
+
+.tr-slide[data-plain] .tr-slide-words {
+  width: 80cqw;
+}
+
+.tr .tr-opener > .tr-slide[data-plain] .tr-slide-words {
+  position: static;
+  width: auto;
+  max-width: 82cqw;
+  padding: 3.6cqw 0 4cqw 3.8cqw;
+}
+
+.tr-slide .tr-slide-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tr-slide .tr-ticks {
+  gap: 0.72cqw;
+  height: 3.4cqw;
+}
+
+.tr-slide .tr-ticks i {
+  width: 0.22cqw;
+  height: 2.3cqw;
+}
+
+.tr-slide .tr-ticks i[data-tall] {
+  height: 3.4cqw;
+}
+
+.tr-slide-count {
+  position: absolute;
+  right: 3.4cqw;
+  bottom: 3.7cqw;
+  color: var(--tr-main);
+  font-size: 46cqw;
+  font-weight: var(--tr-thin);
+  line-height: 0.69;
+  letter-spacing: -0.06em;
+}
+
+.tr-slide-note {
+  position: absolute;
+  bottom: 3.6cqw;
+  left: 3.8cqw;
+  display: grid;
+  gap: 1cqw;
+}
+
+.tr-opener > p {
+  max-width: 760px;
+  margin-top: 40px;
+  color: var(--tr-ink);
+  font-size: var(--tr-open);
+  font-weight: var(--tr-light);
+  line-height: 1.28;
+  letter-spacing: calc(var(--tr-track) * 0.4);
+  text-wrap: pretty;
+}
+
+/* ---------- Parts ---------- */
+.tr-part {
+  margin-top: 136px;
+  scroll-margin-top: 72px;
+}
+
+.tr-opener + .tr-part {
+  margin-top: 104px;
+}
+
+.tr-part h3 {
+  max-width: 17em;
+  color: var(--tr-soft);
+  font-size: var(--tr-name);
+  font-weight: var(--tr-light);
+  line-height: 1.06;
+  letter-spacing: calc(var(--tr-track) * 0.83);
+  text-wrap: balance;
+}
+
+.tr-part h3 b {
+  display: block;
+  color: var(--tr-ink);
+  font-weight: var(--tr-plain);
+}
+
+.tr-figure {
+  margin-top: 48px;
+  container-type: inline-size;
+}
+
+.tr-part[data-side] {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 32px 64px;
+}
+
+.tr-part[data-side='right'] {
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+.tr-part[data-side='right'] > header {
+  order: 2;
+}
+
+.tr-part[data-side] h3 {
+  font-size: var(--tr-side);
+}
+
+.tr-part[data-side] .tr-figure {
+  margin-top: 0;
+}
+
+.tr-sub {
+  margin-top: 72px;
+}
+
+.tr h4 {
+  color: var(--tr-ink);
+  font-size: var(--tr-lead);
+  font-weight: var(--tr-plain);
+  line-height: 1.25;
+  letter-spacing: calc(var(--tr-track) * 0.17);
+}
+
+/* What the pictures leave out. */
+.tr-more {
+  margin-top: 32px;
+  color: var(--tr-soft);
+  font-size: var(--tr-small);
+}
+
+.tr-more summary {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 32px;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.15s var(--tr-ease);
+}
+
+.tr-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.tr-more summary:hover {
+  color: var(--tr-ink);
+}
+
+.tr-more svg {
+  fill: none;
+  stroke: var(--tr-main);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: rotate 0.25s var(--tr-ease);
+}
+
+.tr-more[open] svg {
+  rotate: 45deg;
+}
+
+.tr-more > div {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+  padding: 12px 0 8px 26px;
+  color: var(--tr-text);
+}
+
+.tr-more dl {
+  display: grid;
+  gap: 12px;
+}
+
+.tr-more dt {
+  color: var(--tr-ink);
+  font-weight: 500;
+}
+
+.tr-tabs {
+  position: relative;
+}
+
+.tr-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--tr-tray);
+}
+
+.tr-switch span {
+  padding: 9px 16px 8px;
+  border-radius: 8px;
+  color: var(--tr-soft);
+  line-height: 1.2;
+  transition:
+    background-color 0.15s var(--tr-ease),
+    color 0.15s var(--tr-ease);
+}
+
+.tr-switch span[data-on] {
+  background: #ffffff;
+  color: var(--tr-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
+
+.tr-drag {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+/* ---------- Smaller windows ---------- */
+@media (max-width: 960px) {
+  .cs-page.tr {
+    padding-top: 100px;
+  }
+
+  .tr-hero-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .tr-hero-top dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    padding: 0;
+  }
+
+  .tr-hero-words {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tr .tr-hero-words .tr-button {
+    justify-self: start;
+  }
+
+  .tr-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+  }
+
+  .tr-numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 24px;
+  }
+
+  .tr-chapter {
+    margin-top: 128px;
+  }
+
+  .tr-part {
+    margin-top: 104px;
+  }
+
+  .tr-opener + .tr-part {
+    margin-top: 80px;
+  }
+
+  .tr-part[data-side],
+  .tr-part[data-side='right'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tr-part[data-side='right'] > header {
+    order: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .tr-hero-words {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 56px;
+  }
+
+  .tr-numbers {
+    margin-top: 72px;
+  }
+
+  .tr-numbers li {
+    gap: 14px;
+  }
+
+  .tr-numbers small {
+    font-size: var(--tr-size);
+  }
+
+  .tr-numbers .tr-ticks {
+    gap: 5px;
+  }
+
+  .tr-opener > p {
+    margin-top: 28px;
+  }
+
+  .tr-part h3 {
+    line-height: 1.1;
+  }
+
+  .tr-figure {
+    margin-top: 32px;
+  }
+
+  .tr-sub {
+    margin-top: 56px;
+  }
+
+  .tr-more summary {
+    min-height: 44px;
+  }
+
+  /* Upright slides, with the same things in them. */
+  .tr-slide {
+    aspect-ratio: 4 / 5;
+    border-radius: 20px;
+  }
+
+  .tr-slide > div {
+    font-size: 4.6cqw;
+  }
+
+  .tr [data-slide] .tr-slide-words {
+    top: 5.6cqw;
+    left: 6cqw;
+    width: 88cqw;
+  }
+
+  .tr [data-slide] .tr-slide-words > span {
+    margin-bottom: 2.6cqw;
+    font-size: 4.6cqw;
+  }
+
+  .tr .tr-opener > .tr-slide[data-plain] .tr-slide-words {
+    max-width: none;
+    padding: 5.6cqw 6cqw 7cqw;
+  }
+
+  .tr-slide .tr-ticks {
+    gap: 1.5cqw;
+    height: 7cqw;
+  }
+
+  .tr-slide .tr-ticks i {
+    width: 0.6cqw;
+    height: 4.8cqw;
+  }
+
+  .tr-slide .tr-ticks i[data-tall] {
+    height: 7cqw;
+  }
+
+  .tr-slide-count {
+    right: 6cqw;
+    bottom: 29cqw;
+    font-size: 58cqw;
+  }
+
+  .tr-slide-note {
+    bottom: 6cqw;
+    left: 6cqw;
+    gap: 2.6cqw;
+  }
+}
+
+@media (max-width: 380px) {
+  .tr-numbers .tr-ticks {
+    gap: 4px;
+  }
+}
+
+/* Small answers to the pointer. The press is in press.js. */
+.tr {
+  --tr-touch: color-mix(in srgb, var(--tr-tray) 95%, #000000);
+}
+
+.tr .cs-clip button {
+  transition: background-color 0.15s var(--tr-ease);
+}
+
+@media (hover: hover) {
+  .tr .tr-switch:hover span:not([data-on]) {
+    color: var(--tr-ink);
+  }
+
+  .tr .cs-clip button:hover {
+    background: color-mix(in srgb, var(--cs-dark) 84%, #ffffff);
+  }
+}
+
+/* What a "More" row holds comes in softly. */
+@media (prefers-reduced-motion: no-preference) {
+  .tr .tr-more[open] > div {
+    animation: tr-in 0.25s var(--tr-ease);
+  }
+}

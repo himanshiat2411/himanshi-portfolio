@@ -77,19 +77,19 @@
   --cs-on-dark: #ffffff;
 }
 
-/* Sylus AI: white, with the product's own violet. */
+/* Sylus AI: white, charcoal and slate, with the product's own magenta. */
 :is([data-project='sylus-ai'], body:has([data-project='sylus-ai'])) {
   --cs-bg: #ffffff;
-  --cs-raised: #f8f5f9;
-  --cs-tint: #f0e8f2;
-  --cs-fill: #dcc2e0;
-  --cs-mid: #a07aa8;
-  --cs-accent: #8d0a86;
-  --cs-ring: #c56ed4;
-  --cs-ink: #241a26;
-  --cs-text: #4a4050;
-  --cs-soft: #64596a;
-  --cs-dark: #2a1033;
+  --cs-raised: #f1f5f9;
+  --cs-tint: #e4ebf1;
+  --cs-fill: #cbd6df;
+  --cs-mid: #8d9ca7;
+  --cs-accent: #ae00a1;
+  --cs-ring: #c46ed9;
+  --cs-ink: #232323;
+  --cs-text: #414a54;
+  --cs-soft: #5b6874;
+  --cs-dark: #232323;
   --cs-on-dark: #ffffff;
 }
 

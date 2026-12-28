@@ -11,7 +11,7 @@
   top: calc(var(--i) * 68px);
   padding: 28px 28px 0 36px;
   border-radius: 24px;
-  background: var(--tak-tray);
+  background: var(--tr-tray);
 }
 
 /* The pill on the edge gets stronger from hand to hand. */
@@ -23,7 +23,7 @@
   width: 16px;
   height: 72px;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--tak-ruby) calc(24% + var(--i) * 38%), #ffffff);
+  background: color-mix(in srgb, var(--tr-main) calc(24% + var(--i) * 38%), #ffffff);
 }
 
 .tak-hands h4 {
@@ -55,7 +55,7 @@
   height: 108px;
   border-radius: 42px;
   background: #ffffff;
-  box-shadow: var(--tak-shade);
+  box-shadow: var(--tr-shade);
   opacity: 0.55;
   scale: 0.86;
 }
@@ -68,14 +68,14 @@
 .tak-pendant {
   width: 48px;
   fill: none;
-  stroke: var(--tak-ink);
+  stroke: var(--tr-ink);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .tak-pendant[data-stage='0'] {
-  stroke: var(--tak-soft);
+  stroke: var(--tr-soft);
   stroke-dasharray: 1 5;
 }
 
@@ -99,7 +99,7 @@
   height: 80px;
   overflow: visible;
   fill: none;
-  stroke: var(--tak-ink);
+  stroke: var(--tr-ink);
   stroke-width: 1.25;
   stroke-linecap: round;
 }
@@ -111,8 +111,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .tak-hands > li > span {
     transition:
-      opacity 0.3s var(--tak-ease),
-      scale 0.45s var(--tak-ease);
+      opacity 0.3s var(--tr-ease),
+      scale 0.45s var(--tr-ease);
   }
 }
 
@@ -138,17 +138,17 @@
   position: relative;
   display: block;
   height: 100%;
-  background: var(--tak-tray);
+  background: var(--tr-tray);
 }
 
-.tak .tak-door .tak-view {
+.tak .tak-door .tr-view {
   width: calc((100cqw - 32px) * 0.6876);
   border-radius: 0;
   opacity: 0.5;
   filter: grayscale(1);
 }
 
-.tak-doors > [aria-selected='true'] .tak-view {
+.tak-doors > [aria-selected='true'] .tr-view {
   opacity: 1;
   filter: none;
 }
@@ -163,7 +163,7 @@
   height: 72px;
   padding: 23px 20px 0;
   overflow: hidden;
-  background: var(--tak-tray);
+  background: var(--tr-tray);
   white-space: nowrap;
 }
 
@@ -174,7 +174,7 @@
 }
 
 .tak-door > span:last-child > span {
-  color: var(--tak-soft);
+  color: var(--tr-soft);
   opacity: 0;
 }
 
@@ -184,17 +184,17 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .tak-doors > button {
-    transition: flex-grow 0.55s var(--tak-ease);
+    transition: flex-grow 0.55s var(--tr-ease);
   }
 
-  .tak-door .tak-view {
+  .tak-door .tr-view {
     transition:
-      opacity 0.3s var(--tak-ease),
-      filter 0.3s var(--tak-ease);
+      opacity 0.3s var(--tr-ease),
+      filter 0.3s var(--tr-ease);
   }
 
   .tak-door > span:last-child > span {
-    transition: opacity 0.2s var(--tak-ease);
+    transition: opacity 0.2s var(--tr-ease);
   }
 }
 
@@ -212,11 +212,11 @@
 }
 
 .tak-names > button {
-  border-top: 1px solid var(--tak-line);
+  border-top: 1px solid var(--tr-line);
 }
 
 .tak-names > button:last-child {
-  border-bottom: 1px solid var(--tak-line);
+  border-bottom: 1px solid var(--tr-line);
 }
 
 .tak-names > button > span {
@@ -226,18 +226,18 @@
 
 .tak-names b {
   display: block;
-  color: var(--tak-soft);
+  color: var(--tr-soft);
   font-size: 22px;
   font-weight: 300;
   line-height: 1.15;
   letter-spacing: -0.012em;
-  transition: color 0.15s var(--tak-ease);
+  transition: color 0.15s var(--tr-ease);
 }
 
 .tak-names b + span {
   display: grid;
   grid-template-rows: 0fr;
-  color: var(--tak-text);
+  color: var(--tr-text);
   line-height: 1.3;
   opacity: 0;
   height: 0;
@@ -245,7 +245,7 @@
 }
 
 .tak-names :is([aria-selected='true'], button:hover) b {
-  color: var(--tak-ink);
+  color: var(--tr-ink);
 }
 
 .tak-names [aria-selected='true'] b {
@@ -272,22 +272,22 @@
   left: 50%;
   width: var(--size);
   height: var(--size);
-  border: 1px solid var(--tak-pale);
+  border: 1px solid var(--tr-pale);
   border-radius: 50%;
   background: #ffffff;
   translate: -50% -50%;
   transition:
-    background-color 0.2s var(--tak-ease),
-    border-color 0.2s var(--tak-ease);
+    background-color 0.2s var(--tr-ease),
+    border-color 0.2s var(--tr-ease);
 }
 
 .tak-rings-map > i[data-on] {
-  border-color: var(--tak-ruby);
-  background: var(--tak-blush);
+  border-color: var(--tr-main);
+  background: var(--tr-wash);
 }
 
 .tak-rings-map > ul {
-  color: var(--tak-soft);
+  color: var(--tr-soft);
   font-size: 15px;
   line-height: 1.12;
   text-align: center;
@@ -295,11 +295,11 @@
 }
 
 .tak-rings-map > ul[data-on] {
-  color: var(--tak-ink);
+  color: var(--tr-ink);
 }
 
 .tak-rings-map > ul[data-on] li {
-  -webkit-text-stroke-color: var(--tak-blush);
+  -webkit-text-stroke-color: var(--tr-wash);
 }
 
 /* The lines of the rings stop at the names. */
@@ -310,7 +310,7 @@
   width: 104px;
   padding-top: 14px;
   translate: -50% -50%;
-  transition: color 0.2s var(--tak-ease);
+  transition: color 0.2s var(--tr-ease);
 }
 
 .tak-rings-map li::before {
@@ -321,12 +321,12 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--tak-pale);
-  transition: background-color 0.2s var(--tak-ease);
+  background: var(--tr-pale);
+  transition: background-color 0.2s var(--tr-ease);
 }
 
 .tak-rings-map ul[data-on] li::before {
-  background: var(--tak-ruby);
+  background: var(--tr-main);
 }
 
 .tak-rings-map .tak-logo {
@@ -429,7 +429,7 @@
     height: calc(59.5cqw + 84px);
   }
 
-  .tak .tak-door .tak-view {
+  .tak .tak-door .tr-view {
     width: 100cqw;
   }
 
@@ -450,7 +450,7 @@
     padding-top: 14px;
   }
 
-  .tak-doors > [aria-selected='false'] .tak-view {
+  .tak-doors > [aria-selected='false'] .tr-view {
     display: none;
   }
 }
