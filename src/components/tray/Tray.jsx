@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 import BackToTop from '../BackToTop';
 import { ChapterBar, MoreProjects } from '../case/parts';
 import { ViewerProvider } from '../case/Shot';
 import { Project } from './base';
 import { press } from './press';
+import { reveal } from './reveal';
 import { Chapter, Slides } from './slides';
 import Wheel from './Wheel';
 
@@ -14,8 +15,9 @@ import Wheel from './Wheel';
 //   look: the class its colours and type hang on.
 //   intro: the film it opens with, if it has one.
 //   chapters: [{ id, label }], in page order. art, says: see slides.jsx.
+//   rises: its slides and figures rise into place as the reader gets to them, see reveal.js.
 //   parts: what comes under each slide, a component by chapter id.
-const Tray = ({ project, folder = project, look, title, intro, hero, chapters, art, says, parts, style }) => {
+const Tray = ({ project, folder = project, look, title, intro, hero, chapters, art, says, parts, rises, style }) => {
   useEffect(() => {
     const previous = document.title;
     document.title = `${title} | Himanshi`;
@@ -24,12 +26,15 @@ const Tray = ({ project, folder = project, look, title, intro, hero, chapters, a
     };
   }, [title]);
 
+  const page = useRef(null);
+  useEffect(() => (rises ? reveal(page.current) : undefined), [rises]);
+
   return (
     <Project value={folder}>
       <Slides value={{ art, says }}>
         <ViewerProvider>
           {intro}
-          <article className={`cs-page tr ${look}`} data-project={project} style={style} onPointerDown={press}>
+          <article ref={page} className={`cs-page tr ${look}`} data-project={project} style={style} onPointerDown={press}>
             {hero}
             <ChapterBar chapters={chapters} wheel={Wheel} />
             {chapters.map(c => {

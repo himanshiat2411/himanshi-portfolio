@@ -56,6 +56,7 @@ const Sylus = () => (
     art={ART}
     says={SAYS}
     parts={PARTS}
+    rises
   />
 );
 

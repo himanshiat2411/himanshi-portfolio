@@ -53,6 +53,7 @@ const EarningsDesk = () => (
     art={ART}
     says={SAYS}
     parts={PARTS}
+    rises
   />
 );
 

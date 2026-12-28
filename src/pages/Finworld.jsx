@@ -53,6 +53,7 @@ const Finworld = () => (
     art={ART}
     says={SAYS}
     parts={PARTS}
+    rises
   />
 );
 

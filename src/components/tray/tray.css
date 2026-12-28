@@ -828,6 +828,13 @@
   }
 }
 
+/* Below the screen, on its way in. See reveal.js. */
+@media screen {
+  .tr [data-wait] {
+    opacity: 0 !important;
+  }
+}
+
 /* Small answers to the pointer. The press is in press.js. */
 .tr {
   --tr-touch: color-mix(in srgb, var(--tr-tray) 95%, #000000);
@@ -844,6 +851,31 @@
 
   .tr .cs-clip button:hover {
     background: color-mix(in srgb, var(--cs-dark) 84%, #ffffff);
+  }
+}
+
+/* Cards lift and pictures zoom under the pointer. Takshila has its own. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tr :is(
+    .fin-colors > li, .fin-kit > li,
+    .desk-fixes > li, .desk-states > li, .desk-details > li,
+    .grub-room > li, .grub-colors > li, .grub-kit > *,
+    .syl-pieces > li, .syl-pair > li, .syl-stories > li
+  ) {
+    transition: translate 0.25s var(--tr-ease);
+  }
+
+  .tr :is(
+    .fin-colors > li, .fin-kit > li,
+    .desk-fixes > li, .desk-states > li, .desk-details > li,
+    .grub-room > li, .grub-colors > li, .grub-kit > *,
+    .syl-pieces > li, .syl-pair > li, .syl-stories > li
+  ):hover {
+    translate: 0 -6px;
+  }
+
+  .tr:is(.fin, .desk, .grub, .syl) .tr-look:hover .tr-view img {
+    scale: 1.045;
   }
 }
 
